@@ -1,0 +1,1 @@
+Last weekend I started building a Substack Notes scheduler. This morning I read five posts from @claudiafaith and realized she shipped the whole thing in January. Open source. Free. With the prompt included. I just wrote the post where I give her the crown and explain the one thing my stack does that hers doesn't.
