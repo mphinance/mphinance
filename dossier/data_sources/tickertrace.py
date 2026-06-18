@@ -39,7 +39,17 @@ def _filter_divergences(items: list) -> list:
     return [d for d in items if not _is_junk(d.get("ticker", ""))]
 
 
-@retry(max_retries=3, initial_delay=2.0)
+def _is_client_error(exc: Exception) -> bool:
+    """HTTP 4xx is permanent — a 404 means the ticker isn't held by any tracked
+    fund, a 400 means a malformed ticker. Retrying never changes the answer, so
+    fail fast instead of burning ~60s of exponential backoff per missing ticker."""
+    return (
+        isinstance(exc, httpx.HTTPStatusError)
+        and 400 <= exc.response.status_code < 500
+    )
+
+
+@retry(max_retries=3, initial_delay=2.0, give_up=_is_client_error)
 def _get(endpoint: str, params: dict = None) -> dict:
     """Make a GET request to the TickerTrace API with automatic retry."""
     url = f"{TICKERTRACE_API_BASE}{endpoint}"

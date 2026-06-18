@@ -23,17 +23,20 @@ import sys
 
 def retry(_func=None, *, max_retries: int = 3, initial_delay: float = 1.0,
           backoff_factor: float = 2.0, max_delay: float = 30.0,
-          exceptions: tuple = (Exception,)):
+          exceptions: tuple = (Exception,), give_up=None):
     """
     Retry decorator with exponential backoff and jitter.
-    
+
     Args:
         max_retries: Maximum number of retry attempts
         initial_delay: Initial delay in seconds before first retry
         backoff_factor: Multiply delay by this factor each retry
         max_delay: Maximum delay cap in seconds
         exceptions: Tuple of exception types to catch and retry on
-    
+        give_up: Optional predicate (exc) -> bool. If it returns True for a
+            caught exception, re-raise immediately without retrying. Use for
+            permanent errors (e.g. HTTP 4xx) where retrying only wastes time.
+
     Can be used as both @retry and @retry(max_retries=5):
     """
     def decorator(func):
@@ -41,15 +44,17 @@ def retry(_func=None, *, max_retries: int = 3, initial_delay: float = 1.0,
         def wrapper(*args, **kwargs):
             last_exception = None
             delay = initial_delay
-            
+
             for attempt in range(max_retries + 1):
                 try:
                     return func(*args, **kwargs)
                 except exceptions as e:
                     last_exception = e
+                    if give_up is not None and give_up(e):
+                        raise
                     if attempt == max_retries:
                         break
-                    
+
                     # Add jitter: ±25% randomization
                     jittered_delay = delay * (0.75 + random.random() * 0.5)
                     jittered_delay = min(jittered_delay, max_delay)

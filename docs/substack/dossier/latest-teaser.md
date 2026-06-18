@@ -1,17 +1,17 @@
-# Ghost Alpha Dossier — 2026-06-17
+# Ghost Alpha Dossier — 2026-06-18
 
-> 🟡 **Transition** · SPY ▲ 0.0% · VIX 16.1
+> 🟡 **Transition** · SPY ▼ 1.2% · VIX 18.4
 
 ---
 
-The market's chilling with **VIX at 16.
+**Regime check:** VIX at 18.
 
 
-## 🥇 Gold Pick: EA
+## 🥇 Gold Pick: USB
 
 | Metric | Value |
 |--------|-------|
-| **Score** | 45/100 (A) |
+| **Score** | 47/100 (A) |
 | **Entry** | $0.00 |
 | **Target** | $0.00 (0.0% upside) |
 | **Stop** | $0.00 |
@@ -28,17 +28,17 @@ The market's chilling with **VIX at 16.
 
 - **170 scanner signals** across 6 strategies
 - **Grade distribution:** none
-- **SPY:** ▲ 0.0% | **VIX:** 16.1
+- **SPY:** ▼ 1.2% | **VIX:** 18.4
 
 ---
 
 ## 👻 Sam Says
 
-> *"Comparison is the thief of joy. Also of rational position sizing."*
+> *"The best time to plant a tree was 20 years ago. The best time to start a trading journal was your first trade."*
 
 ---
 
-**[📋 Read the Full Dossier →](https://mphinance.github.io/mphinance/reports/2026-06-17_alpha_dossier.html?utm_source=substack&utm_medium=email&utm_campaign=dossier-2026-06-17)**
+**[📋 Read the Full Dossier →](https://mphinance.github.io/mphinance/reports/2026-06-18_alpha_dossier.html?utm_source=substack&utm_medium=email&utm_campaign=dossier-2026-06-18)**
 
 Every section. Every chart. Every signal. The full 16-stage analysis.
 
