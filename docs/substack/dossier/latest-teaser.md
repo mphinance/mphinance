@@ -1,17 +1,17 @@
-# Ghost Alpha Dossier — 2026-11-27
+# Ghost Alpha Dossier — 2026-11-30
 
-> 🔴 **Elevated** · SPY ▲ 1.6% · VIX 23.8
+> 🔴 **Elevated** · SPY ▲ 0.6% · VIX 22.0
 
 ---
 
-**Regime check:** VIX at 23.
+**Regime check:** VIX at 21.
 
 
 ## 🥇 Gold Pick: KO
 
 | Metric | Value |
 |--------|-------|
-| **Score** | 49/100 (A) |
+| **Score** | 62/100 (A) |
 | **Entry** | $0.00 |
 | **Target** | $0.00 (0.0% upside) |
 | **Stop** | $0.00 |
@@ -22,19 +22,19 @@
 
 ## 📊 Today's Numbers
 
-- **154 scanner signals** across 6 strategies
+- **170 scanner signals** across 6 strategies
 - **Grade distribution:** none
-- **SPY:** ▲ 1.6% | **VIX:** 23.8
+- **SPY:** ▲ 0.6% | **VIX:** 22.0
 
 ---
 
 ## 👻 Ember Says
 
-> *"Risk management isn't what you do after the trade goes wrong. It's what you do before you enter."*
+> *"Life is short. Your options expiry is shorter."*
 
 ---
 
-**[📋 Read the Full Dossier →](https://mphinance.github.io/mphinance/reports/2026-11-27_alpha_dossier.html?utm_source=substack&utm_medium=email&utm_campaign=dossier-2026-11-27)**
+**[📋 Read the Full Dossier →](https://mphinance.github.io/mphinance/reports/2026-11-30_alpha_dossier.html?utm_source=substack&utm_medium=email&utm_campaign=dossier-2026-11-30)**
 
 Every section. Every chart. Every signal. The full 16-stage analysis.
 
