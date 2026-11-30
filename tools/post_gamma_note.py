@@ -330,20 +330,53 @@ def compose(d, changes=()):
     if d.get("triggerNote"):
         lines.append(f"Read the roads with this: {d['triggerNote']}")
 
-    # The DOWN road quotes whatever level sits first below spot, and on most
-    # nights that is a trapdoor or a put wall: short-gamma strikes the map
-    # reports and the grader never scores, because SKILL.md is explicit they are
-    # crowds rather than floors. The IF row prints them in the same voice as a
-    # shelf, so the down number has been reading as a claim on nights the record
-    # cannot test it. Say which kind it is. Reported only, nothing is graded
-    # differently; and this can only ever make the map look less certain.
+    # Both IF rows routinely quote a short-gamma strike: a trapdoor or put wall
+    # below, an accelerant above. SKILL.md is explicit that those are crowds and
+    # accelerants, not floors and ceilings, so the map reports them and the
+    # grader never scores them. The IF row prints them in the same voice as a
+    # shelf, so without this the numbers read as claims the record cannot test.
+    # Through 11-27 both fired on most nights and printed as two consecutive
+    # near-identical paragraphs (flagged 11-24, 11-25, 11-27); when both fire
+    # they are now one sentence naming both roads. Reported only, nothing is
+    # graded differently, and this can only make the map read as a weaker claim.
     trig = d.get("triggers") or {}
-    if trig.get("downScored") is False and trig.get("downKind"):
-        marker = (d.get("record") or {}).get("downMarker") or {}
+    rec = d.get("record") or {}
+    dn = trig.get("downScored") is False and bool(trig.get("downKind"))
+    up = trig.get("upScored") is False and trig.get("upKind") == "accelerant"
+
+    dm = rec.get("downMarker") or {}
+    um = rec.get("upMarker") or {}
+    dn_often = (
+        f"the down road has quoted one on {dm['marker']} of {dm['known']} sessions"
+        if dm.get("known") and dm.get("marker")
+        else ""
+    )
+    up_often = (
+        f"the up road on {um['marker']} of {um['known']}"
+        if um.get("known") and um.get("marker")
+        else ""
+    )
+
+    if dn and up:
+        both = (
+            f"One caveat on both roads: {trig['down']} is a {trig['downKind']} and "
+            f"{trig['up']} is an accelerant, both short-gamma strikes. Dealers sell into "
+            f"the one below and have to buy into strength at the one above, so the map "
+            f"draws each as a marker of where price moves faster and the record scores "
+            f"neither a floor nor a ceiling."
+        )
+        if dn_often and up_often:
+            both += f" On the record {dn_often}, and {up_often}."
+        elif dn_often:
+            both += f" On the record {dn_often}."
+        elif up_often:
+            both += f" On the record {up_often} sessions."
+        lines.append(both)
+    elif dn:
         how_often = (
-            f" That has been the case on {marker['marker']} of the {marker['known']} "
+            f" That has been the case on {dm['marker']} of the {dm['known']} "
             f"sessions where the kind is on record."
-            if marker.get("known") and marker.get("marker")
+            if dn_often
             else ""
         )
         lines.append(
@@ -352,23 +385,15 @@ def compose(d, changes=()):
             f"draws it as a marker and the record never scores it as a floor."
             + how_often
         )
-
-    # The same caveat on the UP road, which the 11-12 down-road change left
-    # unsaid. The up trigger falls brake -> ceiling -> accelerant -> flip, and an
-    # accelerant is the mirror of the put wall: a short-gamma strike SKILL.md says
-    # price speeds UP through, drawn and never scored. On a put-heavy book brake
-    # and ceiling are routinely null, so the IF row leads with it. Reported only,
-    # and it can only make the up road read as a weaker claim.
-    if trig.get("upScored") is False and trig.get("upKind") == "accelerant":
-        um = (d.get("record") or {}).get("upMarker") or {}
+    elif up:
         how_often_up = (
             f" The up road has quoted a level the record never scores on "
             f"{um['marker']} of {um['known']} sessions."
-            if um.get("known") and um.get("marker")
+            if up_often
             else ""
         )
         lines.append(
-            f"Same caveat on the up road: {trig['up']} is an accelerant, a short-gamma "
+            f"One caveat on the up road: {trig['up']} is an accelerant, a short-gamma "
             f"strike. Dealers have to buy into strength there, so the map draws it as a "
             f"marker of where a move speeds up and the record never scores it as a ceiling."
             + how_often_up
