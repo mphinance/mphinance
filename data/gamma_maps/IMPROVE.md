@@ -157,7 +157,50 @@ or date rule: rewrite it so it goes out on the next note.
 - The UP road's end note ("43k calls, dealers buy into strength - short gamma, so it chops hard") reaches the right edge of the canvas on the 2026-11-29 map and the first line has no visible gutter at all. This is the standing right-edge candidate (logged 11-19, 11-24) but tonight is the longest that note has been, because the accelerant and the pin merged into one label. If it ever clips rather than wraps, shorten the merged note rather than widen the canvas.
 - The "gap +8.53" label at the 11-27 session break overlaps its own orange gap line, same as the "gap -8.09" sighting on 11-27. Second sighting, so it is not a one-off render: the gap label needs an offset away from the line it annotates. Lowest stakes on the list.
 
+- The yardstick is now a 10-day median (shipped 2026-12-01) but nothing re-checks it. Re-run the replay after ~20 more live sessions, especially across a volatility regime change: 10 was chosen on a sample whose realized excursions ran 1.52 to 38.17, and the right window in a quiet tape may be longer. The script is small enough to re-derive; keep the method (score the yardstick on its own accuracy, never on the hit rate).
+- `expectedSources` now carries both yardsticks per entry. Once there are ~15 entries, check whether the sessions the old intraday number would have called out-of-reach are the ones that graded worst. That is the honest test of whether the change bought anything beyond stability, and it needs no new data.
+- The 11-30 session is the fifteenth blank of 37 and the eleventh of those to walk the DOWN road. Unchanged from 11-27 except the count; the negative-book and `downMarker` candidates above are still the largest open question and are now ten sightings deep.
+- The "gap +5.72" label at the 11-30 session break is drawn over its own orange gap line, as is "gap +8.53" at 11-27. Third and fourth sightings (11-27, 11-29), so the gap label plainly needs an offset away from the line it annotates. Still the lowest stakes on the list, but it is now the most-repeated cosmetic note that has never been fixed.
+- Tonight the up trigger is 2.34 over spot and the down trigger 0.66 under, an ELSE band of 3.00 against a typical day of 14.55, which is a fifth of it. Second consecutive night the band is under a quarter of `expected` (11-29 was 2.00 against 12.26). The 11-29 candidate asking how often that happens now has a count to start from: it is not rare.
+
 ## Done
+### 2026-12-01
+Replayed the yardstick and changed it: `expected` is now the median of the last 10
+daily excursions (Yahoo daily bars, same prior-close definition the intraday path
+used), not the median of the 3-5 sessions the intraday feed happens to return. This
+closes the oldest unstarted item on this list, logged twelve times between 11-04 and
+11-29 and never measured.
+
+The replay (`/tmp/gxwork/replay_expected.mjs`, reproducible from the ledger plus
+Yahoo) scored every candidate window against the excursion each of the 36 live graded
+sessions actually printed. Selected on the yardstick's own accuracy only; the hit rate
+was never an input and was not looked at until after the window was chosen.
+
+| window | med abs err | median actual/yardstick | yardstick max/min |
+|---|---|---|---|
+| carried (3-5 session intraday) | 5.18 | 0.81 | 5.69x |
+| 5 daily | 5.82 | 0.99 | 4.51x |
+| **10 daily** | **3.35** | **1.03** | **2.65x** |
+| 20 daily | 3.40 | 1.31 | 2.36x |
+| 60 daily | 3.43 | 1.51 | 1.30x |
+
+10 wins on error and is the least biased. The 5-day row is the control that matters:
+same data source, same method, worse than the carried number, so the window length is
+doing the work and not the switch from intraday to daily bars. 20 and 60 are steadier
+but run too small, and a yardstick that runs small blows through REACH more often (15
+and 18 of 36 sessions against 11).
+
+Mechanics: `fetchDailyBars()` hoisted out of `--regrade` and called every run;
+`expectedSources` {used, daily10, intraday, window} written to the ledger entry and
+the sidecar, the way `flips` records the flip four ways, so the two can be compared
+without another replay. Falls back to the intraday median and logs it if the daily
+feed is down, because the map still has to ship. Forward-only: `expected` is frozen
+per entry, so no past grade, `moveX` or `bySize` bucket moved; the 11-30 entry was
+rebuilt in the same evening before posting and carries 14.55 against the 12.26 it was
+first drawn with. REACH went +/- 18.39 to +/- 21.82 tonight; on 11-24 the same change
+would have tightened it from +/- 42.77 to +/- 21.82, so it cuts both ways and is not a
+widening. Changelog entry shipped with it: this changes which levels are scoreable.
+
 ### 2026-11-29
 Folded the note's two short-gamma caveat paragraphs into one sentence when both roads
 fire. `post_gamma_note.py` had a down-road block (shipped 11-12) and a near-identical

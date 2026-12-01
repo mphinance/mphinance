@@ -288,6 +288,21 @@ const fmtM = (v) => {
 };
 const oiFmt = (v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(Math.round(v)));
 
+// Daily OHLC (Yahoo). Used by the yardstick every run and by --regrade. The
+// intraday feed only reaches ~5 sessions back, so this is the only long history
+// the tool has.
+async function fetchDailyBars(symbol) {
+  const yr = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=1d&range=1y`, {
+    headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30000),
+  }).then((r) => r.json());
+  const res = yr?.chart?.result?.[0];
+  if (!res?.timestamp?.length) throw new Error('daily chart feed returned no bars');
+  const qq = res.indicators.quote[0];
+  return res.timestamp
+    .map((t, i) => ({ d: new Date(t * 1000).toISOString().slice(0, 10), o: qq.open[i], h: qq.high[i], l: qq.low[i], c: qq.close[i] }))
+    .filter((b) => b.c != null && b.h != null && b.l != null);
+}
+
 // ── price history: 1-min spot, grouped by session ───────────────────────────
 const dayKey = (d) => d.toISOString().slice(0, 10);
 const allPts = hist.map((p) => ({ t: new Date(p.snapshotTime), px: p.spotPrice }));
@@ -305,9 +320,59 @@ for (let i = 1; i < allSessions.length; i++) {
   const pc = prevPx[prevPx.length - 1];
   excursions.push(Math.max(Math.abs(Math.max(...dayPx) - pc), Math.abs(Math.min(...dayPx) - pc)));
 }
-const expected = excursions.length
-  ? excursions.slice().sort((a, b) => a - b)[Math.floor(excursions.length / 2)]
-  : spot * 0.006;
+const medianOf = (a) => a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : null;
+const expectedIntraday = excursions.length ? medianOf(excursions) : spot * 0.006;
+
+// ── the yardstick ───────────────────────────────────────────────────────────
+// `expected` was the median of the excursions in the intraday feed, which only
+// reaches ~3-5 sessions back. A median over three or four numbers is not a
+// yardstick: across the 36 live graded sessions it ran 5.69x from its smallest
+// to its largest value (8.05 on 11-03, 28.51 on 11-24, 12.26 on 11-30), and
+// REACH is 1.5x it, so what counted as a scoreable level swung with it.
+//
+// Replayed over those same 36 sessions against the excursion each one actually
+// printed (daily bars, same prior-close definition), measuring the yardstick on
+// its own accuracy and never on the hit rate:
+//
+//   window    med abs err   median actual/yardstick   yardstick max/min
+//   carried      5.18              0.81                   5.69x
+//   5 days       5.82              0.99                   4.51x
+//   10 days      3.35              1.03                   2.65x
+//   20 days      3.40              1.31                   2.36x
+//   60 days      3.43              1.51                   1.30x
+//
+// 10 wins on error, is the least biased, and the 5-day row is the control that
+// says the window length is doing the work rather than the change of data
+// source. 20 and 60 are steadier but run too small, and a yardstick that runs
+// small blows through REACH more often (15 and 18 sessions, against 11).
+//
+// Forward-only: every graded entry keeps the `expected` it was built with, so
+// no past grade, moveX or bySize bucket moves. Falls back to the intraday
+// median if the daily feed is unavailable, because the map has to ship.
+const dailyExcursions = (bars, through) => {
+  const upto = through ? bars.filter((b) => b.d <= through) : bars;
+  const out = [];
+  for (let i = 1; i < upto.length; i++) {
+    const pc = upto[i - 1].c;
+    out.push(Math.max(Math.abs(upto[i].h - pc), Math.abs(upto[i].l - pc)));
+  }
+  return out;
+};
+let dailyBars = null;
+try {
+  dailyBars = await fetchDailyBars(sym);
+} catch (err) {
+  console.log(`daily bars unavailable (${err.message}); yardstick falls back to the intraday median`);
+}
+const EXPECT_WINDOW = 10;
+const lastFeedSession = allSessions[allSessions.length - 1];
+const trailing = dailyBars ? dailyExcursions(dailyBars, lastFeedSession).slice(-EXPECT_WINDOW) : [];
+const expectedDaily = trailing.length >= EXPECT_WINDOW ? medianOf(trailing) : null;
+const expected = expectedDaily ?? expectedIntraday;
+const expectedSources = {
+  used: expectedDaily != null ? `daily median ${EXPECT_WINDOW}` : 'intraday median',
+  daily10: expectedDaily, intraday: expectedIntraday, window: trailing.length,
+};
 
 // ── review every prior day before drawing a new one ─────────────────────────
 // Grading is durable: once a session is scored the result is written into its
@@ -509,13 +574,7 @@ let ledgerDirty = false;
 // only way to put old entries on new rules. The previous grade is kept as
 // graded_v1 so the change is auditable. Used once on 2026-10-08 (v2 rules).
 if (argv.includes('--regrade') && !ledgerBroken) {
-  const yr = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=6mo`, {
-    headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(30000),
-  }).then((r) => r.json());
-  const res = yr?.chart?.result?.[0];
-  const qq = res.indicators.quote[0];
-  const daily = res.timestamp.map((t, i) => ({ d: new Date(t * 1000).toISOString().slice(0, 10), o: qq.open[i], h: qq.high[i], l: qq.low[i], c: qq.close[i] }))
-    .filter((b) => b.c != null);
+  const daily = dailyBars ?? await fetchDailyBars(sym);
   for (const e of ledger) {
     if (!e.graded) continue;
     const b = daily.find((x) => x.d > e.madeAfter);
@@ -1684,6 +1743,9 @@ const entry = {
   // Plan levels only (see REACH): anything beyond 1.5 typical days is null here
   // and listed under `beyond`, so it is drawn but never scored.
   spot, flip: inReach(flip) ? flip : null, pin: magnet, chartPin: pin, expected,
+  // Both yardsticks, the way `flips` records the flip four ways: `expected` is
+  // the one this entry was built and will be graded with.
+  expectedSources,
   accel: accel ? accel.strike : null,
   brake: brake && inReach(brake.strike) ? brake.strike : null,
   gate: gate && inReach(gate.strike) ? gate.strike : null,
@@ -1799,7 +1861,7 @@ writeFileSync(sidecar, JSON.stringify({
   // off the clock, plus whether it closes early. The note names it when it is
   // not simply the next calendar day.
   nextSession, nextSessionShort, nextSessionIsTomorrow, calendarStale,
-  spot, flip, pin, expected,
+  spot, flip, pin, expected, expectedSources,
   regime: negGamma ? 'negative gamma' : 'positive gamma',
   netGEX: gex.totalGEX,
   expected,
