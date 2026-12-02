@@ -163,7 +163,54 @@ or date rule: rewrite it so it goes out on the next note.
 - The "gap +5.72" label at the 11-30 session break is drawn over its own orange gap line, as is "gap +8.53" at 11-27. Third and fourth sightings (11-27, 11-29), so the gap label plainly needs an offset away from the line it annotates. Still the lowest stakes on the list, but it is now the most-repeated cosmetic note that has never been fixed.
 - Tonight the up trigger is 2.34 over spot and the down trigger 0.66 under, an ELSE band of 3.00 against a typical day of 14.55, which is a fifth of it. Second consecutive night the band is under a quarter of `expected` (11-29 was 2.00 against 12.26). The 11-29 candidate asking how often that happens now has a count to start from: it is not rare.
 
+- The flip caveat shipped 2026-12-02 only covers the flip. `shelf` is 0/3 and `pin`
+  4/7; if either row reaches ~10 tries while still net-losing, the same sentence should
+  generalise to "the level being graded with the worst record" rather than staying
+  hardcoded to the flip. Do not generalise it before the rows are big enough to rank.
+- The 2026-12-02 book has `accel` undefined while `brake` 740 exists, the mirror of the
+  long-running brake-is-undefined streak. Worth checking whether the same gate-first
+  ordering drops the accelerant on positive-gamma nights the way it drops the brake on
+  negative ones.
+- The 740 BRAKE / PIN note ("wicks through, closes under · long gamma, so it settles")
+  wraps to two lines and the first line starts flush against the panel divider, running
+  under the green UP road for most of its width. The halo keeps it legible but this is
+  the widest note the forward panel has drawn; a brake and pin sharing one dot doubles
+  the label text.
+- `flips` on the 2026-12-02 entry reads api 726.77, survivors 782.62, full book 741.68,
+  tv null. The survivors figure is 43 points over spot, which is not a plausible flip
+  and suggests the survivors-only proxy degenerates on a positive-gamma book rather
+  than simply disagreeing by a few points. Check that before the SKILL.md "review once
+  ~15 entries have it" audit treats all four sources as comparable.
+
 ## Done
+### 2026-12-02
+The short note names the levels the record will grade ("Graded tonight: 726.77 flip,
+734 cushion, 740 brake and 745 ceiling"), and the flip usually sorts first because it
+is the lowest number. On a night like this one the tool has already set
+`flipLeadOK: false` and kept the flip out of the IF row because its record is
+net-losing, but only the long caption said so. The short note, which is what actually
+ships, printed the weakest level on the board in exactly the same voice as the
+strongest.
+
+Added one paragraph to `compose_short`, directly under the scoreable list so the
+caveat sits next to the claim. It fires only when all of: the flip is in
+`scoreable.hard` (it is being graded on the next session, not merely drawn), the
+record is publishable, the `byLevel.flip` row has at least `MIN_LEVEL_ROW` (10) tries,
+the row is net-losing, `flipLeadOK` is false, and `flipOnPrice` is false (that case has
+its own reason and its own sentence in the long caption).
+
+No superlative. "Weakest of the four" would have needed ranking rows of 3 and 5 tries
+against each other, which is the thing SKILL.md warns off; the gate is "behind in its
+own record", which is checkable from one row. The sentence carries the
+read-off-after-the-fact caveat the long caption already uses, so the split is not
+dressed up as a finding. 2026-12-02 wording: flip 7 of 17, 10 of the 20 misses, which
+is exactly half the record's misses from one level type.
+
+`MIN_LEVEL_ROW = 10` is new and deliberately matches the flip's try count when the
+split was first noticed. It gates reader-facing quotes of a `byLevel` row only; nothing
+about grading, `MIN_GRADED` or the headline rate moved. Changelog entry shipped with
+it: this changes how the record is reported.
+
 ### 2026-12-01
 Replayed the yardstick and changed it: `expected` is now the median of the last 10
 daily excursions (Yahoo daily bars, same prior-close definition the intraday path

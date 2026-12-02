@@ -48,6 +48,10 @@ MAX_CHANGE_CHARS = 280
 RECORD_URL = "https://mphinance.github.io/mphinance/gamma-record/"
 # The nightly job writes "yesterday" about a session that closed that same day.
 RELATIVE_DAY = re.compile(r"\b(tonight|yesterday|last night)\b", re.I)
+# A byLevel row is only worth quoting to a reader once it has roughly as many
+# tries as the flip had when the split was first noticed (SKILL.md: ceiling 2/2
+# and shelf 0/1 are too small to read). Below this the row is noise.
+MIN_LEVEL_ROW = 10
 
 
 def secrets():
@@ -541,6 +545,35 @@ def compose_short(d, changes=()):
         else:
             g = "No level above is one the record can grade, they are all markers."
         lines.append(g)
+
+        # That list names the flip, often first, on a night when the tool has
+        # already demoted it out of the IF row for its record (flipLeadOK). The
+        # long caption explains the demotion; the short one named the level and
+        # gave the reader none of the reason, so the weakest level on the board
+        # read exactly like the strongest. Say it once, only when the flip is
+        # actually being graded on the next session, and only when the row has
+        # enough tries to be worth quoting. No superlative: the gate is "behind
+        # in its own record", which is checkable, not "worst of tonight's set",
+        # which depends on rows too small to rank.
+        rec_now = d.get("record") or {}
+        flip_row = (rec_now.get("byLevel") or {}).get("flip") or {}
+        if (
+            any(l.get("kind") == "flip" for l in hard)
+            and rec_now.get("publishable")
+            and flip_row.get("total", 0) >= MIN_LEVEL_ROW
+            and flip_row["hits"] * 2 < flip_row["total"]
+            and d.get("flipLeadOK") is False
+            and not d.get("flipOnPrice")
+        ):
+            flip_misses = flip_row["total"] - flip_row["hits"]
+            all_misses = (rec_now.get("total") or 0) - (rec_now.get("hits") or 0)
+            share = f", {flip_misses} of the {all_misses} misses so far," if all_misses else ""
+            lines.append(
+                f"The flip is one of them and it is behind in the record at "
+                f"{flip_row['hits']} of {flip_row['total']}{share} which is why the IF row "
+                f"above does not lead with it. That split was read off the record after the "
+                f"fact, so it is a thing to watch, not a finding."
+            )
 
     graded = last_call_short(d)
     if graded:
