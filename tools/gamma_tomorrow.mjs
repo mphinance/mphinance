@@ -694,6 +694,30 @@ const scoreableOf = (e) => ({
   ].filter(Boolean),
   soft: e.chartPin != null ? [{ lvl: e.chartPin, kind: 'pin' }] : [],
 });
+// Which level each road's IF row quoted, and whether the grader scores that
+// kind. Hoisted out of `record` so the up side, the down side and the
+// both-at-once count below read the entry exactly the same way instead of
+// three near-copies drifting apart.
+// Down trigger order: shelf -> cushion -> put wall. A trapdoor and a put wall
+// are short-gamma strikes SKILL.md is explicit are crowds, not floors, so they
+// are reported and never scored. `shelfKind` only exists from 2026-10-22, so an
+// older entry with a non-null shelf carries no kind and is skipped, never guessed.
+const downPick = (e) => {
+  if (!(e.shelf == null || e.shelfKind != null)) return null;
+  return { scored: e.shelfKind === 'shelf' || (e.shelf == null && e.cushion != null) };
+};
+// Up trigger order: brake -> ceiling -> accelerant -> flip. `beyond` carries the
+// reach-dropped brake, gate and flip, so the kind the road led with is
+// recoverable for every entry.
+const upPick = (e) => {
+  const b = e.beyond || {};
+  const brakeV = e.brake ?? b.brake, gateV = e.gate ?? b.gate, flipV = e.flip ?? b.flip;
+  if (brakeV != null) return { kind: 'brake', scored: e.brake != null };
+  if (gateV != null) return { kind: 'ceiling', scored: e.gate != null };
+  if (e.accel != null) return { kind: 'accelerant', scored: false };
+  if (flipV != null) return { kind: 'flip', scored: e.flip != null };
+  return { kind: null, scored: false };
+};
 const gradedAll = ledger.filter((e) => e.graded && e.graded.v === 2 && !e.graded.source);
 const inSample = ledger.filter((e) => e.graded && e.graded.source);
 const record = {
@@ -758,10 +782,9 @@ const record = {
   // `shelfKind` was added 2026-10-22 and before that a non-null shelf carries no
   // kind, so those nights are skipped rather than guessed at. Reported only.
   downMarker: (() => {
-    const known = gradedAll.filter((e) => e.shelf == null || e.shelfKind != null);
+    const known = gradedAll.filter((e) => downPick(e));
     if (!known.length) return null;
-    const scored = known.filter((e) => e.shelfKind === 'shelf' || (e.shelf == null && e.cushion != null));
-    return { known: known.length, marker: known.length - scored.length };
+    return { known: known.length, marker: known.filter((e) => !downPick(e).scored).length };
   })(),
   // The mirror of downMarker on the UP road. The up trigger falls
   // brake -> ceiling -> accelerant -> flip; the accelerant is reported and never
@@ -770,19 +793,23 @@ const record = {
   // brake, gate and flip, so the kind the road led with is recoverable for every
   // entry and none are skipped. Reported only.
   upMarker: (() => {
-    const pick = (e) => {
-      const b = e.beyond || {};
-      const brakeV = e.brake ?? b.brake, gateV = e.gate ?? b.gate, flipV = e.flip ?? b.flip;
-      if (brakeV != null) return { kind: 'brake', scored: e.brake != null };
-      if (gateV != null) return { kind: 'ceiling', scored: e.gate != null };
-      if (e.accel != null) return { kind: 'accelerant', scored: false };
-      if (flipV != null) return { kind: 'flip', scored: e.flip != null };
-      return { kind: null, scored: false };
-    };
     if (!gradedAll.length) return null;
-    const picks = gradedAll.map(pick);
+    const picks = gradedAll.map(upPick);
     return { known: picks.length, marker: picks.filter((p) => !p.scored).length,
              accel: picks.filter((p) => p.kind === 'accelerant').length };
+  })(),
+  // The two markers above, asked as one question (candidate logged 2026-11-25).
+  // Each road on its own has quoted an unscoreable level on most nights; the
+  // sharper number is how often BOTH did at once, because on those sessions
+  // every level a reader is told to act on is one the record never tests and
+  // the whole grade rests on the flip and the RANGE pin. Counted only over
+  // entries where the down kind is on record, so it shares downMarker's
+  // denominator rather than inventing a wider one. Reported, never scored.
+  bothMarker: (() => {
+    const known = gradedAll.filter((e) => downPick(e));
+    if (!known.length) return null;
+    return { known: known.length,
+             marker: known.filter((e) => !downPick(e).scored && !upPick(e).scored).length };
   })(),
   // The other half of the same question: blanks have all come off books that were
   // deeply negative overall. `netGEX` was never stored on a ledger entry, so this
@@ -1839,7 +1866,8 @@ console.log(`by level: ${Object.entries(record.byLevel).map(([k, v]) => `${k} ${
 console.log(`road markers: up ${upKind || 'none'} ${upScored ? 'scoreable' : 'not scored'}`
   + (record.upMarker ? ` (${record.upMarker.marker}/${record.upMarker.known} sessions, ${record.upMarker.accel} accelerant)` : '')
   + ` | down ${downKind || 'none'} ${downScored ? 'scoreable' : 'not scored'}`
-  + (record.downMarker ? ` (${record.downMarker.marker}/${record.downMarker.known} sessions)` : ''));
+  + (record.downMarker ? ` (${record.downMarker.marker}/${record.downMarker.known} sessions)` : '')
+  + (record.bothMarker ? ` | both roads unscoreable ${record.bothMarker.marker}/${record.bothMarker.known} sessions` : ''));
 {
   const s = scoreableOf(entry), gi = record.goingIn;
   console.log(`scoreable tomorrow: ${s.hard.length} level(s)${s.hard.length ? ` (${s.hard.map((h) => `${h.lvl} ${h.kind}`).join(', ')})` : ''}`

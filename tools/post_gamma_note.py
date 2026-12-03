@@ -360,6 +360,18 @@ def compose(d, changes=()):
         if um.get("known") and um.get("marker")
         else ""
     )
+    # Each road's own count has been in the note since 11-12 and 11-24. The
+    # sharper number, asked for on 11-25, is how often BOTH roads quoted an
+    # unscoreable level on the same session: on those nights every level a
+    # reader is handed is one the record never tests. Printed alongside the
+    # per-road counts so the caveat cannot read as narrower than it is.
+    bm = rec.get("bothMarker") or {}
+    both_often = (
+        f" On {bm['marker']} of those {bm['known']} sessions it was true of both roads "
+        f"at once, so on those days nothing the roads named was a level the record tests."
+        if bm.get("known") and bm.get("marker")
+        else ""
+    )
 
     if dn and up:
         both = (
@@ -375,7 +387,7 @@ def compose(d, changes=()):
             both += f" On the record {dn_often}."
         elif up_often:
             both += f" On the record {up_often} sessions."
-        lines.append(both)
+        lines.append(both + both_often)
     elif dn:
         how_often = (
             f" That has been the case on {dm['marker']} of the {dm['known']} "
@@ -388,6 +400,7 @@ def compose(d, changes=()):
             f"short-gamma strike. Dealers sell into it rather than defend it, so the map "
             f"draws it as a marker and the record never scores it as a floor."
             + how_often
+            + both_often
         )
     elif up:
         how_often_up = (
@@ -401,6 +414,7 @@ def compose(d, changes=()):
             f"strike. Dealers have to buy into strength there, so the map draws it as a "
             f"marker of where a move speeds up and the record never scores it as a ceiling."
             + how_often_up
+            + both_often
         )
 
     # How much of tomorrow's map the record will be able to score, said before
@@ -542,6 +556,17 @@ def compose_short(d, changes=()):
                 g += f" The {soft[0]['lvl']} pin counts only if the day grades RANGE."
             if trig.get("downScored") is False or trig.get("upScored") is False:
                 g += " The other levels above are markers the map reports and never grades."
+                # How often that has been true of BOTH roads at once (candidate
+                # logged 11-25). Each road's own count has been in the long note
+                # since 11-12 and 11-24; the short note never carried either, and
+                # the sharper number is the one session where every level a reader
+                # is handed is outside what the grade tests. Reported only.
+                bm = (d.get("record") or {}).get("bothMarker") or {}
+                if bm.get("known") and bm.get("marker"):
+                    g += (
+                        f" On {bm['marker']} of {bm['known']} graded sessions that was true "
+                        f"of both roads at once."
+                    )
         else:
             g = "No level above is one the record can grade, they are all markers."
         lines.append(g)

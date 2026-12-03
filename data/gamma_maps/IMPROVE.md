@@ -131,7 +131,7 @@ or date rule: rewrite it so it goes out on the next note.
 - `record.blankByBranch` is DOWN 9, UP 1, WHIPSAW 1 across the 11 blank sessions. The note has said "9 of the 11 walked the DOWN road" since 11-20, but the underlying asymmetry keeps getting worse, not better: nine straight negative books have had nothing to promise below spot. This and the `downMarker` candidate are one question and it is now the largest honest gap in the product, not a reporting nit.
 - `expected` is 14.37 again, unchanged from the 11-19 map. Ninth data point on the yardstick-chasing-its-own-volatility candidates (11-04, 11-05, 11-08, 11-12, 11-17, 11-18, 11-19). It remains the oldest measurement on this list that is both unstarted and unblocked: `expected` comes off the price history, not the book, so it can be replayed over the ledger without waiting for anything.
 
-- `record.upMarker` shipped tonight at 17 of 33 and `record.downMarker` is 22 of 27. On most nights BOTH IF rows quote a level the grader never scores, which means the roads a reader acts on are mostly unfalsifiable and the record rests on the flip and the RANGE pin. Count the nights where up AND down are both unscoreable; that is the selection problem in its sharpest form, and it is the same finding as the blank-session and negative-book candidates rather than a new one.
+- `record.upMarker` shipped tonight at 17 of 33 and `record.downMarker` is 22 of 27. On most nights BOTH IF rows quote a level the grader never scores, which means the roads a reader acts on are mostly unfalsifiable and the record rests on the flip and the RANGE pin. Count the nights where up AND down are both unscoreable; that is the selection problem in its sharpest form, and it is the same finding as the blank-session and negative-book candidates rather than a new one. (Shipped 2026-12-03 as `record.bothMarker`, 20 of 33; see Done.)
 - The 2026-11-23 session is the accelerant's own physics being right and unmeasured: the map named accel 695 on a -$5.54B book with spot 690.87, price closed 722.51 (2.2 typical days up), and the session booked 0/0 because every named level was reported-only. If the accelerant is to stay unscoreable, fine, but it may deserve a claim of its own SHAPE rather than a ceiling's: "a close above the accelerant finishes at least one typical day above spot" is falsifiable and is what the short-gamma read actually predicts. Do not build it off this one session; count how often a close above `accel` is followed by a big up day over the ledger first.
 - `expected` is 28.51 tonight, up from 14.37 on 11-20, after 12.55 (11-17), 19.99 (11-11), 14.76 (11-08) and 8.05 (11-03). It has now more than tripled and halved inside three weeks, and REACH with it is +/- 42.77, which is why a flip 8.99 away counts as comfortably scoreable. Sixth data point on the yardstick-chasing-its-own-volatility candidates (11-04, 11-05, 11-08, 11-12, 11-17) and still the oldest unstarted measurement on this list. Pick one window, replay it against the ledger, and stop logging the drift.
 - The UP road's end note ("6k calls, dealers buy into strength") is flush with the right edge of the canvas again on the 2026-11-24 map. The 11-03 wrap holds but the gutter has had no visible margin for well over a week now; this is a standing cosmetic note, not a new one.
@@ -182,7 +182,53 @@ or date rule: rewrite it so it goes out on the next note.
   than simply disagreeing by a few points. Check that before the SKILL.md "review once
   ~15 entries have it" audit treats all four sources as comparable.
 
+- The per-road marker caveats (shipped 11-12 and 11-24) are in `compose` only, which is
+  `--style long`; the published note is `compose_short`. Two shipped "the note now says
+  so" improvements have therefore never been seen by a reader. Audit the rest of
+  `compose` against `compose_short` and either port what matters or delete the long
+  style, because having two captions means every future note change has to be made
+  twice and the one that ships is the one nobody edits.
+- `flips` survivors on the 2026-12-03 book reads 794.89 against a 738.86 spot, 56 points
+  over, after 782.62 (43 points over) on 12-02. Second sighting, both on positive-gamma
+  books, so the degenerate-proxy suspicion from 12-02 now has two data points rather
+  than one. Do not include `survivors` in the SKILL.md four-source audit until this is
+  explained; a number that large is not a disagreement, it is a broken estimate.
+- `accel` was undefined again on the 2026-12-03 book while `brake` 743 and `gate` 745
+  both exist. Second consecutive night, which is the mirror the 12-02 candidate asked
+  about: on a positive-gamma book the short-gamma strike above spot is squeezed out the
+  same way the long-gamma one is on a negative book. Worth checking the per-side WALL
+  candidate against both at once rather than as two separate ordering bugs.
+- `bothMarker` is 20 of 33 on the night it shipped, which means the sharpest honest
+  number the note carries is also one of its largest. Watch whether it falls as the
+  book regime changes; if it stays near two thirds over the next 20 sessions, the
+  conclusion is that the three-road frame mostly names markers and the fix is upstream
+  of any reporting, not another count.
+
 ## Done
+### 2026-12-03
+`record.bothMarker`: of the 33 graded sessions where the down road's kind is on
+record, 20 had BOTH roads quoting a level the grader never scores. The per-road
+counts have been computed since 11-12 (`downMarker`, 27/33) and 11-24 (`upMarker`,
+21/39), and the 11-25 candidate asked for the intersection as "the selection problem
+in its sharpest form". It is now computed every night and the short note prints it
+beside the markers sentence.
+
+Mechanics: `downPick(e)` and `upPick(e)` are hoisted out of the `record` object so
+all three counts read an entry the same way instead of three near-copies drifting
+apart; `downMarker` and `upMarker` were rewritten onto them and print identical
+numbers to before the refactor (down 27/33, up 21/39 with 20 accelerant), which is
+the regression check. `bothMarker` shares `downMarker`'s denominator deliberately
+(entries with a non-null `shelf` and no `shelfKind` predate 2026-10-22 and carry no
+recoverable kind) rather than inventing a wider one. Reported only: nothing is graded
+differently and no level moved.
+
+A second finding fell out of building it. The per-road caveat paragraphs shipped
+11-12 and 11-24 live in `compose`, which is `--style long`; the published default is
+`compose_short`, so neither per-road count has ever actually reached a reader. The
+`bothMarker` sentence was therefore put in `compose_short` (the long path got it too,
+appended to all three caveat branches). Any past or future "the note now says X"
+claim needs checking against `compose_short`, not `compose`.
+
 ### 2026-12-02
 The short note names the levels the record will grade ("Graded tonight: 726.77 flip,
 734 cushion, 740 brake and 745 ceiling"), and the flip usually sorts first because it
