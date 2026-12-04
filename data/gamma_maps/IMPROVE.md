@@ -182,12 +182,6 @@ or date rule: rewrite it so it goes out on the next note.
   than simply disagreeing by a few points. Check that before the SKILL.md "review once
   ~15 entries have it" audit treats all four sources as comparable.
 
-- The per-road marker caveats (shipped 11-12 and 11-24) are in `compose` only, which is
-  `--style long`; the published note is `compose_short`. Two shipped "the note now says
-  so" improvements have therefore never been seen by a reader. Audit the rest of
-  `compose` against `compose_short` and either port what matters or delete the long
-  style, because having two captions means every future note change has to be made
-  twice and the one that ships is the one nobody edits.
 - `flips` survivors on the 2026-12-03 book reads 794.89 against a 738.86 spot, 56 points
   over, after 782.62 (43 points over) on 12-02. Second sighting, both on positive-gamma
   books, so the degenerate-proxy suspicion from 12-02 now has two data points rather
@@ -203,8 +197,53 @@ or date rule: rewrite it so it goes out on the next note.
   book regime changes; if it stays near two thirds over the next 20 sessions, the
   conclusion is that the three-road frame mostly names markers and the fix is upstream
   of any reporting, not another count.
+- The compose-vs-compose_short audit (12-03 candidate) is resolved except for one
+  decision: `--style long` still exists and nothing calls it. Everything in it that is
+  not now in the short note is a deliberate omission documented in the short note's
+  docstring and carried on the record page (the nightly history line, the by-type
+  `byLevel` table and its worst-carrier sentence, the flip-demotion explainer in its
+  long form, and the `scoreable.history` thin/rest/none counts). The remaining work is
+  to delete `compose` and the `--style` flag, or to state in the docstring that the long
+  style is a debugging view and not a publishing path. Deleting it is the cheaper
+  long-run answer and nothing depends on it, but it is a ~300-line removal, not a
+  20-minute one.
+- `flips.survivors` on the 2026-12-04 book reads 832.16 against a 739.27 spot, 93 points
+  over, after 794.89 (56 over) on 12-03 and 782.62 (43 over) on 12-02. Third consecutive
+  sighting and the error is growing, all three on positive-gamma books. Treat the
+  survivors proxy as broken rather than disagreeing until it is explained, and keep it
+  out of the SKILL.md four-source flip audit.
+- `blankByBranch` is now published, which means the DOWN-road lean is a number a reader
+  can watch. It is 11 of 15 and has been the majority road all month; if it keeps
+  climbing the honest follow-up is the long-standing question of whether the map has any
+  scoreable down-side claim to make on a short-gamma book, not another count.
+- The "EMPTY / 736 to 739, nothing here" note on the 2026-12-04 map sits directly under
+  the DOWN polyline, and the RANGE wave crosses the UP road twice between the pin and
+  the brake. Both are the road-aware-placement candidate again; the halo keeps them
+  readable.
 
 ## Done
+### 2026-12-04
+The blank-session road lean now ships. The published note already said "15 of 40
+sessions scored nothing, so the rate covers 25" and stopped there; `compose` has
+additionally said which road those blanks walked since 11-08, and the published
+caption has never carried it. Tonight it reads "11 of those walked the DOWN road, so
+the rate leans on the sessions where the map had a level to be graded on." That is the
+one fact about the blanks a reader cannot reconstruct from the bare count, and it makes
+the published rate read as narrower, not better.
+
+Mechanics: lifted the `blankByBranch` majority-road block out of `compose` into
+`compose_short`, appended to the same `rl` string as the blank count rather than as its
+own paragraph (the short note is deliberately one paragraph per idea and this is the
+same idea). Same guard as the long version: printed only when one road holds strictly
+more than half the blanks and is not "unknown", so a scattered split is never written up
+as a pattern. Reported only, nothing is graded differently, no level moved. Changelog
+entry added for 2026-12-04.
+
+This was the top of the 12-03 "audit `compose` against `compose_short`" candidate. The
+rest of that audit came back clean: every other long-caption paragraph missing from the
+short note is a deliberate omission named in its docstring and carried on the record
+page. What is left of the candidate is only whether to delete the dead long style.
+
 ### 2026-12-03
 `record.bothMarker`: of the 33 graded sessions where the down road's kind is on
 record, 20 had BOTH roads quoting a level the grader never scores. The per-road

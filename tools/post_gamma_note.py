@@ -618,6 +618,23 @@ def compose_short(d, changes=()):
                 f" {blank} of {rec['sessions']} sessions scored nothing, so the rate covers "
                 f"{rec['sessions'] - blank}."
             )
+            # The blanks are not scattered across the three roads: through
+            # 2026-12-03, 11 of the 15 walked DOWN. That makes the published
+            # rate an average over the days the map had a level it was willing
+            # to be graded on, not over all days, and it is the one blank-
+            # session fact a reader cannot reconstruct from the bare count.
+            # It has been in the long caption since 11-08 and the published
+            # note has never carried it. Printed only when one road holds more
+            # than half, so a scattered split is not written up as a pattern.
+            # Reported only; nothing is graded differently.
+            by = rec.get("blankByBranch") or {}
+            if by:
+                road, n = max(by.items(), key=lambda kv: kv[1])
+                if n > blank / 2 and road != "unknown":
+                    rl += (
+                        f" {n} of those walked the {road} road, so the rate leans on the "
+                        f"sessions where the map had a level to be graded on."
+                    )
         paired = rec.get("paired") or {}
         if paired.get("both"):
             rl += (
