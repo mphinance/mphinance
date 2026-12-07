@@ -146,6 +146,39 @@ def last_call_line(d):
     return f"{head} {detail[0].upper()}{detail[1:]}."
 
 
+def scoreable_history(hard, hist):
+    """How nights that went in this thin have ended up, as one trailing sentence.
+
+    Shared by both captions so the prospective count cannot drift between them
+    (same discipline as the 11-12/11-24/11-25 marker counts, which were hoisted
+    for the same reason). Reported only: nothing is graded differently, and the
+    sentence can only ever make the map read as a narrower claim.
+    """
+    hist = hist or {}
+    thin, rest, none = hist.get("thin") or {}, hist.get("rest") or {}, hist.get("none") or {}
+    if len(hard) <= 1 and thin.get("sessions") and thin.get("blank"):
+        out = (
+            f" Of the {thin['sessions']} sessions that went in this thin, "
+            f"{thin['blank']} ended up scoring nothing at all."
+        )
+        # A night that commits NOTHING is thinner than the bucket above, which
+        # lumps it in with nights that committed exactly one level and so quotes
+        # the friendlier number. Print the exact bucket too, with its own count,
+        # once it is past noise.
+        if not hard and none.get("sessions", 0) >= 5:
+            out += (
+                f" {none['sessions']} of those went in naming nothing at all, "
+                f"as this one does, and {none['blank']} of them scored nothing."
+            )
+        return out
+    if len(hard) > 1 and rest.get("sessions"):
+        return (
+            f" {rest['sessions']} sessions have gone in with two or more, and "
+            f"{rest['blank']} of those still scored nothing."
+        )
+    return ""
+
+
 def compose(d, changes=()):
     """The caption. Short, factual, no voice."""
     sym = d["symbol"]
@@ -438,28 +471,7 @@ def compose(d, changes=()):
             )
         if soft:
             head += f" The {soft[0]['lvl']} pin is added to that only if the day grades RANGE."
-        hist = sc.get("history") or {}
-        thin, rest = hist.get("thin") or {}, hist.get("rest") or {}
-        none = hist.get("none") or {}
-        if len(hard) <= 1 and thin.get("sessions") and thin.get("blank"):
-            head += (
-                f" Of the {thin['sessions']} sessions that went in this thin, "
-                f"{thin['blank']} ended up scoring nothing at all."
-            )
-            # A night that commits NOTHING is thinner than the bucket above,
-            # which lumps it in with nights that committed exactly one level
-            # and so quotes the friendlier number. Print the exact bucket too,
-            # with its own count, once it is past noise. Reported only.
-            if not hard and none.get("sessions", 0) >= 5:
-                head += (
-                    f" {none['sessions']} of those went in naming nothing at all, "
-                    f"as this one does, and {none['blank']} of them scored nothing."
-                )
-        elif len(hard) > 1 and rest.get("sessions"):
-            head += (
-                f" {rest['sessions']} sessions have gone in with two or more, and "
-                f"{rest['blank']} of those still scored nothing."
-            )
+        head += scoreable_history(hard, sc.get("history"))
         lines.append(head)
 
     lines.append(
@@ -517,8 +529,10 @@ def compose_short(d, changes=()):
     """The short note: the session, the three roads, then one honest line on the record.
 
     Everything the long caption explains at length (history, by-type table, flip
-    demotion, marker caveats, scoreable-history counts) lives on the record page
-    behind RECORD_URL. The long caption is still available with --style long.
+    demotion, marker caveats) lives on the record page behind RECORD_URL. The
+    long caption is still available with --style long. The scoreable-history
+    count moved out of that list on 2026-12-06 and now ships here too, on the
+    "Graded tonight" paragraph, via `scoreable_history`.
     """
     sym = d["symbol"]
     nxt = d.get("nextSession")
@@ -569,6 +583,13 @@ def compose_short(d, changes=()):
                     )
         else:
             g = "No level above is one the record can grade, they are all markers."
+        # How nights this thin have ended up, asked before the session instead
+        # of reported as a blank after it. The long caption has carried it since
+        # 11-17 but the long caption is not the published path (12-03 finding),
+        # so a reader has only ever been told the count in hindsight. It belongs
+        # on this paragraph rather than its own: the paragraph is already about
+        # what tomorrow's grade can rest on, and this is the same idea.
+        g += scoreable_history(hard, sc.get("history"))
         lines.append(g)
 
         # That list names the flip, often first, on a night when the tool has

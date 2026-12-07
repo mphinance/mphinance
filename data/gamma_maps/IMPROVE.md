@@ -221,7 +221,63 @@ or date rule: rewrite it so it goes out on the next note.
   the brake. Both are the road-aware-placement candidate again; the halo keeps them
   readable.
 
+- `flips.survivors` is null on the 2026-12-06 book (netGEX -$6.17B), after 832.16,
+  794.89 and 782.62 on the three positive-gamma nights before it. So the survivors
+  proxy has now produced either an absurd number or no number at all on four
+  consecutive nights and has never once been usable. The 12-02/12-03/12-04 candidates
+  asked whether it degenerates on positive books; the answer looks broader than that.
+  Keep it out of the SKILL.md four-source flip audit until it is explained.
+- `gate` and `brake` are both undefined again on the 2026-12-06 book at netGEX
+  -$6.17B, the first negative book since 11-27. The positive stretch (11-29 to 12-04)
+  named real levels every night and `byLevel.brake` is now 6/7 off it; the negative
+  regime goes straight back to committing one level or none. That is the clearest
+  statement yet of the long-running negative-book candidate: the problem is not the
+  WALL threshold in general, it is that a short-gamma book has no long-gamma strike
+  for the map to name.
+- The only scoreable level on the 2026-12-06 map is the 736.92 flip, which is also the
+  worst row in `byLevel` at 8/19. So tomorrow's entire grade rests on the level type
+  with the losing record, and the note says both facts in consecutive paragraphs
+  without joining them. The 12-04 candidate about generalising the flip caveat to
+  "the level being graded with the worst record" is the right home for this; do not
+  write a one-off sentence for the single-level case.
+- `byLevel.brake` is 6/7 after the positive-gamma week. If it reaches MIN_LEVEL_ROW
+  (10) while still net-winning, it is the mirror of the flip caveat and the note could
+  say when a level being graded is AHEAD in its own record. Hold until 10 tries; the
+  same ranking caution that gated the flip sentence applies here.
+- The "UP - 736.92 FLIP / dealers stop chasing, start braking" note runs to the right
+  edge of the 2026-12-06 canvas with the final word touching it. Standing right-edge
+  gutter candidate (11-19, 11-24, 11-29 and most nights since); tonight is the first
+  render where a word looks clipped rather than merely flush. Cosmetic, IMPROVE.md
+  only, but it has crossed from tight to actually touching.
+
+
 ## Done
+### 2026-12-06
+The prospective blank count now ships. The published note has counted blank sessions
+in hindsight since 11-08 ("15 of 41 sessions scored nothing, so the rate covers 26"),
+but how thin a map is going IN is known the night it is drawn, and the long caption
+has carried that since 11-17. The long caption is not the published path (the 12-03
+finding), so no reader has ever seen it. Tonight the note reads "Of the 20 sessions
+that went in this thin, 12 ended up scoring nothing at all", on a night whose only
+scoreable level is the 736.92 flip.
+
+Mechanics: lifted the thin/none/rest block out of `compose` into a shared
+`scoreable_history(hard, hist)` and called it from both captions, rather than copying
+the sentence into `compose_short` and letting the two drift. Same hoist discipline as
+the 12-03 `downPick`/`upPick` refactor. Regression check: `--style long` output on
+tonight's sidecar is byte-identical before and after the change (`diff` clean). The
+`none >= 5` sub-count, which keeps a zero-level night out of the friendlier one-level
+bucket, comes along with it and will first print on a night with no scoreable level
+at all. Appended to the "Graded tonight" paragraph rather than added as its own, since
+the short note is one paragraph per idea and this is the same idea. Reported only:
+nothing is graded differently, no level moved, and it can only make the map read as a
+narrower claim.
+
+The `compose_short` docstring listed scoreable-history counts as a deliberate omission
+carried on the record page. That line is now wrong and was updated, which closes the
+11-17 and 11-18 `none`-bucket candidates as reader-facing rather than long-caption-only.
+Changelog entry added for 2026-12-06.
+
 ### 2026-12-04
 The blank-session road lean now ships. The published note already said "15 of 40
 sessions scored nothing, so the rate covers 25" and stopped there; `compose` has
