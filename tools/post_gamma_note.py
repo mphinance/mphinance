@@ -614,8 +614,19 @@ def compose_short(d, changes=()):
             flip_misses = flip_row["total"] - flip_row["hits"]
             all_misses = (rec_now.get("total") or 0) - (rec_now.get("hits") or 0)
             share = f", {flip_misses} of the {all_misses} misses so far," if all_misses else ""
+            # "one of them" pointed at the Graded-tonight list two sentences
+            # back, and on a one-level night (2026-12-07 map: the flip alone)
+            # there was no "them" for it to point at. Name the list instead of
+            # pronouning it, and say so when the flip IS the whole list, which
+            # is the night the caveat matters most. Wording only; the numbers,
+            # the gates and the grade are untouched.
+            whole = (
+                "the only name on that list"
+                if len(hard) == 1
+                else "one of the names on that list"
+            )
             lines.append(
-                f"The flip is one of them and it is behind in the record at "
+                f"The flip is {whole} and it is behind in the record at "
                 f"{flip_row['hits']} of {flip_row['total']}{share} which is why the IF row "
                 f"above does not lead with it. That split was read off the record after the "
                 f"fact, so it is a thing to watch, not a finding."

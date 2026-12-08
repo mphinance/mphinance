@@ -250,8 +250,61 @@ or date rule: rewrite it so it goes out on the next note.
   render where a word looks clipped rather than merely flush. Cosmetic, IMPROVE.md
   only, but it has crossed from tight to actually touching.
 
+- The published note carried two different "21"s in consecutive sentences on the
+  2026-12-07 map: `bothMarker` 21 of 36 graded sessions with both roads unscoreable,
+  and 21 sessions that went in this thin. Both numbers are right and the collision is
+  a coincidence of tonight's counts, but the two sentences sit in the same paragraph
+  and a reader has no way to tell them apart. If it recurs, the fix is to name the
+  denominator in each ("21 of 36 sessions" / "21 of the 42"), not to drop either.
+- `gate` and `brake` are both undefined again on the 2026-12-07 book at netGEX
+  -$5.80B, the second consecutive negative night after the 12-06 one. Unchanged from
+  12-06 except the count: the negative regime names one level or none, and tomorrow's
+  entire grade again rests on the flip, the worst row in `byLevel` at 8/19. Two nights
+  running is not yet a stretch; the 12-06 note that the generalisation candidate is the
+  right home for the single-level case still stands.
+- `flips.survivors` is null again on the 2026-12-07 book, the fifth consecutive night
+  the proxy has produced either an implausible number or none at all. Keep it out of
+  the SKILL.md four-source flip audit.
+- `record.blank` is 16 of 42 with 12 of those on the DOWN road, and `bothMarker` is
+  21 of 36. Nothing new; logging the counts so the streak is not lost.
+- The "UP - 735.73 FLIP / dealers stop chasing, start braking" note and the
+  "DOWN - 715 PUT WALL / 62k puts. the fight is here" note both end flush with the
+  forward panel's right edge on the 2026-12-07 map, as does the "BELOW THE FLIP /
+  dealers chase" regime caption. Standing right-edge gutter candidate; this is the
+  second night running (12-06) that a word has looked like it is touching rather than
+  merely close. Cosmetic, but three captions at the edge in one render is the most it
+  has ever been.
+
 
 ## Done
+
+### 2026-12-07
+The flip caveat shipped 12-02 opened "The flip is one of them", and "them" pointed at
+the Graded-tonight list two sentences back, across the markers sentence and the
+thin-night sentence added since. On the 2026-12-07 map that list is the 735.73 flip and
+nothing else, so the published note would have read "The flip is one of them" with no
+"them" anywhere in the note to point at. The caveat fires precisely on nights the flip
+is being graded and is behind in its own record, which correlates with thin books, so
+the one-level case is not a rare edge: it is the case the sentence was written for.
+
+Now reads "The flip is the only name on that list" when `hard` has one entry and "one
+of the names on that list" otherwise. Named the list rather than pronouning it, so the
+sentence stands on its own however far it has drifted from the paragraph above, and the
+one-level phrasing says the thing the reader most needs on that night, which is that
+the whole grade rests on the losing row.
+
+Deliberately did NOT say "the only level graded tomorrow": the soft `chartPin` is also
+graded if the day comes in RANGE, and the paragraph above has just told the reader so.
+"That list" is the Graded-tonight list, which is the only list in the note and excludes
+the conditional pin by construction.
+
+Both branches exercised by loading `compose_short` directly against tonight's sidecar
+and a copy with a second hard level spliced in; the rest of the composed note is
+byte-identical either way, since the patch is one f-string. Wording only: no level
+moved, no gate changed, no number in the note is different, and the five conditions
+that fire the caveat are untouched. Caption fix, so IMPROVE.md only and no changelog
+entry (SKILL.md, Michael 2026-11-08). The map and the PNG were not touched, so step 1
+was not re-run.
 ### 2026-12-06
 The prospective blank count now ships. The published note has counted blank sessions
 in hindsight since 11-08 ("15 of 41 sessions scored nothing, so the rate covers 26"),
