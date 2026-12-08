@@ -33,13 +33,13 @@ Say it: A delayed 10-Q and a rate decision on the same afternoon is two-sided ga
 Be honest on all four. Where it worked, where it died.
 
 - RKLB: resistance 60/61, sell a call at 60, wait for 62 on volume. Thursday 60.13 (high 61.44), Monday 54.49. Right at the top.
-- INTC: do not lose 58, out at 58.7. Thursday 63.06, Monday 55.64. Broke the line, dead.
+- INTC: went long, trend line held, out at 58.7, want 62. Thursday 63.06 (high 63.92), Monday 55.64. Stop hit Friday.
 - HL: like the 12 and 12.50 puts. Thursday not recorded, Monday 13.17 (+1.29%). Still alive.
-- NBIS: published Dec 4: sell the 90 put at 101.65. Thursday 101.65, Monday 93.71 (-7.8%). Two dollar cushion.
+- NBIS: published Dec 4: sell the 90 put at 101.65. Thursday 101.65, Monday 93.71 (-7.8%). 3.71 cushion left.
 
 - RKLB tagged 61.44 Thursday, the exact shelf called on air, then gave back 9% in two sessions. After the bell Monday, DOT and FAA announced two rule changes to streamline commercial spaceflight, aiming at 10,000 licensed launches a year by 2035. Neutron's landing barge also progressed. The catalyst arrived from below 55 instead of above 62.
-- INTC closed 55.64, under the 58.7 out. Say plainly that the setup did not work and where it died.
-- NBIS finished a 5.75B convertible, CoreWeave priced a 3B share and warrant sale the same day, neoclouds sold off. The 90 put sold Dec 4 keeps its strike by about two dollars. That is not a margin of safety.
+- INTC close the loop honestly: he went long Thursday off the trend line, it ran to 63.92, then the 58.7 out he named on air was hit Friday (low 57.68) and it closed 55.64 Monday. The trade worked, then gave it back at the stop. Not a broken setup, a real exit.
+- NBIS: the put sold Dec 4 was 11.65 out of the money at a 101.65 close. Monday it closed 93.71, so the cushion is 3.71, and the intraday low was 92.79, which is 2.79 from the strike. Same contract, a third of the cushion, in one session, on his own convertible plus CoreWeave pricing a 3B share and warrant sale the same day.
 - HL held while gold held 3,750 to 3,770.
 
 ## 4. Metals versus crypto (5 min)
