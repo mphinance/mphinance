@@ -67,6 +67,19 @@ The product moved while the tape was ugly.
 
 Say it: He asked for feedback on Market Health Sunday. Open the page live and read the chat instead of describing it.
 
+## 5b. Code to show off (6 min, screen share)
+
+The engineering is the product story. Pull up the code, not a slide.
+
+- Portfolio Lab: the frontier, the candidate list and the risk decomposition are computed from member holdings on a route of their own. Show the math screen and what it actually returns when one holding is 40% of the book.
+- ETF holdings tracker: issuer roll flags and streak day counting. Unglamorous, and the reason the numbers now tell the truth across a roll.
+- Assignment expiry detection was missing formerly linked accounts. Fixed, and the query moved server side where it belongs.
+- Discord topics endpoint is key gated and feeds the topics sheet and the card from one source.
+- Super DD evidence pack: 79 SEC filings, Form 4s parsed out of the XML, every option strike that matters, and it prints two disagreeing gamma models side by side instead of averaging them into one comfortable number.
+- The best demo of the night: comparing the TraderMatrix long-term note against the Super DD pack on NBIS found the note's five-year table running growth and margin math straight through a corporate separation. That is a real bug, found by pointing two systems at the same stock, and it is published.
+
+Say it: Show the delete rule: the note drops any sentence carrying a figure it cannot tie to its evidence pack, and reports how many it removed. That is the whole trust argument in one line of output.
+
 ## 6. The four bugs promised on air (4 min)
 
 Say what is true, not what sounds good.
