@@ -1364,8 +1364,34 @@ sessions.forEach((d, k) => {
   if (Math.abs(g) < 0.4) return;
   const y1 = Y(prevPx[prevPx.length - 1]), y2 = Y(pts[i].px);
   push(`<line x1="${X(i)}" y1="${y1}" x2="${X(i)}" y2="${y2}" stroke="${C.pin}" stroke-width="2" stroke-opacity="0.55"/>`);
-  const gx = markerXs.some((mx) => Math.abs(mx - X(i)) < 24) ? X(i) + 24 : X(i) + 5;
-  push(`<text x="${gx}" y="${(y1 + y2) / 2 + 3}" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="${C.pin}" fill-opacity="0.85">gap ${g > 0 ? '+' : ''}${g.toFixed(2)}</text>`);
+  // The label used to be pinned 5px right of its own gap line and stepped to
+  // +24 only when a session high/low marker sat near it. Both offsets put it
+  // into the NEXT session's candles, which is the one thing behind it that is
+  // real price: on 2026-12-08 "gap +0.99" was drawn across two red bodies, and
+  // at +5 it reads as sitting on the orange line it annotates (logged 11-27,
+  // 11-29, 11-30). The candles are known here, so the label now picks whichever
+  // side of the line has less behind it, and takes the background halo the
+  // waypoint labels have had since 2026-10-27 for whatever is left.
+  const gLab = `gap ${g > 0 ? '+' : ''}${g.toFixed(2)}`;
+  const gw = textW(gLab, 9.5);
+  const gy = (y1 + y2) / 2 + 3;
+  const candleHits = (x0, x1) => candles.filter((k) => {
+    const cx = (X(k.i0) + X(k.i1)) / 2;
+    if (cx + cw / 2 < x0 || cx - cw / 2 > x1) return false;
+    return Y(k.h) <= gy + 4 && Y(k.l) >= gy - 11;
+  }).length;
+  const markerHits = (x0, x1) => markerXs.filter((mx) => mx + 20 > x0 && mx - 20 < x1).length;
+  const placements = [
+    { x: X(i) + 5, anchor: 'start', x0: X(i) + 5, x1: X(i) + 5 + gw },
+    { x: X(i) - 5, anchor: 'end', x0: X(i) - 5 - gw, x1: X(i) - 5 },
+    { x: X(i) + 24, anchor: 'start', x0: X(i) + 24, x1: X(i) + 24 + gw },
+  ].filter((o) => o.x0 >= PAD_L + 4 && o.x1 <= FWD_X - 4);
+  const gPos = placements
+    .map((o, rank) => ({ o, rank, score: candleHits(o.x0, o.x1) + markerHits(o.x0, o.x1) * 3 }))
+    .sort((a, b) => a.score - b.score || a.rank - b.rank)[0];
+  const gAt = gPos ? gPos.o : { x: X(i) + 5, anchor: 'start' };
+  const G_HALO = `stroke="${C.bg}" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" stroke-opacity="0.9"`;
+  push(`<text x="${gAt.x.toFixed(1)}" y="${gy}" text-anchor="${gAt.anchor}" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="${C.pin}" fill-opacity="0.85" ${G_HALO}>${gLab}</text>`);
 });
 push(`<text x="${PAD_L + 8}" y="${PAD_T + 20}" font-family="'JetBrains Mono',monospace" font-size="11" fill="${C.dim}" letter-spacing="2">THE LAST ${sessions.length} SESSIONS</text>`);
 // Last night's call, drawn back over the session it was made for. Green means

@@ -276,7 +276,57 @@ or date rule: rewrite it so it goes out on the next note.
   has ever been.
 
 
+- The "UP - 733.16 FLIP / dealers stop chasing, start braking" note on the 2026-12-09
+  map was logged on 12-06 and 12-07 as looking clipped. Measured it: the note ends at
+  x=1541 on a 1600-wide canvas with `W - PAD_R` at 1560, so it is 19px short of the
+  panel border and not clipped at all. The gutter cap is working; what the eye is
+  reading as clipping is the complete absence of visible margin. If anything ships
+  here it should be an explicit right-edge pad in `availW` and `gutterNeed`, not a
+  wrap fix, and the tag line (13px, never wrapped, never measured against the edge) is
+  the only text in that gutter with no constraint on it at all.
+- Third consecutive negative book (netGEX -$2.34B, -$5.80B on 12-07, -$6.17B on 12-06)
+  with `gate` and `brake` both undefined. Tomorrow's entire grade again rests on the
+  733.16 flip, the worst row in `byLevel` at 8/19. Three nights running is now a
+  stretch, not a coincidence; the negative-book candidate and the 12-04 generalisation
+  candidate are the same finding and `byLevel` still has only one row at 10+ tries, so
+  neither can ship yet.
+- `record.blank` is 17 of 43 and blanks by road are DOWN 13, UP 3, WHIPSAW 1. The DOWN
+  road is 76% of every blank session. Unchanged from 12-07 except the count.
+- `flips.survivors` is null for the sixth consecutive night. Keep it out of the
+  SKILL.md four-source flip audit.
+- The gap-label scorer treats a candle as a hit if its full high-to-low box crosses the
+  label band, which over-counts a long wick that only grazes it. Good enough at three
+  gaps a night, but if the label ever picks an obviously worse side, the wick/body
+  split is the first thing to look at.
+
+
 ## Done
+
+### 2026-12-08
+The gap label has been logged four times (11-27, 11-29, 11-30, and again on the
+2026-12-06 list) as drawn over the orange gap line it annotates. It was pinned at
+`X(i) + 5`, five pixels right of a 2px line, and stepped to `+24` only when a session
+high/low marker sat within 24px. Both offsets put it to the RIGHT of the line, which is
+where the next session's candles start: on the first 2026-12-09 render "gap +0.99"
+printed across two red bodies with no halo under it, so the digits read through real
+price bars. The 11-27 diagnosis ("needs an offset away from the line") was right about
+the symptom and wrong about the axis; moving it further right is moving it further into
+the candles.
+
+The label now measures both sides. `candleHits` counts candles whose body/wick box
+intersects the label's x span and its ~15px glyph band, `markerHits` counts the
+high/low price markers it would land on (weighted 3, since those are text on text), and
+the three placements (right+5, left-5 end-anchored, right+24) are scored and sorted,
+ties falling back to the old right-first order. Placements that would run past `PAD_L`
+or across the forward divider are dropped before scoring. Whichever side wins, the
+label is now clear of the gap line itself rather than hugging it, which is what the
+original complaint was about. It also takes the background halo the waypoint labels
+have had since 2026-10-27, so residual overlap stays legible instead of relying on the
+placement being perfect.
+
+On the 2026-12-09 render "gap +0.99" moved to the left of its line into empty space and
+"gap -4.86" stayed right, which is the tie case keeping its old position. Cosmetic, so
+IMPROVE.md only and no changelog entry (SKILL.md, Michael 2026-11-08).
 
 ### 2026-12-07
 The flip caveat shipped 12-02 opened "The flip is one of them", and "them" pointed at
