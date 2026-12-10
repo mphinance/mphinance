@@ -986,6 +986,16 @@ const FWD_X = PAD_L + PAST_W;                       // tomorrow starts here
 // clear of another. Defined here because both the history markers and the
 // right-hand gutter measure with it.
 const textW = (s_, px) => String(s_).length * px * 0.62;
+// Right-hand gutter text (the last waypoint's tag and note on each road) used to
+// be allowed to run all the way to W - PAD_R, which is the panel border itself.
+// Measured on the 2026-12-09 map: the UP road's note ended 19px short of the
+// border and read as clipped at 1x purely because there was no visible margin,
+// and that had been logged on 12-06 and 12-07 as looking clipped. The regime
+// captions have always inset themselves by 10; this is the same idea applied to
+// the text that actually reaches the edge, reserved in BOTH places that decide
+// gutter width (the road's own length, and the width a note is wrapped to) so
+// widening it moves the road in rather than forcing an extra wrapped line.
+const GUT_PAD = 14;
 // A waypoint note is a sentence, and the gutter it is drawn into is capped so the
 // roads cannot be squeezed to nothing on a wordy night. The note was measured for
 // the gutter but then drawn at whatever length it happened to be, so when the cap
@@ -1527,7 +1537,7 @@ const gutterNeed = Math.max(0, ...roads.map((r) => {
   if (r.wave) return textW(r.key, 15);
   if (!r.pts.length) return 0;
   const w = r.pts[r.pts.length - 1];
-  return Math.max(textW(`${r.key} \u00b7 ${w.tag} *`, 13), textW(w.note, 11));
+  return GUT_PAD + Math.max(textW(`${r.key} \u00b7 ${w.tag} *`, 13), textW(w.note, 11));
 }));
 const ROAD_W = FWD_W - Math.min(Math.max(210, Math.ceil(gutterNeed) + 30), Math.round(FWD_W * 0.46));
 
@@ -1596,7 +1606,7 @@ for (const r of roads) {
     // behind it there is the chart's own history. Those notes are now wrapped to
     // the room between the dot and the divider, and get a third line, because
     // that column is roughly a third the width the gutter gives the last stop.
-    const availW = last ? (W - PAD_R) - tx : Math.max(80, tx - (FWD_X + 6));
+    const availW = last ? (W - PAD_R - GUT_PAD) - tx : Math.max(80, tx - (FWD_X + 6));
     labels.push({
       x, y, tx,
       anchor: last ? 'start' : 'end',

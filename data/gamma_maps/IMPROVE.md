@@ -276,14 +276,6 @@ or date rule: rewrite it so it goes out on the next note.
   has ever been.
 
 
-- The "UP - 733.16 FLIP / dealers stop chasing, start braking" note on the 2026-12-09
-  map was logged on 12-06 and 12-07 as looking clipped. Measured it: the note ends at
-  x=1541 on a 1600-wide canvas with `W - PAD_R` at 1560, so it is 19px short of the
-  panel border and not clipped at all. The gutter cap is working; what the eye is
-  reading as clipping is the complete absence of visible margin. If anything ships
-  here it should be an explicit right-edge pad in `availW` and `gutterNeed`, not a
-  wrap fix, and the tag line (13px, never wrapped, never measured against the edge) is
-  the only text in that gutter with no constraint on it at all.
 - Third consecutive negative book (netGEX -$2.34B, -$5.80B on 12-07, -$6.17B on 12-06)
   with `gate` and `brake` both undefined. Tomorrow's entire grade again rests on the
   733.16 flip, the worst row in `byLevel` at 8/19. Three nights running is now a
@@ -294,6 +286,23 @@ or date rule: rewrite it so it goes out on the next note.
   road is 76% of every blank session. Unchanged from 12-07 except the count.
 - `flips.survivors` is null for the sixth consecutive night. Keep it out of the
   SKILL.md four-source flip audit.
+- `GUT_PAD` (shipped 2026-12-09) is reserved in `gutterNeed` and `availW`, but the two
+  flip-band regime captions and the LAST CALL / IF rows still carry their own hardcoded
+  `- 10` inset. They agree closely enough that nothing looks wrong, but there are now
+  two constants meaning "right-edge margin". Fold the captions onto `GUT_PAD` the next
+  time anything in that block is touched.
+- The 2026-12-09 book is the FOURTH consecutive negative one with `gate` and `brake`
+  both undefined (netGEX -$3.81B, after -$2.34B, -$5.80B, -$6.17B). Tomorrow's whole
+  grade again rests on the 733.08 flip, the worst row in `byLevel` at 8/19. Four nights
+  running; the negative-book candidate and the 12-04 generalisation candidate remain the
+  same finding and still cannot ship on one 10+ row.
+- `record.blank` is 18 of 44 and blanks by road are DOWN 14, UP 3, WHIPSAW 1. The DOWN
+  road is now 78% of every blank session, up from 76% on 12-08. Unchanged except the count.
+- `flips.survivors` is null for the seventh consecutive night. Keep it out of the
+  SKILL.md four-source flip audit.
+- The "EMPTY / 716 to 719, nothing here" note sits directly under the DOWN road polyline
+  on the 2026-12-09 map and its leader line crosses the road a few pixels above the
+  text. Same road-aware-placement candidate as every prior sighting; the halo holds.
 - The gap-label scorer treats a candle as a hit if its full high-to-low box crosses the
   label band, which over-counts a long wick that only grazes it. Good enough at three
   gaps a night, but if the label ever picks an obviously worse side, the wick/body
@@ -301,6 +310,32 @@ or date rule: rewrite it so it goes out on the next note.
 
 
 ## Done
+
+### 2026-12-09
+The right-hand gutter has been logged on nine separate nights (11-19, 11-24, 11-29,
+12-06, 12-07 and most nights between) as having a caption flush with or apparently
+touching the panel border. The 12-08 entry measured it properly and settled the
+diagnosis: nothing was clipped. The UP road's note ended at x=1541 on a 1600-wide
+canvas with `W - PAD_R` at 1560, four pixels of slack once the wrap cap had done its
+work, and what the eye read as clipping was the complete absence of visible margin.
+That entry named the fix: an explicit right-edge pad in `availW` and `gutterNeed`, not
+a wrap change.
+
+Shipped exactly that. `GUT_PAD = 14` is added to `gutterNeed`, so the pad is reserved
+when the road's length is chosen and the last waypoint's dot simply starts 14px further
+left, and it is subtracted again in `availW`, so a note that would now overrun wraps
+instead of touching the border. Reserving it in both places is the point: padding only
+the wrap width would have bought the margin by forcing an extra wrapped line on exactly
+the wordy nights the gutter cap already exists to handle.
+
+Measured on tonight's render: the UP road's "dealers stop chasing, start braking" now
+ends at 1542 against a 1560 border, 18px of margin where there were 4, and the note is
+still one line. The DOWN road's "116k puts. the fight is here" and the RANGE name moved
+with it. The tag line, flagged in the 12-08 entry as the only gutter text with no
+constraint on it at all, is still never wrapped, but it is measured inside `gutterNeed`
+and is always the shorter of the two, so the pad covers it.
+
+Cosmetic, so no changelog entry (SKILL.md, Michael 2026-11-08).
 
 ### 2026-12-08
 The gap label has been logged four times (11-27, 11-29, 11-30, and again on the
