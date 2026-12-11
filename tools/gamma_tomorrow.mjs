@@ -1180,6 +1180,19 @@ const upKind = upLead == null ? (upTrigger != null ? 'flip' : null)
   : upLead === accel ? 'accelerant' : null;
 const upScored = (upKind === 'brake' || upKind === 'ceiling' || upKind === 'flip') && inReach(upTrigger);
 
+// The chart marks a level past REACH by dimming it and tailing it with `*`, and
+// the ledger writes it as null under `beyond` so it is never scored. The prose
+// did neither: the UP rule quotes the flip whenever the flip is over spot, and
+// the flip is not a strike, so it is the one number on the map that routinely
+// sits well past a typical day. On 10 of the 56 ledger entries (10-30, 11-02,
+// 11-03, 11-05, 11-16 through 11-20, 12-10) the published IF row named an
+// up-side flip between 1.5 and 3.1 typical days away in exactly the voice it
+// uses for a brake two points overhead. Say how far up it is. Reported only:
+// grading reads the ledger's levels and is not touched by this.
+const daysAway = (v) => (Math.abs(v - spot) / expected).toFixed(1);
+const farFlip = flip > spot && !inReach(flip);
+const flipTail = farFlip ? `, ${daysAway(flip)} typical days up` : '';
+
 const sideFilter = (pts_, up) => pts_.filter((w) => w && (up ? w.at > spot : w.at < spot));
 
 const roads = [
@@ -1196,10 +1209,10 @@ const roads = [
       : upTrigger != null ? `up through the ${upTrigger} flip`
       : 'higher',
     rule: gate
-      ? ((flip > spot ? `under the flip (${flip.toFixed(2)}) dealers chase, so it can get there fast. ` : '') + (brake
+      ? ((flip > spot ? `under the flip (${flip.toFixed(2)}${flipTail}) dealers chase, so it can get there fast. ` : '') + (brake
           ? `${accel ? `rips through ${accel.strike}, then ` : ''}stalls at ${brake.strike}: it can wick over, it tends to close under. ceiling ${gate.strike}.`
           : `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}, and it tends to close under that.`))
-      : `${accel ? `rips through ${accel.strike}. ` : ''}no long-gamma strike above spot, so nothing in the book brakes it${flip > spot ? `; over ${flip.toFixed(2)} dealers stop chasing` : ''}.`,
+      : `${accel ? `rips through ${accel.strike}. ` : ''}no long-gamma strike above spot, so nothing in the book brakes it${flip > spot ? `; over ${flip.toFixed(2)} dealers stop chasing${flipTail}` : ''}.`,
     side: -1,
     pts: [
       flip > spot ? { at: flip, tag: `${flip.toFixed(2)} FLIP`, note: 'dealers stop chasing, start braking' } : null,

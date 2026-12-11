@@ -308,8 +308,66 @@ or date rule: rewrite it so it goes out on the next note.
   gaps a night, but if the label ever picks an obviously worse side, the wick/body
   split is the first thing to look at.
 
+- The IF row's reach tail (shipped 2026-12-10) covers the flip only, because the flip
+  is the only number in the UP prose that is not a strike and so the only one that
+  routinely lands past REACH. The DOWN rule quotes `shelf`, `cushion` and `floor`, all
+  of which come off the strike ladder inside `spot +/- BAND`, so they cannot currently
+  be out of reach. If BAND is ever widened, that assumption breaks and the same tail
+  needs to go on the down side; check it before touching BAND.
+- The UP `cond` can still fall through to `up through the ${upTrigger} flip` with no
+  reach tail on it, so an out-of-reach flip could head the IF row with nothing marking
+  the distance. It did not fire on any of the 10 historical far-flip nights (`accel`
+  was non-null each time, so the cond led with the accelerant) and did not fire
+  2026-12-10 either. Left alone deliberately: the tail belongs in the sentence, not in
+  the "IF it goes" header, and the right fix if it ever fires is probably not to quote
+  an unreachable level as a trigger at all.
+- `flips.survivors` is null for the eighth consecutive night on the 2026-12-10 book
+  (netGEX -$6.87B). Keep it out of the SKILL.md four-source flip audit.
+- The 2026-12-10 book is the FIFTH consecutive negative one with `gate` and `brake`
+  both undefined (netGEX -$6.87B, after -$3.81B, -$2.34B, -$5.80B, -$6.17B). This one
+  goes further than the four before it: the flip is ALSO past REACH, so the map commits
+  nothing scoreable at all except the 705 pin on a RANGE day. The negative-book
+  candidate is now five nights deep and this is its worst case.
+- `record.blank` is 19 of 45 and blanks by road are DOWN 15, UP 3, WHIPSAW 1. The DOWN
+  road is 79% of every blank session, up from 78% on 12-09. Unchanged except the count.
+- The "705 PIN / short gamma, so it chops hard" note and the "EMPTY / 701 to 703,
+  nothing here" note both sit on the DOWN road polyline on the 2026-12-10 map, and the
+  green UP road crosses "6k calls, dealers buy into strength" under the 710 ACCELERANT.
+  Three sightings of the road-aware-placement candidate in one render, which is the
+  most it has produced on a single night. The halo holds all three.
+
 
 ## Done
+
+### 2026-12-10
+The chart has marked an out-of-reach level since 10-29: dimmed, tailed with `*`, and
+written to the ledger as null under `beyond` so the grader can never score it. The
+prose never learned the same manners. The UP road's rule quotes the flip whenever the
+flip is above spot, and the flip is the one number on the map that is not a strike, so
+it is not held inside the `spot +/- BAND` strike window the way `brake`, `gate`,
+`accel`, `shelf` and `cushion` are. It can sit anywhere.
+
+Counted it over the ledger before building it, which is the house rule. Of 56 entries,
+10 carried an up-side flip past REACH: 10-30 (3.13 typical days up), 11-02 (1.82),
+11-03 (1.52), 11-05 (2.41), 11-16 (2.00), 11-17 (2.44), 11-18 (2.02), 11-19 (2.36),
+11-20 (2.98) and 12-10 (2.44). `brake` and `gate` were null on every one of the 10, so
+all 10 took the no-gate branch and published "over X dealers stop chasing" in exactly
+the voice that sentence uses for a brake two points overhead. 18% of published nights
+named a level between one and a half and three typical days away as if it were on the
+way.
+
+Shipped `flipTail`: when `flip > spot` and `!inReach(flip)`, the sentence gains
+", N typical days up". One helper (`daysAway`), one flag, and the tail is interpolated
+into both places the UP rule quotes the flip (the gate branch's "under the flip (X)
+dealers chase" parenthetical and the no-gate branch's "over X dealers stop chasing").
+Tonight's IF row reads "no long-gamma strike above spot, so nothing in the book brakes
+it; over 726.09 dealers stop chasing, 2.4 typical days up" and still fits one line in
+the panel.
+
+Reported only. `inReach` already decided what the ledger stores, so nothing about what
+is scored moved; this is the prose catching up to a filter that has been in the data
+for six weeks. Changelog entry added for 2026-12-10, because it changes what the reader
+is told, not how the map is drawn.
 
 ### 2026-12-09
 The right-hand gutter has been logged on nine separate nights (11-19, 11-24, 11-29,
