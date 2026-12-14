@@ -1075,7 +1075,26 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt
 // higher" with no number. That is the same bug the DOWN side had on 2026-10-14.
 // Tonight's book (brake null, accel null, gate 780) was one missing strike away
 // from printing it.
-const upLead = brake || gate || accel || null;
+// RULE (generalised 2026-12-13): the demotion the flip has had since 2026-10-29
+// -- more misses than hits once at least FLIP_MIN_TESTED are on the clock, so it
+// stops LEADING the IF row -- now applies to every level type the grader scores,
+// read off `record.byLevel`. It was hard-coded to the flip because the flip was
+// the only type with a losing row; `shelf` is now 0/3 and two tested levels away
+// from the same state, and a rule that fires for one level type and not another
+// is a rule nobody can predict. Demotion moves the trigger down the chain to the
+// next level the road names. It changes what the IF row quotes and where the ELSE
+// band edge sits, never what is drawn and never what is scored: the grader reads
+// e.brake / e.gate / e.shelf / e.cushion directly and the waypoint is still on the
+// chart. Level types the grader never scores (accelerant, trapdoor, put wall)
+// carry no row, so they are never demoted -- there is no record to demote them on.
+const LEVEL_MIN_TESTED = FLIP_MIN_TESTED;
+const levelLeadOK = (kind) => {
+  const r = kind ? record.byLevel[kind] : null;
+  if (!r || r.total < LEVEL_MIN_TESTED) return true;
+  return r.total - r.hits <= r.hits;
+};
+const leadDemoted = ['brake', 'ceiling', 'shelf', 'cushion'].filter((k) => !levelLeadOK(k));
+const upLead = (levelLeadOK('brake') ? brake : null) || (levelLeadOK('ceiling') ? gate : null) || accel || null;
 const upTrigger = upLead ? upLead.strike : flipLeadOK && flip > spot ? Number(flip.toFixed(2)) : null;
 // The DOWN trigger is the first level below spot that the road actually names:
 // the shelf, else the thin cushion, else the put wall. It used to fall back to
@@ -1085,7 +1104,10 @@ const upTrigger = upLead ? upLead.strike : flipLeadOK && flip > spot ? Number(fl
 // that cent. Mirrors the UP side, which falls brake -> ceiling. Grading never reads
 // these triggers (it scores e.shelf/e.cushion/e.brake directly), so this is a
 // caption and band change only.
-const downLead = shelfLvl || cushion || floor || null;
+// A trapdoor (short gamma) is reported and never scored, so it keeps the lead
+// regardless: only the long-gamma shelf has a record to be demoted on.
+const downLead = (shelfLvl && (shelfLvl.netGex < 0 || levelLeadOK('shelf')) ? shelfLvl : null)
+  || (levelLeadOK('cushion') ? cushion : null) || floor || null;
 const downTrigger = downLead ? downLead.strike : Math.floor(spot);
 const rangeHi = Math.max(upTrigger ?? Math.ceil(flipLeadOK ? Math.max(pin, flip) : pin), Math.ceil(spot));
 const rangeLo = Math.min(downTrigger, Math.floor(spot));
@@ -1203,9 +1225,14 @@ const roads = [
     // held on the close 3 of 6 times, a coin flip; brakes and ceilings held 5/5.
     // The flip is kept as context (which regime dealers are in), not as the
     // trigger a reader acts on.
-    cond: brake ? `up into ${brake.strike}`
-      : gate ? `up into ${gate.strike}`
-      : accel ? `up through ${accel.strike}`
+    // Read off `upLead`, not off brake/gate/accel again: the chain is identical
+    // when nothing is demoted, and when something is, the header and the ELSE
+    // band edge (both built from upLead) stay the same number. The rule prose
+    // below still names the demoted level, the same way the IF row keeps
+    // describing the flip on a night the flip does not lead it.
+    cond: upLead === brake ? `up into ${brake.strike}`
+      : upLead === gate ? `up into ${gate.strike}`
+      : upLead === accel ? `up through ${accel.strike}`
       : upTrigger != null ? `up through the ${upTrigger} flip`
       : 'higher',
     rule: gate
@@ -1926,6 +1953,8 @@ console.log(`road markers: up ${upKind || 'none'} ${upScored ? 'scoreable' : 'no
 console.log(`spot ${spot} | flip ${flip} | magnet ${magnet} | netGEX ${fmtM(gex.totalGEX)}`);
 console.log(`flips | api ${flip} | survivors ${flipSurvivors} | full book ${flipFullBook} | tv ${flipTV} | record ${flipRecord.hits}/${flipRecord.total} | leads IF row: ${flipLeadOK}`);
 console.log(`gate ${gate?.strike} | brake ${brake?.strike} | accel ${accel?.strike} | floor ${floor?.strike} | pocket ${pocket ? `${pocket.lo}-${pocket.hi}` : 'none'}`);
+console.log(`lead demotion (>=${LEVEL_MIN_TESTED} tested, losing): ${leadDemoted.length ? leadDemoted.join(', ') : 'none'}`
+  + ` | up leads ${upKind || 'none'} | down leads ${downKind || 'none'}`);
 // Sidecar so downstream publishers (the daily Substack note) never have to
 // re-derive the map or scrape it back out of the PNG.
 const sidecar = join(OUT, `${sym.toLowerCase()}_tomorrow_${stamp}.json`);
@@ -1947,6 +1976,9 @@ writeFileSync(sidecar, JSON.stringify({
   flips: entry.flips,
   flipRecord,
   flipLeadOK,
+  // Which scored level types are currently demoted out of the IF row's lead
+  // (losing record, >= LEVEL_MIN_TESTED tested). Empty on the night this shipped.
+  leadDemoted,
   thinBook,
   levels: {
     ceiling: gate ? gate.strike : null,

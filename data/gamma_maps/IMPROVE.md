@@ -94,7 +94,7 @@ or date rule: rewrite it so it goes out on the next note.
 - The DOWN road polyline is drawn through the "760 PIN / short gamma, so it chops hard" note and through the "759.84 now" spot label row on the 2026-11-12 map, the second night running for the spot label. The halo keeps both readable but this is the road-aware-placement candidate firing twice in one render.
 
 - `record.downMarker` is 15 of 20 tonight, so the down road quotes an unscoreable level on three nights in four. The note now says so, but the underlying fact is unchanged: the DOWN road is mostly unfalsifiable, and 5 of the 6 blank sessions also walked DOWN. These are the same finding from two directions and should be worked as one. The real question is whether there is a scoreable down-side claim to make on a short-gamma book at all, or whether the honest answer is that the map has nothing to promise below spot when dealers are short.
-- `shelf` is 0/3 and `byLevel` has no row above 5 tries except the flip (15) and the pin (7). Do not act on the shelf row yet, but if it reaches 5 tested still at 0, the flip's demotion rule (more misses than hits with 5+ tested, stops leading the IF row) should be generalised to every level type rather than hard-coded to the flip. Generalising it today changes nothing, which is the right time to check it would be safe.
+- ~~`shelf` is 0/3 and `byLevel` has no row above 5 tries except the flip (15) and the pin (7) ... the flip's demotion rule should be generalised to every level type~~ SHIPPED 2026-12-13, see Done.
 - `brake` null again (gate 765, accel 760), as predicted by the 11-09 misdiagnosis note: the WALL threshold is set off `maxAbs` over the whole band and the put side owns it on a negative book. The per-side threshold remains the biggest unshipped idea on this list and still needs a ledger replay before it can be built.
 - The "22k calls, dealers buy into strength" note under the 760 ACCELERANT is crossed by the RANGE wave on tonight's render, and the "757 TRAPDOOR / PIN" note sits on the DOWN polyline. Third and fourth sighting of the road-aware-placement candidate; the halo keeps both readable.
 
@@ -337,7 +337,89 @@ or date rule: rewrite it so it goes out on the next note.
   most it has produced on a single night. The halo holds all three.
 
 
+- `leadDemoted` was empty on the night it shipped and will stay empty until a level
+  type crosses. `shelf` at 0/3 is the first candidate and needs two more tested shelves;
+  `ceiling` at 2/3 is the second. Watch for the first non-empty `leadDemoted` line in
+  the run output and check that night's IF row by hand, because no live night has
+  exercised the fall-through yet.
+- The generalised rule can now demote a SCORED level type down to an UNSCORED one
+  (cushion -> put wall, ceiling -> accelerant). That is the flip precedent followed
+  honestly, but it makes the road less falsifiable on exactly the nights the record
+  says the map is worst, which is the `downMarker` / blank-session selection candidate
+  arriving from a third direction. If `leadDemoted` ever contains `cushion`, re-read
+  that cluster before the demotion ships another blank night.
+- The 2026-12-11 session graded 0/0 tested: the 2026-12-10 map's only scoreable item
+  was `chartPin` 705 on a RANGE day and the session took the UP road, so there was
+  nothing to check. `record.blank` is 20 of 46, blanks by road DOWN 15, UP 4,
+  WHIPSAW 1. The DOWN road is 75% of blanks, down from 79% on 12-10 only because this
+  blank walked UP. Unchanged otherwise.
+- The 2026-12-13 book (for 12-14) is the SIXTH consecutive negative one with `gate` and
+  `brake` both undefined (netGEX -$1.59B, after -$6.87B, -$3.81B, -$2.34B, -$5.80B,
+  -$6.17B). Unlike 12-10 the flip is back inside REACH (711.96, 6.60 up), so there is
+  one scoreable level plus the 706 pin on a RANGE day. The negative-book candidate is
+  six nights deep.
+- `flips.survivors` is null for the ninth consecutive night. Keep it out of the
+  SKILL.md four-source flip audit.
+- netGEX is -$1.59B, the shallowest negative book in this six-night run by a factor of
+  about four. Worth watching whether `gate` and `brake` come back as the book crosses
+  back toward flat, which would be the cleanest natural test of the per-side WALL
+  candidate without building anything.
+- The DOWN road polyline is drawn through "short gamma, so it chops hard" under the
+  706 PIN label on the 2026-12-13 map, and the "EMPTY / 701 to 705, nothing here" note
+  sits just under it. Another sighting of the road-aware-placement candidate; the halo
+  holds both.
+- "THE LAST 3 SESSIONS" and the "10m candles" sub-label are drawn over the opening
+  candles again. Logged repeatedly since 10-31; still cosmetic, still true most nights.
+
 ## Done
+
+### 2026-12-13
+The flip has had a demotion rule since 2026-10-29: more misses than hits once at least
+five are tested, and it stops LEADING the IF row. It is still drawn and still graded;
+it just does not get to be the trigger a reader acts on. That rule was written for the
+flip because the flip was the only level type with a losing row, and it was hard-coded
+to it, as `flipLosing`.
+
+`byLevel` tonight: flip 8/19, brake 6/7, pin 4/7, cushion 5/7, ceiling 2/3, shelf 0/3.
+`shelf` is two tested levels from the same state the flip is in, and when it got there
+nothing would have happened, because the rule only knows about one level type. A rule
+that fires for one kind of level and not for an identically-placed other kind is a rule
+no reader can predict and no future night would think to check.
+
+Shipped `levelLeadOK(kind)`: reads `record.byLevel[kind]`, returns false on
+`total >= LEVEL_MIN_TESTED && misses > hits` (the same predicate and the same constant
+as `flipLosing`, aliased rather than re-typed). Applied to both lead chains:
+`upLead` falls brake -> ceiling -> accelerant, `downLead` falls shelf -> cushion ->
+put wall, and a demoted type is skipped rather than quoted. Three things fall out of
+how the chains are built and are deliberate:
+
+- Level types the grader never scores carry no `byLevel` row, so `accel`, the trapdoor
+  and the put wall can never be demoted. There is no record to demote them on. The
+  trapdoor needed an explicit guard (`shelfLvl.netGex < 0`) because it shares the
+  `shelfLvl` slot with the scored shelf.
+- An even record keeps the lead (`misses > hits`, not `>=`), same as the flip.
+- The UP road's `cond` was re-pointed at `upLead` instead of re-walking
+  brake/gate/accel itself. The chain was identical, so the output is unchanged
+  tonight, but the header, the trigger and the ELSE band edge now come off one
+  expression and cannot disagree on a night something is demoted. The `rule` prose
+  still names the demoted level, which is the flip precedent exactly: the IF row goes
+  on describing the flip on nights the flip does not lead it.
+
+Verified three ways. The sidecar before and after differs by exactly one key
+(`leadDemoted: []`), so tonight is a confirmed no-op on a real book. The chain
+expressions were exercised standalone against stub levels: brake losing falls to the
+ceiling, brake and ceiling both losing falls to the accelerant, shelf losing falls to
+the cushion, shelf and cushion both losing falls to the put wall, a trapdoor in the
+shelf slot keeps the lead, 0/4 keeps the lead, 3/6 keeps the lead. And tonight's book
+has no demotable level on either road at all (`gate` and `brake` null, `shelfLvl` and
+`cushion` null), so the no-op is structural as well as arithmetic.
+
+Reported nightly now as `lead demotion (>=5 tested, losing): none | up leads
+accelerant | down leads put wall`, and stored per entry as `leadDemoted`, so the first
+night it bites is visible in the run output rather than found by reading a caption.
+
+Changelog entry added for 2026-12-13: it changes the rule that decides what the IF row
+quotes, which is reader-visible even on a night it changes nothing.
 
 ### 2026-12-10
 The chart has marked an out-of-reach level since 10-29: dimmed, tailed with `*`, and
