@@ -72,4 +72,4 @@
 - [ ] Sector-relative backtest (research). long strongest names in strongest sectors, short the weakest; flagged for Chad
 - [ ] Gemini as an AI co-host, TraderMatrix over MCP (product). floated on air, not scheduled
 
-Levels and setups are Michael's own chain from the Dec 14 evening show. Collector status read at 07:20 CT on Dec 15 2026. No order is staged by anything on this sheet.
+Read off the box at 07:20 CT on Dec 15 2026: the schedule list, the collector logs and data, the 13F sync, the overnight read, and last night's recap. Prices and levels are deliberately absent. Pull them live. No order is staged by anything on this sheet.
