@@ -240,6 +240,10 @@ The same member also took LEAPS profits and named a re-entry zone, which is the 
 
 Build it before you buy it: https://www.tradermatrix.pro/quant takes your weights and backtests them in-sample over a trailing three years (mean return, volatility, Sharpe, max drawdown, and how much of the risk sits in one name). Two names at 90 and 10 came back with 100 percent of the risk in one holding and a 68 percent drawdown against SPY at 19.
 
+Where the levels come from: https://www.tradermatrix.pro/0dte?ref=MPHINANCE , the Daily Expiry Desk: the 29 names whose options trade the extended sessions, with trend, stretch, expiry and a premium read on each.
+
+![The Daily Expiry Desk, 29 names with extended-hours options.](09_0dte.png)
+
 TraderMatrix pro tip: Portfolio's True % column shows how much of you is really one bet, ETFs included. Check it before you add.
 
 Submit next week's blunder with /blunder (anonymous) or tag a message #blunder.
@@ -346,6 +350,6 @@ Host: these are listed by title only and were never watched. Preview each before
 - ifyouspent (Nscale): https://news.ifyouspent.com/en/news/stocks-fall-cpi-nscale-data-center-pause-december-10-2026
 - Prices: daily closes through Dec 14. Sector returns via yfinance.
 
-TraderMatrix. Watch: YouTube: https://www.youtube.com/channel/UCpTwT4B5Zrb7VdCFomjJ7wA/live, X: https://x.com/TraderMatrixHQ. Tools: Quant: https://www.tradermatrix.pro/quant
+TraderMatrix. Watch: YouTube: https://www.youtube.com/channel/UCpTwT4B5Zrb7VdCFomjJ7wA/live, X: https://x.com/TraderMatrixHQ. Tools: Quant: https://www.tradermatrix.pro/quant?ref=MPHINANCE?ref=MPHINANCE
 
 Member quotes are held in the private run sheet, not published.
