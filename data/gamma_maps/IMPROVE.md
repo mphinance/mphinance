@@ -371,7 +371,83 @@ or date rule: rewrite it so it goes out on the next note.
 - "THE LAST 3 SESSIONS" and the "10m candles" sub-label are drawn over the opening
   candles again. Logged repeatedly since 10-31; still cosmetic, still true most nights.
 
+- A chain of `===` tests against nullable operands is a crash class, not a one-off.
+  Tonight's `cond` bug was `null === null` matching an arm whose operand was also
+  null. Audit the rest of the file for the same shape: any `x === y ? y.foo` where
+  both sides can be null needs a `x == null` arm first. `upKind` and `downKind`
+  already have it, `cond` did not. Cheap grep, worth doing once properly rather
+  than one crash at a time.
+- The UP `cond` fell through to a bare `higher` tonight for the first live time,
+  so the IF row reads "IF it goes higher" with no number in it at all. That is an
+  unfalsifiable row by construction: there is nothing for the grader to test and
+  nothing for a reader to act on. The 12-10 candidate guessed the right fix is not
+  to quote an unreachable level as a trigger; tonight says the other half is that
+  a road with no trigger probably should not print an IF row at all, or should say
+  out loud that the book names nothing above spot. Decide which before it recurs.
+- The road-name-on-a-dimmed-waypoint case flagged 2026-11-25 FIRED tonight: the UP
+  road's name label is "UP - 726.81 FLIP *", so the road is named after a level the
+  map itself dims and never scores, 3.7 typical days away. Check whether the name
+  should hang on the outermost IN-REACH waypoint instead.
+- The y-domain stretched to 690-725 to include the 726.81 flip while the strike band
+  in play is 690-698, so the three sessions of candles are squashed into the top
+  third of the left panel. Second sighting of the 2026-11-25 y-domain candidate and
+  the worst one yet, because tonight the far level is 29.48 points away.
+- The 2026-12-14 book is the SEVENTH consecutive negative one with `gate` and `brake`
+  both undefined (netGEX -$7.44B, after -$1.59B, -$6.87B, -$3.81B, -$2.34B, -$5.80B,
+  -$6.17B), and tonight `accel` is null too, which is new. Scoreable tomorrow: zero
+  levels, plus the 698 pin on a RANGE day. The 12-13 note wondered whether `gate`
+  and `brake` would return as the book crossed back toward flat; it did the opposite,
+  going from -$1.59B to -$7.44B in one session.
+- `flips.survivors` is null for the tenth consecutive night. Keep it out of the
+  SKILL.md four-source flip audit; ten straight nulls is enough to say that source
+  does not exist on a negative book rather than that it is occasionally missing.
+- `record.blank` is 20 of 47 and blanks by road are DOWN 15, UP 4, WHIPSAW 1. Both
+  roads were unscoreable on 26 of 41 sessions. Unchanged except the count.
+- The "697.33 now" spot label, the "short gamma, so it chops hard" note under the 698
+  PIN and the DOWN road polyline all occupy the same band on the 2026-12-14 render.
+  The halo keeps all three readable but this is the road-aware-placement candidate
+  again, now with three elements in one spot rather than two.
+
 ## Done
+
+### 2026-12-14
+The 12-13 `levelLeadOK` ship introduced a latent crash in the UP road's `cond`
+chain and tonight's book fired it. `upLead` falls brake -> ceiling -> accelerant
+and is null when all three are null. The chain then tested `upLead === brake`,
+which on a put-heavy book is `null === null`, which is true, so it took the brake
+arm and dereferenced `brake.strike`. The tool died before writing anything:
+
+    TypeError: Cannot read properties of null (reading 'strike')
+    at tools/gamma_tomorrow.mjs:1233
+
+It did not fire on 12-13 because that book had `accel` 710, so `upLead` was
+non-null and the chain short-circuited two arms earlier. Tonight `gate`, `brake`
+AND `accel` are all undefined at netGEX -$7.44B, the first night all three have
+been null together, and `upLead` is null for the first time since the chain
+existed.
+
+Fixed by testing `upLead == null` FIRST, which is how `upKind` (line 1199) and
+`downKind` (line 1185) were already written. The guard returns the same two
+fallbacks the old chain's tail returned, so it is additive: the diff is one new
+leading arm plus a comment and every pre-existing arm is byte-identical, which
+makes it a structural no-op on any night `upLead` is non-null.
+
+Verified by exercising all six branches standalone: brake leads -> `up into 740`,
+ceiling leads -> `up into 745`, accelerant leads -> `up through 735`, brake null
+with ceiling leading -> `up into 745`, all null with a flip -> `up through the
+726.81 flip`, all null without one -> `higher`. Tonight is the last case (the
+flip is 9/20 and demoted, so `upTrigger` is null) and the rendered IF row reads
+"IF it goes higher", which is what the pre-12-13 code produced on this book.
+
+No changelog entry. This touches none of the levels, the grading or how the
+record is reported, it restores a caption fallback to what it already said, and
+the changelog rule bars bug stories. IMPROVE.md only, per the 2026-11-08 rule.
+
+The lesson for the 12-13 entry's "verified three ways": the sidecar diff and the
+stub-level exercise both ran against books where `upLead` was non-null, so
+neither could see this. A chain of `===` comparisons against nullable operands
+needs the all-null case tested explicitly, not inferred from a quiet night.
+
 
 ### 2026-12-13
 The flip has had a demotion rule since 2026-10-29: more misses than hits once at least

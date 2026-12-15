@@ -1230,7 +1230,14 @@ const roads = [
     // band edge (both built from upLead) stay the same number. The rule prose
     // below still names the demoted level, the same way the IF row keeps
     // describing the flip on a night the flip does not lead it.
-    cond: upLead === brake ? `up into ${brake.strike}`
+    // `upLead == null` is tested FIRST. Every arm below compares upLead against a
+    // level that can itself be null on a put-heavy book, and `null === null` is
+    // true, so an empty UP side used to match the brake arm and dereference
+    // `brake.strike`. `upKind` and `downKind` already guard this way; this arm
+    // did not, and it fired the first night brake, gate AND accel were all null
+    // together (2026-12-14 book).
+    cond: upLead == null ? (upTrigger != null ? `up through the ${upTrigger} flip` : 'higher')
+      : upLead === brake ? `up into ${brake.strike}`
       : upLead === gate ? `up into ${gate.strike}`
       : upLead === accel ? `up through ${accel.strike}`
       : upTrigger != null ? `up through the ${upTrigger} flip`
