@@ -30,11 +30,10 @@ A guide, not a clock. Times are ET.
 | 9:29 | Beta: half your dollars is not half your risk | 6 |
 | 9:35 | Blunder 2: five stocks at the bottom | 6 |
 | 9:41 | Quick hits: three more blunders | 6 |
-| 9:47 | Did MRNA cheat? | 5 |
-| 9:52 | Four rules and the pro tip | 4 |
-| 9:56 | Open Q&A | 4 |
+| 9:47 | Four rules and the pro tip | 5 |
+| 9:52 | Open Q&A | 8 |
 
-Figure: Timeline from 9:00 PM to 10:00 PM ET with no gaps: Intro + headlines 9:00 for 5 minutes, Cold open 9:05 for 3 minutes, Market 9:08 for 7 minutes, Blunder 1 9:15 for 9 minutes, Mirror 9:24 for 5 minutes, Beta 9:29 for 6 minutes, Blunder 2 9:35 for 6 minutes, Quick hits 9:41 for 6 minutes, Did MRNA cheat? 9:47 for 5 minutes, Rules + pro tip 9:52 for 4 minutes, Open Q&A 9:56 for 4 minutes.
+Figure: Timeline from 9:00 PM to 10:00 PM ET with no gaps, ten segments totalling 60 minutes: intro and headlines 9:00, cold open 9:05, market 9:08, blunder 1 9:15, mirror 9:24, beta 9:29, blunder 2 9:35, quick hits 9:41, rules 9:47, Q&A 9:52.
 
 Times are ET. Bar width is minutes. The segments fill the hour.
 
@@ -48,7 +47,7 @@ Three headlines that all broke Dec 14, then the one rule that mattered this mont
 - The week that hurt: SPY -7.9% on the month, and how one big position turned that into -30%.
 - Two member blunders: nothing left to DCA, and five stocks at the bottom.
 - The math: same $1,000 three ways, and why half your dollars isn't half your risk.
-- Did MRNA cheat? Then four rules and your questions.
+- Then four rules and your questions.
 
 ### Oracle beat. The risk is one customer.
 
@@ -165,9 +164,9 @@ The 80/20 plan keeps about 80% of a winner's profit and leaves you with cash on 
 
 80/20 doesn't kill the win. You don't know which one you're holding until after.
 
-The rebalance sold MRNA four times on the way up ($31, $57, $52, $29), and cash grew from $100 to $128. Winners refill the cash. That's where the next dip-buy money comes from.
+That is the whole argument: whether the stock rockets or tanks, the allocation is what you control. Go back a year and these two swap places. The split decides, not the pick.
 
-Did MRNA cheat? We'll get there.
+The rebalance sold MRNA four times on the way up ($31, $57, $52, $29), and cash grew from $100 to $128. Winners refill the cash. That's where the next dip-buy money comes from.
 
 9:29 PM 6 min
 
@@ -230,23 +229,7 @@ The same member also took LEAPS profits and named a re-entry zone, which is the 
 
 9:47 PM 5 min
 
-## Did MRNA cheat?
-
-Yes, a little: MRNA was the #1 of 65 popular stocks going into Sep 14 and #1 again after. That is luck, not a method.
-
-"Buy last quarter's winner", tested from 40 start dates: lost money 40% of the time, beat the 65-stock average 45% of the time, landed #32 of 65 on a typical quarter.
-
-You didn't need MRNA. You needed a second stock. Different start date now: Sep 14. ONDS alone -49%. ONDS plus a typical second stock, about -28%. ONDS plus MRNA +3%.
-
-![Testing last quarter's winner from forty start dates.](01_hindsight.png)
-
-![One stock against five, over the same quarter.](02_random_baskets.png)
-
-The universe is 65 of today's tickers as of Dec 14, so there is some survivorship bias.
-
-Go from one random stock to five, and the spread drops from about 23 points to 10. Diversification narrows the range; it doesn't promise green. The 65 averaged a loss this quarter.
-
-9:52 PM 4 min
+9:47 PM 5 min
 
 ## Four rules and the pro tip
 
@@ -261,7 +244,7 @@ TraderMatrix pro tip: Portfolio's True % column shows how much of you is really 
 
 Submit next week's blunder with /blunder (anonymous) or tag a message #blunder.
 
-9:56 PM 4 min
+9:52 PM 8 min
 
 ## Open Q&A
 
@@ -347,8 +330,6 @@ Host: these are listed by title only and were never watched. Preview each before
 - Same plans on MRNA: +$646 / +$519 / +$214
 
 - -50% needs / -65% needs: +100% / +186%
-
-- Buy last quarter's #1: lost money 40% of the time
 
 - Buffett: died Dec 1, 2026, age 96
 
