@@ -255,7 +255,7 @@ Go from one random stock to five, and the spread drops from about 23 points to 1
 - Keep dry powder, always. Winners refill it.
 - Check your True %.
 
-Build it before you buy it: https://www.tradermatrix.pro/quant takes your weights and backtests them over a trailing three years (mean return, volatility, Sharpe, max drawdown, and how much of the risk sits in one name). Two names at 90 and 10 came back with 100 percent of the risk in one holding and a 68 percent drawdown against SPY at 19.
+Build it before you buy it: https://www.tradermatrix.pro/quant takes your weights and backtests them in-sample over a trailing three years (mean return, volatility, Sharpe, max drawdown, and how much of the risk sits in one name). Two names at 90 and 10 came back with 100 percent of the risk in one holding and a 68 percent drawdown against SPY at 19.
 
 TraderMatrix pro tip: Portfolio's True % column shows how much of you is really one bet, ETFs included. Check it before you add.
 
