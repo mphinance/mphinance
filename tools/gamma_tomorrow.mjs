@@ -775,6 +775,18 @@ const record = {
     for (const e of gradedAll) if (e.graded.total === 0) by[e.graded.branch || 'unknown'] = (by[e.graded.branch || 'unknown'] || 0) + 1;
     return Object.fromEntries(Object.entries(by).sort((a, b) => b[1] - a[1]));
   })(),
+  // The denominator `blankByBranch` has never carried. "16 of the blanks walked
+  // the DOWN road" is unreadable on its own: it is a lot if there were 26 DOWN
+  // sessions and nothing at all if there were 45. Through 2026-12-15, 16 of the
+  // 26 DOWN sessions scored nothing against 5 of the other 22, which is the
+  // actual selection statement -- the rate under-samples down days specifically,
+  // not blank days generally. Every graded session's branch, so the note can
+  // print the share rather than the count. Reported, never scored.
+  sessionsByBranch: (() => {
+    const by = {};
+    for (const e of gradedAll) by[e.graded.branch || 'unknown'] = (by[e.graded.branch || 'unknown'] || 0) + 1;
+    return Object.fromEntries(Object.entries(by).sort((a, b) => b[1] - a[1]));
+  })(),
   // How often the number the DOWN road quotes is one the grader never checks.
   // The down trigger falls shelf -> cushion -> put wall; a trapdoor and a put
   // wall are reported, never scored, so the IF row quotes them without the
@@ -1929,7 +1941,7 @@ ${trs}
 <h2>How to read it</h2>
 <p>A fraction is levels that closed on the right side, out of levels price actually reached. The $5 column scores the same number of plain round numbers on each side of spot, by the same rule. Better compares the two hit rates for that session.</p>
 <p>${record.blank} sessions scored nothing for the map. On ${record.blankOutOfReach} it named levels price never reached. On ${record.blankNothing} every level it named was a kind it reports but does not score, such as a put wall. The round numbers still scored on ${P.roundOnly} of those ${record.blank}. The overall rate cannot see these sessions, which is why they stay in the table.</p>
-<p>By road, the blank sessions split ${Object.entries(record.blankByBranch).map(([k, v]) => `${v} ${k}`).join(', ') || 'n/a'}. If one road holds most of them, the rate is an average over the days the map had a level to be graded on rather than over every day it ran.</p>
+<p>By road, the blank sessions split ${Object.entries(record.blankByBranch).map(([k, v]) => `${v} of ${record.sessionsByBranch[k] ?? '?'} ${k}`).join(', ') || 'n/a'}. Each fraction is that road's blank sessions out of every session that walked it. If one road blanks far more often than the others, the rate is an average over the days that did not go that way rather than over every day it ran.</p>
 <footer>Where dealers are long gamma they brake, where they are short they chase. Not advice.</footer>
 </main></body></html>
 `;

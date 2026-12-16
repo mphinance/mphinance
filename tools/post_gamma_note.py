@@ -247,14 +247,25 @@ def compose(d, changes=()):
             # the days the map had something to say, not over all days. Printed
             # only when one road holds most of them, so a scattered split does
             # not get written up as a pattern.
+            # 2026-12-15: with no denominator the road count cannot be read.
+            # "16 of the blanks walked DOWN" is damning if there were 26 DOWN
+            # sessions and meaningless if there were 45. Quote the share of that
+            # road's sessions and the share of every other road beside it, so
+            # the sentence says what it has always been trying to say: the rate
+            # under-samples one kind of day, not blank days in general.
             lean = ""
             by = rec.get("blankByBranch") or {}
+            tot_by = rec.get("sessionsByBranch") or {}
             if by:
                 road, n = max(by.items(), key=lambda kv: kv[1])
-                if n > blank / 2 and road != "unknown":
+                road_tot = tot_by.get(road)
+                if n > blank / 2 and road != "unknown" and road_tot:
+                    other_tot = rec["sessions"] - road_tot
+                    other_blank = blank - n
                     lean = (
-                        f" {n} of the {blank} walked the {road} road, so the rate leans on "
-                        f"the sessions where the map had a level to be graded on."
+                        f" {n} of the {road_tot} sessions that walked the {road} road scored "
+                        f"nothing, against {other_blank} of the other {other_tot}, so the rate "
+                        f"is built mostly on days that did not go that way."
                     )
             lines.append(
                 f"{blank} of those {rec['sessions']} sessions scored nothing: {', '.join(why)}. "
@@ -659,13 +670,22 @@ def compose_short(d, changes=()):
             # note has never carried it. Printed only when one road holds more
             # than half, so a scattered split is not written up as a pattern.
             # Reported only; nothing is graded differently.
+            # Carries the denominator since 2026-12-15. "16 of those walked the
+            # DOWN road" left a reader no way to judge the count: it needs the
+            # number of DOWN sessions beside it, and the other roads' blank rate
+            # to compare against, or it is a number with no scale.
             by = rec.get("blankByBranch") or {}
+            tot_by = rec.get("sessionsByBranch") or {}
             if by:
                 road, n = max(by.items(), key=lambda kv: kv[1])
-                if n > blank / 2 and road != "unknown":
+                road_tot = tot_by.get(road)
+                if n > blank / 2 and road != "unknown" and road_tot:
+                    other_tot = rec["sessions"] - road_tot
+                    other_blank = blank - n
                     rl += (
-                        f" {n} of those walked the {road} road, so the rate leans on the "
-                        f"sessions where the map had a level to be graded on."
+                        f" {n} of the {road_tot} sessions that walked the {road} road scored "
+                        f"nothing, against {other_blank} of the other {other_tot}, so the rate "
+                        f"is built mostly on days that did not go that way."
                     )
         paired = rec.get("paired") or {}
         if paired.get("both"):

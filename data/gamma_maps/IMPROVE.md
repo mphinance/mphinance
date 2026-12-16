@@ -408,7 +408,93 @@ or date rule: rewrite it so it goes out on the next note.
   The halo keeps all three readable but this is the road-aware-placement candidate
   again, now with three elements in one spot rather than two.
 
+- **Is the DOWN-road blank rate a sampling artefact or a modelling statement?**
+  (new 2026-12-15, now measurable). With `sessionsByBranch` shipped the split is
+  computed every night: DOWN blanks 16/26, every other road 5/22. If that gap
+  persists once the book comes off this run of deeply negative readings, the map
+  structurally has nothing scoreable to say on the days price falls, which is a
+  level-selection problem and not a counting one. Track the two rates; do not
+  publish the per-road HIT rates (DOWN 8/19) until DOWN has roughly as many tries
+  as the flip's 20, because conditioning on the outcome is the `bySize` trap.
+- Drop `flips.survivors` from the SKILL.md four-source flip audit. It has been
+  null for eleven consecutive nights across both a flat-ish and a deeply negative
+  book, which is enough to call it a source that does not exist here rather than
+  one that is occasionally missing. The audit should compare api / fullBook / tv
+  and say plainly that survivors needs per-contract IV the matrix does not carry.
+- Settle the road-name-on-a-dimmed-waypoint question (open since 2026-11-25,
+  fired 12-14 and 12-15). Two options only: hang the road name on the outermost
+  IN-REACH waypoint and accept the duplicate label, or leave it where it is and
+  consider the existing dimming plus `*` sufficient. Pick one and close it; the
+  sighting has been re-logged three times without a decision.
+
 ## Done
+
+### 2026-12-15
+Shipped: the published "the blanks lean DOWN" sentence now carries its
+denominator. It had read "16 of those walked the DOWN road, so the rate leans on
+the sessions where the map had a level to be graded on", which is a count with no
+scale: 16 is damning against 26 DOWN sessions and meaningless against 45, and the
+reader had no way to tell which. The `so` also did not follow from the `16`.
+
+Added `record.sessionsByBranch` (every graded session's branch, same shape as
+`blankByBranch`) in `gamma_tomorrow.mjs`, and rewrote the sentence in both
+captions of `post_gamma_note.py` plus the "How to read it" paragraph on
+`docs/gamma-record/index.html`. Through 2026-12-15 it reads: 16 of the 26 DOWN
+sessions scored nothing, against 5 of the other 22. That is the actual selection
+statement the sentence has been reaching for since 11-08 -- the rate under-samples
+down days specifically (62% of them blank vs 23% of everything else), not blank
+days in general. Reported only; nothing is graded differently. The one-road guard
+(`n > blank / 2`) is unchanged, so a scattered split is still not written up as a
+pattern, and the sentence is now skipped entirely if the road has no session
+count, which cannot happen but costs nothing.
+
+Verified: `sessionsByBranch` {DOWN 26, UP 11, RANGE 7, WHIPSAW 4} sums to the 48
+live graded sessions and matches an independent count off the ledger; the record
+page prints "16 of 26 DOWN, 4 of 11 UP, 1 of 4 WHIPSAW"; the note dry-ran clean
+with no `changelog HELD`.
+
+Changelog: yes (reporting change). Announced in note 413886669.
+
+Observations from the 2026-12-16 run:
+- The 2026-12-15 book is the EIGHTH consecutive negative one with `gate` and
+  `brake` both undefined (netGEX -$8.10B, after -$7.44B, -$1.59B, -$6.87B,
+  -$3.81B, -$2.34B, -$5.80B, -$6.17B). `accel` is back at 695 after going null on
+  12-14. Scoreable tomorrow: zero levels, plus the 690 pin on a RANGE day. The
+  negative-book candidate is eight nights deep and is the oldest unaddressed item
+  on the list.
+- 2026-12-15 graded 0/0 and walked the DOWN road: it closed 6.43 under the 695
+  trapdoor and 1.43 under the 690 put wall, both reported-only kinds. That is a
+  blank, not a miss. It is also the exact shape the new denominator sentence is
+  about: another DOWN session the record cannot see.
+- `record.blank` is 21 of 48 and blanks by road are DOWN 16, UP 4, WHIPSAW 1. The
+  new split: DOWN blanks 16/26 (62%), everything else 5/22 (23%). Worth watching
+  whether that gap narrows as the book comes off these deeply negative readings,
+  because if it does not, "the map cannot speak on down days" is a modelling
+  statement, not a sampling artefact.
+- By branch the map scores DOWN 8/19, UP 6/12, RANGE 8/11, WHIPSAW 4/5. The DOWN
+  road is both the most common road and the worst-scoring one. Do not publish
+  that split yet: 19 levels is too few, and it is the same outcome-conditioned
+  filtering the `bySize` candidate warns about. It belongs in this file until
+  DOWN has roughly as many tries as the flip's 20.
+- `flips.survivors` is null for the eleventh consecutive night, on a negative
+  book again. Eleven straight nulls across two regimes is enough to drop it from
+  the SKILL.md four-source flip audit rather than keep waiting on it.
+- The road-name-on-a-dimmed-waypoint case (flagged 2026-11-25) fired for the
+  third time: the UP road is named "UP - 727.05 FLIP *" at 4.8 typical days away.
+  The dimming IS applied (op 0.42) and the `*` is there, so the convention is
+  honoured; what is not settled is whether the brightest label on the up side
+  should hang on a level the map refuses to score at all. Naming it after the
+  outermost IN-REACH waypoint would duplicate the 695 ACCELERANT label, which is
+  probably why this has sat open. Decide between "duplicate it" and "leave it
+  dimmed" rather than re-logging the sighting.
+- The y-domain runs 678-728 to hold that flip while the candles span 688-711, so
+  the top third of the left panel is empty. Third sighting of the 11-25 y-domain
+  candidate.
+- "THE LAST 3 SESSIONS" and the "10m candles" sub-label are drawn over the
+  opening candles again. Logged since 10-31; still cosmetic, still true.
+- The "beyond a typical day (+/- 7.96)" caption, the 695 ACCELERANT note and the
+  dashed REACH line all cross in the same band left of the accelerant dot. The
+  halo keeps them readable. Road-aware-placement candidate, again.
 
 ### 2026-12-14
 The 12-13 `levelLeadOK` ship introduced a latent crash in the UP road's `cond`
