@@ -427,7 +427,49 @@ or date rule: rewrite it so it goes out on the next note.
   consider the existing dimming plus `*` sufficient. Pick one and close it; the
   sighting has been re-logged three times without a decision.
 
+- The `scoreable` paragraph has two independent branches (`hard` / `else`) that
+  each assemble their own sentence, and the soft-pin disclosure lived on only one
+  of them for weeks. Audit the other paired-branch captions in
+  `post_gamma_note.py` the same way: anything stated on the common path but not
+  the empty path is a candidate for the same class of omission.
+- `scoreable.history` counts `none` nights (12 through 2026-12-16) but does not
+  record whether those nights carried a soft pin, so there is no direct count of
+  how often the dropped-pin sentence shipped. A proxy over the ledger (all of
+  flip/brake/gate/shelf/cushion/accel null, chartPin set) finds 2 live nights, 1
+  of which ended with a pin grade recorded. Worth storing the soft count in the
+  ledger so the question is answerable without a proxy.
+- Road-name-on-a-dimmed-waypoint fired a fourth time on 2026-12-16 (UP road, the
+  721.02 flip, the only waypoint on that road). Note that on a night with zero
+  in-reach levels the "hang it on the outermost in-reach waypoint" option has no
+  target at all, so that option needs a fallback before it can be chosen. Decide.
+- `flips.survivors` null for the twelfth consecutive night (2026-12-16). The
+  SKILL.md drop is still unshipped.
+
 ## Done
+
+### 2026-12-16
+Shipped: the short note no longer tells a reader nothing can be graded on a night
+the pin still can be. The `scoreable` paragraph disclosed the soft pin ("counts
+only if the day grades RANGE") on the `hard` branch only; the `else` branch, taken
+whenever the map names no in-reach scoreable level, printed a flat "No level above
+is one the record can grade, they are all markers" and dropped the pin entirely.
+That is a false statement about the record, not a vague one: on those nights the
+grader still scores the close against `chartPin` if the session grades RANGE, and
+at least one live session already carries a pin grade written on a night the note
+had said nothing would be scored. 2026-12-17 is such a night (`scoreable.hard` is
+empty, `soft` is the 695 pin), which is what surfaced it.
+
+Two changes in `post_gamma_note.py`, both wording, no grading and no numbers
+touched. (1) "No level above" -> "No level on either road": "above" meant "above
+in this note" and on a gamma map it reads as "above spot", which tonight is the
+opposite of true -- the only level above spot (the 721.02 flip) is the marker,
+and the gradeable pin is below. (2) On the `not hard and soft` path, append the
+pin sentence after `scoreable_history`, so "went in naming nothing at all, as
+this one does" still refers to the hard list and reads straight.
+
+Announced in CHANGELOG as a reporting change (it changes what the note claims the
+record will do), dated 2026-12-16.
+
 
 ### 2026-12-15
 Shipped: the published "the blanks lean DOWN" sentence now carries its

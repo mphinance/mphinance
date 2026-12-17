@@ -593,7 +593,10 @@ def compose_short(d, changes=()):
                         f"of both roads at once."
                     )
         else:
-            g = "No level above is one the record can grade, they are all markers."
+            # "No level above" was written to mean "above in this note" and on a
+            # gamma map a reader reads it as "above spot", which is a different
+            # and wrong claim. Say which levels are meant.
+            g = "No level on either road is one the record can grade, they are all markers."
         # How nights this thin have ended up, asked before the session instead
         # of reported as a blank after it. The long caption has carried it since
         # 11-17 but the long caption is not the published path (12-03 finding),
@@ -601,6 +604,16 @@ def compose_short(d, changes=()):
         # on this paragraph rather than its own: the paragraph is already about
         # what tomorrow's grade can rest on, and this is the same idea.
         g += scoreable_history(hard, sc.get("history"))
+        # The soft pin was only ever disclosed on the `hard` path, so a night
+        # with no hard level and a pin (2026-12-17 is one) published a flat "the
+        # record can grade nothing" while the ledger still scores the pin if the
+        # day grades RANGE. Name it on this path too, after the history count so
+        # "went in naming nothing at all, as this one does" still reads straight.
+        if not hard and soft:
+            g += (
+                f" The {soft[0]['lvl']} pin is the one level that can still be graded, "
+                f"and only if the day grades RANGE."
+            )
         lines.append(g)
 
         # That list names the flip, often first, on a night when the tool has
