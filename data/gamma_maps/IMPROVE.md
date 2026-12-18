@@ -445,7 +445,74 @@ or date rule: rewrite it so it goes out on the next note.
 - `flips.survivors` null for the twelfth consecutive night (2026-12-16). The
   SKILL.md drop is still unshipped.
 
+- The LAST CALL panel recomputes the prior session from bars every run rather than reading its stored grade; a stored v2 branch now wins (2026-12-17), but `hits`, `total`, `checks` and the drawn green/red levels are still live-computed off today's code. The branch was the only one that could diverge tonight, but any future change to `level()`, `tol` or the scoring predicate will restate an already-published session the same way. The durable fix is to publish the stored check list and keep the live computation only for the drawing; it needs the stored `checks` to carry `dist`/`thru`/`tested`, which they do not yet.
+- Count `scoreable.hard` by netGEX sign across the stored ladders. Three positive books (11-11, 11-29, 12-17) have each named 2-4 levels on the night they appeared, against one or none through the negative stretches. That is now enough sightings to state as a measured split rather than an anecdote, and it is the cheapest honest read on the long-running negative-book candidate.
+- A `shelf` 0.05 under spot (2026-12-17) satisfies `triggerNote`, so the caption tells the reader the DOWN road fires on the open. Check whether a first waypoint inside a few cents of spot is a claim at all or just the close restated, and whether it should be skipped in favour of the next level down.
+- Cosmetic: the spot price label and the first DOWN waypoint label collide at the road origin when that waypoint is within ~0.1 of spot ("719.05719 LAST SHELF" on 2026-12-17). The right-gutter DOWN subtitle also runs to the frame edge on the same chart.
+
 ## Done
+
+### 2026-12-17
+Shipped: a session can no longer be recorded as a RANGE day on a road the map
+never put a level on. `wentUp`/`wentDown` were each `trigger != null && ...`, so
+an empty trigger pool made the flag false and the session fell through to RANGE
+by default. RANGE is the gate on the pin check, whose own stated precondition is
+"on a day neither road fires", so an empty road meant the pin got scored on days
+the map had made no range claim about.
+
+Tonight's run surfaced it. The 2026-12-16 map named nothing above spot (`gate`,
+`brake`, `accel`, `cushion` all null on a -$4.04B book; the 721.02 flip 24.87
+away and beyond REACH), 12-17 ran +22.90 off 696.15, and the grade read "took
+the RANGE road - MISS closed 24.05 from the 695 pin". A 2.55-typical-day trend,
+published on the chart as a range day. Same bug class as the 2026-11-04 one: that
+fix added `accel` to the pool and left the empty-pool case.
+
+Change 1 (`gamma_tomorrow.mjs`, grading): when a road carries no level, fall back
+to the session's own size against the typical day the map carried in --
+`high - spot >= e.expected` up, `spot - low >= e.expected` down. `e.expected` is
+fixed the night before, so nothing looks ahead. Replayed over the ledger: 3 of
+the first 60 graded sessions had an empty up pool, none had an empty down pool,
+and of the three only 12-17 is reclassified (11-03 moved 0.27x and stays RANGE;
+12-15 already graded DOWN off its own pool). This is a rare night, not a
+recalibration.
+
+Change 2, and the reason this needed two: the LAST CALL panel recomputes the
+prior session from bars on every run instead of reading the ledger, so change 1
+immediately rewrote an already-published session. The first re-run printed "0/0
+tested | took the UP road" for 12-17 while the ledger still held RANGE 0/1, which
+would have put the note and the record page it links to in direct contradiction.
+`gradeEntry` now takes `opts` and a stored v2 branch wins over the recomputed
+one; `--regrade` passes `fresh: true` because recomputing on new rules is that
+path's whole job. So the 12-17 MISS stays on the record exactly as written, the
+fix is forward-only by construction, and any future grader change can no longer
+silently restate a session a note has already quoted.
+
+Verified: ledger diffed entry-by-entry before and after, zero stored grades
+changed, 61 entries both sides. Panel back to "0/1 tested on 2026-12-17 | took
+the RANGE road - MISS closed 24.05 from the 695 pin", matching the ledger. PNG
+re-read and clean. Note dry-ran with no `changelog HELD`.
+
+Changelog: yes (grading change). Dated 2026-12-17.
+
+Observations from the 2026-12-17 run:
+- The book is POSITIVE (+$2.03B), the first positive one since 12-05 and the end
+  of an eight-night negative run. It immediately named four scoreable levels
+  (714.18 flip, 719 shelf, 721 brake, 725 ceiling) plus the 719 pin on a RANGE
+  day, against one level or none on every night of the negative stretch. That is
+  the negative-book selection candidate confirmed from the positive side for the
+  third time (11-11, 11-29, now). `scoreable` by netGEX sign is now worth
+  counting properly rather than noting each time it happens.
+- `shelfKind` is a real `shelf` (719) for the first time in weeks, and it is
+  0.05 under spot, which trips the `triggerNote` guard: the caption already says
+  that road fires on the open. Watch whether a shelf this close to spot is a
+  useful claim or just a restatement of the close.
+- `byLevel.shelf` is 0/3. It is under the 5-tested threshold for lead demotion,
+  but it leads the DOWN road tonight. Two more tested shelves and it qualifies.
+- Cosmetic, logged not announced: the spot label "719.05" and the "719 LAST
+  SHELF / PIN" waypoint label overlap at the road origin ("719.05719 LAST
+  SHELF"). Happens when the first DOWN waypoint sits within a few cents of spot.
+  The right-gutter "DOWN / 715 PUT WALL" subtitle also runs to the frame edge.
+
 
 ### 2026-12-16
 Shipped: the short note no longer tells a reader nothing can be graded on a night

@@ -440,7 +440,7 @@ const keep = new Set(allSessions.slice(-SHOW));
 const pts = allPts.filter((q) => keep.has(dayKey(q.t)));
 const sessions = allSessions.slice(-SHOW);
 
-function gradeEntry(e, day, bars) {
+function gradeEntry(e, day, bars, opts = {}) {
   const open = bars[0], high = Math.max(...bars), low = Math.min(...bars), close = bars[bars.length - 1];
 
   // A level price never went near tells you nothing. Counting "never reached the
@@ -505,9 +505,38 @@ function gradeEntry(e, day, bars) {
   const dns = [e.shelf, e.cushion, e.flip, e.wall].filter((v) => v != null && v < spot);
   const upTrig = ups.length ? Math.min(...ups) : null;
   const dnTrig = dns.length ? Math.max(...dns) : null;
-  const wentUp = upTrig != null && high > upTrig;
-  const wentDown = dnTrig != null && low < dnTrig;
-  const branch = wentUp && wentDown ? 'WHIPSAW' : wentUp ? 'UP' : wentDown ? 'DOWN' : 'RANGE';
+  // A road the map put no level on did not "fail to fire": it was never asked.
+  // Both flags were false whenever the pool was empty, so the session fell
+  // through to RANGE by default -- and RANGE is the gate on the pin check, whose
+  // own stated precondition is "on a day neither road fires". On 2026-12-17 the
+  // 12-16 map named nothing above spot (gate, brake, accel and cushion all null
+  // on a -$4.04B book, the flip 24.87 away and beyond REACH), price ran +22.90
+  // from 696.15, and the grade read "took the RANGE road - MISS closed 24.05
+  // from the 695 pin": a 2.55-typical-day trend graded against a claim the map
+  // never made, and published on the chart as a RANGE day. Same bug class as the
+  // 2026-11-04 one above, whose fix added `accel` to the pool but left the
+  // empty-pool case untouched. When a road carries no level, fall back to the
+  // session's own size against the typical day the map carried in: a full
+  // typical day of travel that way is a road that fired. Nothing looks ahead --
+  // `e.expected` was fixed the night before. Classification only, and forward
+  // only: the one stored entry this would reclassify (2026-12-17, graded RANGE
+  // before this shipped) keeps the grade it was written with, because a grade is
+  // permanent. 3 of the first 60 graded sessions had an empty up pool and none
+  // had an empty down pool, so this is a rare night, not a recalibration.
+  const yard = e.expected || expected;
+  const wentUp = upTrig != null ? high > upTrig : high - spot >= yard;
+  const wentDown = dnTrig != null ? low < dnTrig : spot - low >= yard;
+  const computed = wentUp && wentDown ? 'WHIPSAW' : wentUp ? 'UP' : wentDown ? 'DOWN' : 'RANGE';
+  // A grade is permanent (SKILL.md), but the LAST CALL panel recomputes the
+  // prior session from bars on every run rather than reading the ledger, so a
+  // change to this classifier silently rewrote what the chart and the note
+  // published for a session already in the record -- and the record page, built
+  // from the ledger, would then disagree with the note that linked to it. The
+  // empty-pool fallback above hit that on its first night: the stored 2026-12-17
+  // grade says RANGE 0/1, and without this the panel would have published UP
+  // 0/0 for the same session. A stored v2 branch wins; `--regrade` passes
+  // `fresh` because recomputing on new rules is the whole point of that path.
+  const branch = !opts.fresh && e.graded?.v === 2 && e.graded.branch ? e.graded.branch : computed;
   const branchOk = branch !== 'WHIPSAW';
 
   // Baseline: the same number of levels each side, at plain $5 round numbers
@@ -579,7 +608,7 @@ if (argv.includes('--regrade') && !ledgerBroken) {
     if (!e.graded) continue;
     const b = daily.find((x) => x.d > e.madeAfter);
     if (!b || b.d !== e.graded.day) { console.log(`regrade skip ${e.madeAfter}: no matching daily bar`); continue; }
-    const g = gradeEntry(e, b.d, [b.o, b.h, b.l, b.c]);
+    const g = gradeEntry(e, b.d, [b.o, b.h, b.l, b.c], { fresh: true });
     if (e.graded.v !== 2) e.graded_v1 = e.graded;
     e.graded = { v: 2, day: g.day, branch: g.branch, hits: g.hits, total: g.total,
                  nullHits: g.nullHits, nullTotal: g.nullTotal, close: g.close, moveX: g.moveX,
