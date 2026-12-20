@@ -1,6 +1,6 @@
 # The Daily Journal
 
-What the 02:20 night job read, from the live capture data. Generated 2026-12-19 18:42.
+What the 02:20 night job read, from the live capture data. Generated 2026-12-19 19:36.
 
 Window: 2026-12-05 to 2026-12-18, 14 days shown.
 
@@ -9,9 +9,9 @@ Window: 2026-12-05 to 2026-12-18, 14 days shown.
 - journal days: 16 (latest 2026-12-18)
 - logged items: 352, 85 still open
 - days in the tagged log: 14
-- captured items across the window: 1087
+- captured items across the window: 1085
 - messages in the voice corpus: 6043
-- feeds answering this week: 5 of 10
+- feeds answering this week: 5 of 9
 
 ## Log by type
 
@@ -47,23 +47,19 @@ Window: 2026-12-05 to 2026-12-18, 14 days shown.
    Every commit authored under his name across all repos he can see, private ones included, grouped by repo so a day of building reads as one line.
    last 14 days: 2026-12-05 56, 2026-12-06 16, 2026-12-07 55, 2026-12-08 19, 2026-12-09 32, 2026-12-10 23, 2026-12-11 64, 2026-12-12 8, 2026-12-13 11, 2026-12-14 19, 2026-12-15 20, 2026-12-16 5, 2026-12-17 3, 2026-12-18 21
 
-6. Drive documents (docs, every night, status: quiet)
-   Files he edits inside a short allowlist: the Supernote export folder and the Rocketbook scans. The file and its date are read here, never the contents of anything outside that list.
-   last 14 days: 2026-12-05 0, 2026-12-06 0, 2026-12-07 0, 2026-12-08 1, 2026-12-09 0, 2026-12-10 0, 2026-12-11 0, 2026-12-12 0, 2026-12-13 1, 2026-12-14 0, 2026-12-15 0, 2026-12-16 0, 2026-12-17 0, 2026-12-18 0
-
-7. Family drop box (family, when submitted, status: quiet)
+6. Family drop box (family, when submitted, status: quiet)
    What family and friends asked him for through the little request page: who, what they need, by when, and whether they attached anything.
    last 14 days: 2026-12-05 1, 2026-12-06 0, 2026-12-07 0, 2026-12-08 0, 2026-12-09 0, 2026-12-10 0, 2026-12-11 0, 2026-12-12 0, 2026-12-13 0, 2026-12-14 none, 2026-12-15 0, 2026-12-16 0, 2026-12-17 0, 2026-12-18 0
 
-8. Handwritten notes (notes, as exported, status: quiet)
-   Pages from the e-ink tablet that landed that day, plus the transcript when one was written. The pages themselves are images, so only the export names are listed unless a transcript exists.
+7. Writing (notes, as exported, status: quiet)
+   His actual writing: the page exported from the Supernote tablet that day, plus any transcript written for it. No page and no export today means a day without handwriting, not a broken feed.
    last 14 days: 2026-12-05 0, 2026-12-06 0, 2026-12-07 0, 2026-12-08 2, 2026-12-09 0, 2026-12-10 0, 2026-12-11 0, 2026-12-12 0, 2026-12-13 1, 2026-12-14 none, 2026-12-15 0, 2026-12-16 0, 2026-12-17 0, 2026-12-18 0
 
-9. Calendar (schedule, every night, status: live)
+8. Calendar (schedule, every night, status: live)
    Events in the day's window. Declined and cancelled ones are dropped, so the log never treats a meeting he skipped as something he did.
    last 14 days: 2026-12-05 3, 2026-12-06 5, 2026-12-07 1, 2026-12-08 6, 2026-12-09 3, 2026-12-10 5, 2026-12-11 2, 2026-12-12 4, 2026-12-13 8, 2026-12-14 none, 2026-12-15 0, 2026-12-16 2, 2026-12-17 3, 2026-12-18 2
 
-10. Agents and handoffs (machine, every night, status: live)
+9. Agents and handoffs (machine, every night, status: live)
    What the machine-side did: timeline events and the handoff folders written for that day.
    last 14 days: 2026-12-05 131, 2026-12-06 36, 2026-12-07 130, 2026-12-08 68, 2026-12-09 340, 2026-12-10 54, 2026-12-11 56, 2026-12-12 62, 2026-12-13 211, 2026-12-14 none, 2026-12-15 176, 2026-12-16 173, 2026-12-17 176, 2026-12-18 241
 
@@ -72,12 +68,12 @@ Window: 2026-12-05 to 2026-12-18, 14 days shown.
 - 2026-12-05: 88 items
 - 2026-12-06: 45 items
 - 2026-12-07: 60 items
-- 2026-12-08: 201 items
+- 2026-12-08: 200 items
 - 2026-12-09: 175 items
 - 2026-12-10: 62 items
 - 2026-12-11: 110 items
 - 2026-12-12: 48 items
-- 2026-12-13: 41 items
+- 2026-12-13: 40 items
 - 2026-12-14: 115 items
 - 2026-12-15: 31 items
 - 2026-12-16: 16 items
