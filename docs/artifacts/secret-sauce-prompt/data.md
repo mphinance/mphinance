@@ -62,6 +62,15 @@ Polymarket Terms of Service, effective 11 Aug 2026: "USE OF THE SITE, PLATFORM O
 https://polymarket.com/tos
 https://docs.polymarket.com/api-reference/geoblock
 
+## The same prompt, run twice
+
+The prompt was also run exactly as written, no amendments, no prior findings, told to discover every endpoint itself: 112 calls, $1.27.
+
+- Step 1 as written: a 1,000-trade snapshot covered 96 seconds and 460 wallets, of which 34 were on the month board. "Whale / HFT / market maker" has no thresholds, so the runner invented them.
+- Step 2 as written: it found the leaderboard lie harder than we did. 0x976dcfd80d80e2e8359af7d01cc9250867af8b63 sits at +$1.2M for the month on the board and has +$811 all-time economic PnL in its own stats. About 28 wallets share an identical day PnL of 788.
+- Step 5 as written: could not produce an expected return at all, because the API returns deposits: null, so a wallet's capital is unknown. Hyperliquid's US terms came back UNVERIFIED (the terms page 403s and the app is JavaScript); the directed run read the same terms out of the app's own bundle chunk, section 1.6.
+- Both runs agree: no sub-$1 arbitrage. Lowest full set was 1.001.
+
 ## Method
 
 Public, unauthenticated reads only. No wallet, no key, no order, nothing signed. Hyperliquid info API: https://api.hyperliquid.xyz/info. About 155 requests across two runs, paced at 0.6s or more, each with a read-only User-Agent. Analysis only.
