@@ -4,9 +4,9 @@ The Tree With No Top
 
 On Christmas Eve, at ten past three, Kilian was lying on the living room floor doing nothing. He was very good at it. Then the doorbell rang.
 
-Theo did not get up. Theo was a large black dog who had decided years ago that doorbells were mostly a rumour. He lifted one eyebrow, checked that nobody was carrying food, and put the eyebrow back down.
+Theo did not get up. Theo was a small black dog with a round teddy-bear haircut, and he had decided years ago that doorbells were mostly a rumour. He lifted one eyebrow, checked that nobody was carrying food, and put the eyebrow back down.
 
-Ghost got up. Ghost was white and thin and quick, and she went to every door as if it owed her money. She skidded across the hall and got there first.
+Ghost got up. Ghost was small and white and long-haired, flat-faced like a Pekingese, and she went to every door as if it owed her money. She bustled across the hall and got there first.
 
 "Hello, dogs," said a dry voice on the other side. "I can hear you breathing under the door. It's very flattering."
 
