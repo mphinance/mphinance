@@ -398,9 +398,9 @@ or date rule: rewrite it so it goes out on the next note.
   levels, plus the 698 pin on a RANGE day. The 12-13 note wondered whether `gate`
   and `brake` would return as the book crossed back toward flat; it did the opposite,
   going from -$1.59B to -$7.44B in one session.
-- `flips.survivors` is null for the tenth consecutive night. Keep it out of the
-  SKILL.md four-source flip audit; ten straight nulls is enough to say that source
-  does not exist on a negative book rather than that it is occasionally missing.
+- ~~`flips.survivors` is null for the tenth consecutive night. Keep it out of the
+  SKILL.md four-source flip audit~~ WITHDRAWN 2026-12-20: it is null on a negative
+  book, which is a finding about the book, not a missing source. See below.
 - `record.blank` is 20 of 47 and blanks by road are DOWN 15, UP 4, WHIPSAW 1. Both
   roads were unscoreable on 26 of 41 sessions. Unchanged except the count.
 - The "697.33 now" spot label, the "short gamma, so it chops hard" note under the 698
@@ -416,22 +416,20 @@ or date rule: rewrite it so it goes out on the next note.
   level-selection problem and not a counting one. Track the two rates; do not
   publish the per-road HIT rates (DOWN 8/19) until DOWN has roughly as many tries
   as the flip's 20, because conditioning on the outcome is the `bySize` trap.
-- Drop `flips.survivors` from the SKILL.md four-source flip audit. It has been
-  null for eleven consecutive nights across both a flat-ish and a deeply negative
-  book, which is enough to call it a source that does not exist here rather than
-  one that is occasionally missing. The audit should compare api / fullBook / tv
-  and say plainly that survivors needs per-contract IV the matrix does not carry.
+- ~~Drop `flips.survivors` from the SKILL.md four-source flip audit. It has been
+  null for eleven consecutive nights ...~~ WITHDRAWN 2026-12-20: it returned
+  738.68 on a positive book. See the survivors entry at the bottom of this list.
 - Settle the road-name-on-a-dimmed-waypoint question (open since 2026-11-25,
   fired 12-14 and 12-15). Two options only: hang the road name on the outermost
   IN-REACH waypoint and accept the duplicate label, or leave it where it is and
   consider the existing dimming plus `*` sufficient. Pick one and close it; the
   sighting has been re-logged three times without a decision.
 
-- The `scoreable` paragraph has two independent branches (`hard` / `else`) that
-  each assemble their own sentence, and the soft-pin disclosure lived on only one
-  of them for weeks. Audit the other paired-branch captions in
-  `post_gamma_note.py` the same way: anything stated on the common path but not
-  the empty path is a candidate for the same class of omission.
+- ~~The `scoreable` paragraph has two independent branches (`hard` / `else`) that
+  each assemble their own sentence ... audit the other paired-branch captions in
+  `post_gamma_note.py` the same way~~ AUDITED AND SHIPPED 2026-12-20, see Done:
+  found `bothMarker` on the common path only. One finding from the same audit is
+  still open (the long caption's "all short-gamma markers"), logged below.
 - `scoreable.history` counts `none` nights (12 through 2026-12-16) but does not
   record whether those nights carried a soft pin, so there is no direct count of
   how often the dropped-pin sentence shipped. A proxy over the ledger (all of
@@ -442,15 +440,79 @@ or date rule: rewrite it so it goes out on the next note.
   721.02 flip, the only waypoint on that road). Note that on a night with zero
   in-reach levels the "hang it on the outermost in-reach waypoint" option has no
   target at all, so that option needs a fallback before it can be chosen. Decide.
-- `flips.survivors` null for the twelfth consecutive night (2026-12-16). The
-  SKILL.md drop is still unshipped.
+- ~~`flips.survivors` null for the twelfth consecutive night (2026-12-16). The
+  SKILL.md drop is still unshipped.~~ WITHDRAWN 2026-12-20, see below.
 
 - The LAST CALL panel recomputes the prior session from bars every run rather than reading its stored grade; a stored v2 branch now wins (2026-12-17), but `hits`, `total`, `checks` and the drawn green/red levels are still live-computed off today's code. The branch was the only one that could diverge tonight, but any future change to `level()`, `tol` or the scoring predicate will restate an already-published session the same way. The durable fix is to publish the stored check list and keep the live computation only for the drawing; it needs the stored `checks` to carry `dist`/`thru`/`tested`, which they do not yet.
 - Count `scoreable.hard` by netGEX sign across the stored ladders. Three positive books (11-11, 11-29, 12-17) have each named 2-4 levels on the night they appeared, against one or none through the negative stretches. That is now enough sightings to state as a measured split rather than an anecdote, and it is the cheapest honest read on the long-running negative-book candidate.
 - A `shelf` 0.05 under spot (2026-12-17) satisfies `triggerNote`, so the caption tells the reader the DOWN road fires on the open. Check whether a first waypoint inside a few cents of spot is a claim at all or just the close restated, and whether it should be skipped in favour of the next level down.
 - Cosmetic: the spot price label and the first DOWN waypoint label collide at the road origin when that waypoint is within ~0.1 of spot ("719.05719 LAST SHELF" on 2026-12-17). The right-gutter DOWN subtitle also runs to the frame edge on the same chart.
 
+- **`flips.survivors` is NOT a dead source.** It returned 738.68 on 2026-12-20
+  after thirteen consecutive nulls, on the first strongly positive book in a
+  while (+$10.30B). Both candidates above asking to drop it from the SKILL.md
+  four-source flip audit are WITHDRAWN: the honest statement is that it is null
+  on a negative book, not that it does not exist. More interesting is the gap it
+  came back with: api 708.96 against survivors 738.68 and fullBook 738.68, which
+  is 29.72 points. SKILL.md still describes the source disagreement as "about 3
+  points". With spot at 727.39 the two sources do not even agree on which side
+  of the flip price is sitting. That is the biggest open question on the flip
+  and it is now measurable rather than theoretical.
+- 2026-12-20 is the FOURTH positive-gamma book (+$10.30B, after 11-11, 11-29,
+  12-17) and it named three scoreable levels (727 shelf, 728 brake, 730 ceiling)
+  plus the 728 pin, against zero or one through every negative stretch. The
+  "count `scoreable.hard` by netGEX sign across the stored ladders" candidate now
+  has four positive nights behind it. Four is still not a number to publish; it
+  is enough to build the split as a stdout diagnostic alongside `bySize` and
+  `blankByGamma` and let it accumulate.
+- The long caption's empty `scoreable` branch calls the levels "all short-gamma
+  markers", which is a statement about the book rather than about what the grade
+  tests, and it is wrong on a positive-gamma book. The short note's wording ("no
+  level on either road is one the record can grade, they are all markers") is the
+  correct one. Cosmetic only while `--style long` stays unpublished.
+- Road-aware placement, Nth sighting (2026-12-20): the "728 BRAKE · PIN" note
+  ("wicks through, closes under · long gamma, so it settles") has both the UP and
+  the RANGE polylines drawn through it, and the "727.39 now" spot label sits on
+  the RANGE line. The halo keeps all of it readable. Unchanged from the standing
+  candidate; logged so the streak is not lost.
+
+
 ## Done
+
+### 2026-12-20
+Shipped: the both-roads-unscoreable count now prints on the empty branch of the
+`scoreable` paragraph too. Ran the paired-branch audit the 12-16 candidate asked
+for over `compose_short`, and the `hard` / `else` split had one more sentence on
+the common path and not the empty one: `bothMarker` ("On N of M graded sessions
+that was true of both roads at once") was appended only inside the `if hard:`
+arm, gated on `downScored is False or upScored is False`.
+
+That is backwards. A night with zero gradeable levels is the night both roads
+are quoting markers **by construction**, so the claim is certain exactly where
+the scale for it was missing, and the reader got a flat "they are all markers"
+with no idea whether that is a rare night or most of them (it is 29 of 45).
+Same class as the soft-pin omission fixed 2026-12-16.
+
+Change (`post_gamma_note.py`, caption only): the sentence is built once above
+the branch and appended on both arms. No grading rule, threshold, level or
+published number was touched, and the ledger is untouched.
+
+Verified: re-composed tonight's real sidecar (3 hard levels, both roads scored)
+and the "Graded tonight" paragraph is byte-identical to the pre-change dry run,
+so the published path did not move. Then re-composed two synthetic copies with
+`hard` emptied: with a soft pin it reads "No level on either road is one the
+record can grade, they are all markers. On 29 of 45 graded sessions that was
+true of both roads at once. ... The 728 pin is the one level that can still be
+graded", and without one it ends after the history count. Both read straight.
+
+Changelog entry added (reader-visible caption change).
+
+Still open from the same audit: the LONG caption's empty path says the levels
+are "all short-gamma markers", which is a claim about the book, not about the
+grade, and it is false on a positive-gamma book like tonight's (+$10.30B).
+Logged as a candidate rather than fixed, because `--style long` is not the
+published path and a wording change there has no reader tonight.
+
 
 ### 2026-12-17
 Shipped: a session can no longer be recorded as a RANGE day on a road the map

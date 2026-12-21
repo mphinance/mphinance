@@ -575,28 +575,38 @@ def compose_short(d, changes=()):
     sc = d.get("scoreable") or {}
     hard, soft = sc.get("hard") or [], sc.get("soft") or []
     if sc:
+        # How often BOTH roads at once have quoted a level the grade never tests
+        # (candidate logged 11-25). Each road's own count has been in the long
+        # note since 11-12 and 11-24; the short note never carried either, and
+        # the sharper number is the session where every level a reader is handed
+        # is outside what the grade tests. Reported only.
+        bm = (d.get("record") or {}).get("bothMarker") or {}
+        both_marker = ""
+        if bm.get("known") and bm.get("marker"):
+            both_marker = (
+                f" On {bm['marker']} of {bm['known']} graded sessions that was true "
+                f"of both roads at once."
+            )
         if hard:
             g = f"Graded tonight: {_join_levels(hard)}."
             if soft:
                 g += f" The {soft[0]['lvl']} pin counts only if the day grades RANGE."
             if trig.get("downScored") is False or trig.get("upScored") is False:
                 g += " The other levels above are markers the map reports and never grades."
-                # How often that has been true of BOTH roads at once (candidate
-                # logged 11-25). Each road's own count has been in the long note
-                # since 11-12 and 11-24; the short note never carried either, and
-                # the sharper number is the one session where every level a reader
-                # is handed is outside what the grade tests. Reported only.
-                bm = (d.get("record") or {}).get("bothMarker") or {}
-                if bm.get("known") and bm.get("marker"):
-                    g += (
-                        f" On {bm['marker']} of {bm['known']} graded sessions that was true "
-                        f"of both roads at once."
-                    )
+                g += both_marker
         else:
             # "No level above" was written to mean "above in this note" and on a
             # gamma map a reader reads it as "above spot", which is a different
             # and wrong claim. Say which levels are meant.
+            #
+            # The both-roads count was only ever on the `hard` path, so the one
+            # night it is certainly true (no gradeable level at all means both
+            # roads are quoting markers by construction) published the claim
+            # with no scale beside it. Same class of omission as the soft-pin
+            # gap fixed 12-16: a sentence stated on the common branch and left
+            # off the empty one. Reported only; nothing is graded differently.
             g = "No level on either road is one the record can grade, they are all markers."
+            g += both_marker
         # How nights this thin have ended up, asked before the session instead
         # of reported as a blank after it. The long caption has carried it since
         # 11-17 but the long caption is not the published path (12-03 finding),
