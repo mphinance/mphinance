@@ -1135,8 +1135,30 @@ const levelLeadOK = (kind) => {
   return r.total - r.hits <= r.hits;
 };
 const leadDemoted = ['brake', 'ceiling', 'shelf', 'cushion'].filter((k) => !levelLeadOK(k));
+// RULE (2026-12-21): demotion is supposed to move the trigger DOWN the chain to
+// the next level the road names. When the chain has no next link it deleted the
+// trigger instead, and that is strictly worse than quoting a losing level. On
+// the 2026-12-21 book (ceiling 2/5 and shelf 2/5, both demoted, no brake, no
+// accelerant, no cushion, no put wall, flip 14.70 under spot) BOTH chains
+// emptied: the UP row fell through to a bare "IF it goes higher" with no number
+// in it at all, the DOWN trigger fell back to Math.floor(spot) = 731 against a
+// 731.48 close, and the ELSE band collapsed to 731-732, 1.00 wide against a
+// typical day of 9.31. The map was drawn around a 730 shelf and a 733 ceiling
+// and quoted neither. A demoted level still sets the branch edge; what demotion
+// takes away is the ASSERTION, so the rule prose below quotes that level's live
+// record instead of saying it holds. Grading is untouched -- it reads
+// e.brake / e.gate / e.shelf / e.cushion directly, never these triggers.
+const PLURAL = { brake: 'brakes', ceiling: 'ceilings', shelf: 'shelves', cushion: 'cushions' };
+const demotedTail = (kind) => {
+  const r = record.byLevel[kind];
+  return r && r.total
+    ? ` ${PLURAL[kind] || kind} have held ${r.hits} of ${r.total} tested, so that is the edge, not a claim.`
+    : '';
+};
 const upLead = (levelLeadOK('brake') ? brake : null) || (levelLeadOK('ceiling') ? gate : null) || accel || null;
-const upTrigger = upLead ? upLead.strike : flipLeadOK && flip > spot ? Number(flip.toFixed(2)) : null;
+const upDemotedLead = upLead == null ? (brake || gate || null) : null;
+const upShown = upLead || upDemotedLead;
+const upTrigger = upShown ? upShown.strike : flipLeadOK && flip > spot ? Number(flip.toFixed(2)) : null;
 // The DOWN trigger is the first level below spot that the road actually names:
 // the shelf, else the thin cushion, else the put wall. It used to fall back to
 // Math.floor(spot) whenever no shelf was readable, and on 2026-10-14 that printed
@@ -1149,7 +1171,12 @@ const upTrigger = upLead ? upLead.strike : flipLeadOK && flip > spot ? Number(fl
 // regardless: only the long-gamma shelf has a record to be demoted on.
 const downLead = (shelfLvl && (shelfLvl.netGex < 0 || levelLeadOK('shelf')) ? shelfLvl : null)
   || (levelLeadOK('cushion') ? cushion : null) || floor || null;
-const downTrigger = downLead ? downLead.strike : Math.floor(spot);
+// Mirror of the UP fallback above: a demoted shelf or cushion is still the first
+// level under spot, and quoting it beats falling back to Math.floor(spot), which
+// is just the close rounded and fires on the open.
+const downDemotedLead = downLead == null ? (shelfLvl || cushion || null) : null;
+const downShown = downLead || downDemotedLead;
+const downTrigger = downShown ? downShown.strike : Math.floor(spot);
 const rangeHi = Math.max(upTrigger ?? Math.ceil(flipLeadOK ? Math.max(pin, flip) : pin), Math.ceil(spot));
 const rangeLo = Math.min(downTrigger, Math.floor(spot));
 
@@ -1223,10 +1250,10 @@ const inReach = (v) => v != null && Math.abs(v - spot) <= REACH * expected;
 // Replay over the ledger (see record.downMarker): of the 20 live sessions whose
 // down kind is on record, 15 quoted the unscoreable kind. Reported only --
 // grading reads e.shelf / e.cushion directly and is not touched by this.
-const downKind = downLead == null ? null
-  : downLead === shelfLvl ? (shelfLvl.netGex >= 0 ? 'shelf' : 'trapdoor')
-  : downLead === cushion ? 'cushion'
-  : downLead === floor ? 'put wall' : null;
+const downKind = downShown == null ? null
+  : downShown === shelfLvl ? (shelfLvl.netGex >= 0 ? 'shelf' : 'trapdoor')
+  : downShown === cushion ? 'cushion'
+  : downShown === floor ? 'put wall' : null;
 const downScored = (downKind === 'shelf' || downKind === 'cushion') && inReach(downTrigger);
 
 // The same question on the UP side, which the 11-12 down-road change left
@@ -1237,10 +1264,10 @@ const downScored = (downKind === 'shelf' || downKind === 'cushion') && inReach(d
 // per-side WALL candidate), so the IF row leads with the accelerant and reads
 // "IF it goes up through 727" as a claim the record cannot test. Reported only:
 // grading reads e.brake / e.gate / e.flip directly and is not touched by this.
-const upKind = upLead == null ? (upTrigger != null ? 'flip' : null)
-  : upLead === brake ? 'brake'
-  : upLead === gate ? 'ceiling'
-  : upLead === accel ? 'accelerant' : null;
+const upKind = upShown == null ? (upTrigger != null ? 'flip' : null)
+  : upShown === brake ? 'brake'
+  : upShown === gate ? 'ceiling'
+  : upShown === accel ? 'accelerant' : null;
 const upScored = (upKind === 'brake' || upKind === 'ceiling' || upKind === 'flip') && inReach(upTrigger);
 
 // The chart marks a level past REACH by dimming it and tailing it with `*`, and
@@ -1277,16 +1304,20 @@ const roads = [
     // `brake.strike`. `upKind` and `downKind` already guard this way; this arm
     // did not, and it fired the first night brake, gate AND accel were all null
     // together (2026-12-14 book).
-    cond: upLead == null ? (upTrigger != null ? `up through the ${upTrigger} flip` : 'higher')
-      : upLead === brake ? `up into ${brake.strike}`
-      : upLead === gate ? `up into ${gate.strike}`
-      : upLead === accel ? `up through ${accel.strike}`
+    cond: upShown == null ? (upTrigger != null ? `up through the ${upTrigger} flip` : 'higher')
+      : upShown === brake ? `up into ${brake.strike}`
+      : upShown === gate ? `up into ${gate.strike}`
+      : upShown === accel ? `up through ${accel.strike}`
       : upTrigger != null ? `up through the ${upTrigger} flip`
       : 'higher',
     rule: gate
       ? ((flip > spot ? `under the flip (${flip.toFixed(2)}${flipTail}) dealers chase, so it can get there fast. ` : '') + (brake
-          ? `${accel ? `rips through ${accel.strike}, then ` : ''}stalls at ${brake.strike}: it can wick over, it tends to close under. ceiling ${gate.strike}.`
-          : `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}, and it tends to close under that.`))
+          ? (upDemotedLead === brake
+              ? `${accel ? `rips through ${accel.strike}, then ` : ''}${brake.strike} is the next level up.${demotedTail('brake')} ceiling ${gate.strike}.`
+              : `${accel ? `rips through ${accel.strike}, then ` : ''}stalls at ${brake.strike}: it can wick over, it tends to close under. ceiling ${gate.strike}.`)
+          : (upDemotedLead === gate
+              ? `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}.${demotedTail('ceiling')}`
+              : `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}, and it tends to close under that.`)))
       : `${accel ? `rips through ${accel.strike}. ` : ''}no long-gamma strike above spot, so nothing in the book brakes it${flip > spot ? `; over ${flip.toFixed(2)} dealers stop chasing${flipTail}` : ''}.`,
     side: -1,
     pts: [
@@ -1318,13 +1349,16 @@ const roads = [
       // The shelf is a real listed strike (it came off the ladder), so the old
       // "missing strike defaults to a SHELF" trap cannot recur here.
       if (shelfLvl) {
+        // A demoted shelf is still the first level down, but "leans on" is an
+        // assertion its live record does not carry, so the head sentence names
+        // the level and quotes the record instead (2026-12-21).
+        const head = shelfLvl.netGex < 0 ? `trapdoor at ${shelfLvl.strike}.`
+          : downDemotedLead === shelfLvl ? `${shelfLvl.strike} is the next level down.${demotedTail('shelf')}`
+          : `leans on ${shelfLvl.strike}.`;
         const lead = shelfLvl.netGex >= 0
-          ? `leans on ${shelfLvl.strike}. lose it and `
-          : `trapdoor at ${shelfLvl.strike}. through it, `;
-        if (!floor) {
-          return (shelfLvl.netGex >= 0 ? `leans on ${shelfLvl.strike}. ` : `trapdoor at ${shelfLvl.strike}. `)
-            + 'no readable structure below it.';
-        }
+          ? `${head} lose it and `
+          : `${head} through it, `;
+        if (!floor) return `${head} no readable structure below it.`;
         if (cushion) return `${lead}thin air. only real bid is ${cushion.strike}. then ${floor.strike}.`;
         if (pocket) return `${lead}open air. ${pocket.lo} to ${pocket.hi} is empty. next stop ${floor.strike}.`;
         return `${lead}no thin band above ${floor.strike}. grind, not a drop.`;

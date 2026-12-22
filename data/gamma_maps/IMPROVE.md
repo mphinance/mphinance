@@ -377,13 +377,12 @@ or date rule: rewrite it so it goes out on the next note.
   both sides can be null needs a `x == null` arm first. `upKind` and `downKind`
   already have it, `cond` did not. Cheap grep, worth doing once properly rather
   than one crash at a time.
-- The UP `cond` fell through to a bare `higher` tonight for the first live time,
-  so the IF row reads "IF it goes higher" with no number in it at all. That is an
-  unfalsifiable row by construction: there is nothing for the grader to test and
-  nothing for a reader to act on. The 12-10 candidate guessed the right fix is not
-  to quote an unreachable level as a trigger; tonight says the other half is that
-  a road with no trigger probably should not print an IF row at all, or should say
-  out loud that the book names nothing above spot. Decide which before it recurs.
+- ~~The UP `cond` fell through to a bare `higher` ... a road with no trigger
+  probably should not print an IF row at all, or should say out loud that the
+  book names nothing above spot. Decide which before it recurs.~~ SHIPPED
+  2026-12-21, see Done: it recurred on the 12-21 book (both chains emptied by
+  demotion) and the decision was the third option, keep the level and drop the
+  assertion.
 - The road-name-on-a-dimmed-waypoint case flagged 2026-11-25 FIRED tonight: the UP
   road's name label is "UP - 726.81 FLIP *", so the road is named after a level the
   map itself dims and never scores, 3.7 typical days away. Check whether the name
@@ -477,7 +476,76 @@ or date rule: rewrite it so it goes out on the next note.
   candidate; logged so the streak is not lost.
 
 
+
+- The demotion fallback shipped 2026-12-21 means a losing level type can now set
+  the ELSE band edge, so `record.byLevel` feeds the caption on two paths rather
+  than one. Watch whether the band swings on a night a level type crosses the
+  demotion line mid-week: the chart would move without the book moving. Worth a
+  stdout line naming which levels are quoted under the fallback.
+- `demotedTail` prints the level type's whole-record fraction ("ceilings have
+  held 2 of 5 tested"). That is the all-regime row, while `record.byRegime`
+  splits long-gamma ceilings 5/8 from short-gamma 8/14. The honest number for a
+  given night is probably the regime row, but neither is big enough to publish
+  per-regime yet. Revisit once any regime row clears ~15 tested.
+- Three of the four demoted-lead strings now end "so that is the edge, not a
+  claim." If brake and ceiling are ever demoted together with a shelf, the three
+  IF rows will carry the same clause verbatim. Consider saying it once under the
+  block instead of once per road.
+- 2026-12-21 is the fifth positive-gamma book (+$7.46B) and the second in a row
+  to name scoreable levels on both roads. The `scoreable.hard` by netGEX sign
+  split asked for on 12-20 now has five positive nights behind it.
+- The 12-21 grade is the second straight session to miss BOTH the brake and the
+  ceiling on the close (12-18: 721 brake and 725 ceiling; 12-21: 728 brake and
+  730 ceiling), in both cases by closing ABOVE them in a positive-gamma book.
+  `byLevel.ceiling` is 2/5 and `byRegime` long-gamma ceiling 5/8. If upside
+  levels keep breaking on long-gamma books specifically, the "rallies stall into
+  heavy long gamma" rule needs a size qualifier, not just a demotion.
+
 ## Done
+
+### 2026-12-21
+Shipped: a demoted level now keeps the IF row instead of deleting it. The
+2026-12-13 demotion rule moves the trigger DOWN the chain when a level type has
+more misses than hits with at least 5 tested, but it had no answer for a chain
+with no next link, and on tonight's book both chains emptied at once: `ceiling`
+2/5 and `shelf` 2/5 both demoted, `brake`, `accel`, `cushion` and `floor` all
+null, flip 14.70 under spot. The UP row fell through to a bare "IF it goes
+higher" with no number in it (the case logged 2026-12-14 as "decide before it
+recurs"), the DOWN trigger fell back to `Math.floor(spot)` = 731 against a
+731.48 close, and the ELSE band collapsed to 731-732, 1.00 wide against a
+typical day of 9.31. The map was drawn around a 730 shelf and a 733 ceiling and
+quoted neither.
+
+The decision is the third option, not either of the two the 12-14 candidate
+offered: keep the level and drop the ASSERTION. `upDemotedLead` /
+`downDemotedLead` fall back to the level the road actually draws when demotion
+empties the chain, and `demotedTail(kind)` replaces the behaviour claim with
+that type's live record. Tonight the rows read "IF it goes up into 733 ·
+nothing gives until 733. ceilings have held 2 of 5 tested, so that is the edge,
+not a claim." and "IF it goes below 730 · 730 is the next level down. shelves
+have held 2 of 5 tested, so that is the edge, not a claim. no readable
+structure below it." ELSE band 730-733.
+
+The old wording was the sharper problem of the two. On a demoted ceiling the
+row said "nothing gives until 733, and it tends to close under that" while that
+type's live record is 2/5, which is a claim the data does not support, printed
+in the same voice as a level with a winning row.
+
+Scope: caption and ELSE-band edge only. Grading reads `e.brake` / `e.gate` /
+`e.shelf` / `e.cushion` from the ledger and never reads a trigger, so no grade,
+no threshold and no published number moved. `upKind` / `downKind` /
+`upScored` / `downScored` follow the shown lead, which is why the road-marker
+line went from "up none not scored | down none not scored" to "up ceiling
+scoreable | down shelf scoreable": the map now quotes the two levels it had
+already drawn and the record can already grade.
+
+Verified: re-ran and re-read the PNG. Ledger unchanged at 63 entries (the
+re-run replaced tonight's entry, did not append). `triggerNote` still fires and
+now reports the real band ("the quiet range 730-733 is 3.00 wide against a
+typical day of 9.31"), where before it reported 731-732 at 1.00. Both new rule
+strings fit the row at font-size 13 with the dynamic `ruleX`.
+
+Changelog entry added (it changes what the IF rows quote).
 
 ### 2026-12-20
 Shipped: the both-roads-unscoreable count now prints on the empty branch of the
