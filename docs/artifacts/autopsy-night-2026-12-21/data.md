@@ -8,6 +8,14 @@ Lines marked Say: are speaker notes. Fills are estimated from 5-minute bars. The
 
 ![SPY 12/14 on the Levels map](01_spy_1214_levels.png)
 
+## Warm-up: 9.2 million kids own SpaceX  (Pre-show, warm-up)
+Two shares of SpaceX landed in 9.2 million kids' Trump Accounts today.
+One share from the company, one matched personally by Musk. Every child born on or before **Dec 31, 2026** is eligible, and families have until **Dec 2028** to claim, so today is the first batch, not the last.
+The gift is a carve-out from the Treasury's **Sept 30 temporary regulations**, the ones that let single stocks into accounts built for index funds. Nobody can decline the shares, and they cannot be sold for **five years** or until **Dec 31 of the year the child turns 17**, whichever comes first. A sixteen year old is unlocked at the end of 2027. A newborn is locked to late 2031.
+Treasury's own text says those kids bear concentration risk. Tax lawyers say Treasury did not have the authority to allow it at all. Both can be true.
+Here is the part to sit with: Musk holds **82.4% of the votes** at SPCX, Class B elects the board, and the class those kids got is the one that cannot vote him out.
+Say: Say: A Christmas present that also happens to be the best shareholder-relations campaign in a decade. Nobody can refuse it, nobody can sell it, and nobody can vote with it. Hold that thought, because tonight's whole point is that the setup you cannot change is the one that decides the outcome.
+
 ## Open  (0:00-3:00)
 He called SPY down. SPY fell **$14**. He sold for **+18%**. Then his puts went **12x**.
 Say: Plug /blunder. "No Greek letters on a whiteboard tonight. One real trade, one real chart, and the map that was sitting on our site that morning."
