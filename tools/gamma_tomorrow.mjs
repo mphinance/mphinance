@@ -1155,6 +1155,20 @@ const demotedTail = (kind) => {
     ? ` ${PLURAL[kind] || kind} have held ${r.hits} of ${r.total} tested, so that is the edge, not a claim.`
     : '';
 };
+// RULE (2026-12-22): demotion reached the level that LEADS an IF row but not the
+// one that ENDS it. On tonight's book the brake led the UP row (6 of 9 tested) and
+// the same sentence closed "ceiling 734." flat, while `ceiling` sat at 2 of 5 and
+// was in `leadDemoted`. One sentence, two levels, and only the leading one carried
+// its record: the reader was handed the weaker number as the harder claim. The tail
+// now carries the same demotion in a SHORT form -- the long "so that is the edge,
+// not a claim" clause is already printed once per demoted lead, and a second copy
+// inside the same row reads as filler (candidate logged 2026-12-21). Caption and
+// sidecar only: the grader reads e.gate directly and never this string, and the
+// waypoint, the drawn road and the ELSE band edge are all unchanged.
+const demotedTailShort = (kind) => {
+  const r = record.byLevel[kind];
+  return !levelLeadOK(kind) && r && r.total ? `, held ${r.hits} of ${r.total} tested` : '';
+};
 const upLead = (levelLeadOK('brake') ? brake : null) || (levelLeadOK('ceiling') ? gate : null) || accel || null;
 const upDemotedLead = upLead == null ? (brake || gate || null) : null;
 const upShown = upLead || upDemotedLead;
@@ -1313,8 +1327,8 @@ const roads = [
     rule: gate
       ? ((flip > spot ? `under the flip (${flip.toFixed(2)}${flipTail}) dealers chase, so it can get there fast. ` : '') + (brake
           ? (upDemotedLead === brake
-              ? `${accel ? `rips through ${accel.strike}, then ` : ''}${brake.strike} is the next level up.${demotedTail('brake')} ceiling ${gate.strike}.`
-              : `${accel ? `rips through ${accel.strike}, then ` : ''}stalls at ${brake.strike}: it can wick over, it tends to close under. ceiling ${gate.strike}.`)
+              ? `${accel ? `rips through ${accel.strike}, then ` : ''}${brake.strike} is the next level up.${demotedTail('brake')} ceiling ${gate.strike}${demotedTailShort('ceiling')}.`
+              : `${accel ? `rips through ${accel.strike}, then ` : ''}stalls at ${brake.strike}: it can wick over, it tends to close under. ceiling ${gate.strike}${demotedTailShort('ceiling')}.`)
           : (upDemotedLead === gate
               ? `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}.${demotedTail('ceiling')}`
               : `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}, and it tends to close under that.`)))

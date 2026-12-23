@@ -501,7 +501,67 @@ or date rule: rewrite it so it goes out on the next note.
   levels keep breaking on long-gamma books specifically, the "rallies stall into
   heavy long gamma" rule needs a size qualifier, not just a demotion.
 
+- The DOWN road has the same tail-assertion shape the UP road just lost: in the
+  shelf branch, `only real bid is ${cushion.strike}` and `then ${floor.strike}`
+  are both named flat. `cushion` is 5/7 and lead-OK so it would print nothing
+  today, and the put wall is reported-only and carries no row at all. Ship
+  `demotedTailShort('cushion')` on the first night a book produces a shelf AND a
+  demoted cushion, so the change can be read on a live render.
+- `flips.survivors` returned **795.48** on 2026-12-22 with spot at 728.57 and api
+  at 720.35. That is 66.9 points above spot and 75.1 from the api flip, against
+  the 29.72-point gap logged 12-20 and the "about 3 points" SKILL.md still claims.
+  Two sightings now, both on positive books, both wide, and 795.48 is outside the
+  drawn band entirely. The question is no longer which source is right but whether
+  the survivors proxy returns a flip at all or just the top of the ladder; check
+  it against the stored ladder before the four-source audit is read.
+- 2026-12-22 is the SIXTH positive-gamma book and it named FOUR scoreable levels
+  (720.35 flip, 725 cushion, 733 brake, 734 ceiling) plus the 730 pin, the richest
+  map since the clock restarted. The `scoreable.hard` by netGEX sign split asked
+  for on 12-20 now has six positive nights behind it and the contrast with the
+  negative stretches is getting hard to call an anecdote. Build it as a stdout
+  diagnostic next to `bySize` and `blankByGamma`; it is reporting-only, so it does
+  not need a changelog entry and should not get one.
+- The 12-22 grade makes it three straight sessions where the map's own named level
+  broke on the close (12-18 brake+ceiling, 12-21 brake+ceiling, 12-22 shelf). The
+  12-21 candidate asked whether "rallies stall into heavy long gamma" needs a size
+  qualifier on long-gamma books; a shelf breaking to the DOWNSIDE on a positive
+  book is the same question from the other end, and `byLevel.shelf` is now 2/6.
+- Road-aware placement, Nth sighting (2026-12-22): the "733 BRAKE / wicks through,
+  closes under" note has the UP polyline drawn through it and the "728.57 now"
+  spot label sits on the DOWN road origin, about 0.4 under the 728.99 high label
+  above it. The halo keeps all of it readable. Unchanged from the standing
+  candidate; logged so the streak is not lost.
+
 ## Done
+
+### 2026-12-22
+Shipped: the demotion now reaches the level a road ENDS on, not only the level
+that leads it. The 2026-12-13/12-21 demotion rule fires on `record.byLevel`, and
+tonight both `ceiling` (2/5) and `shelf` (2/6) were in `leadDemoted`. `brake` is
+6/9, so it led the UP row and the demotion never applied, and the same sentence
+closed `ceiling ${gate.strike}.` flat. One row, two levels, and only the stronger
+one carried its record: the reader got the 6/9 level qualified and the 2/5 level
+asserted. The UP row now reads "stalls at 733: it can wick over, it tends to
+close under. ceiling 734, held 2 of 5 tested."
+
+`demotedTailShort(kind)` is deliberately NOT `demotedTail`. The long clause ends
+"so that is the edge, not a claim", which is already printed once per demoted
+lead, and the 2026-12-21 candidate warned that a row carrying it twice would read
+as filler. The short form is the bare fraction. It is gated on `levelLeadOK` so
+it stays silent on a winning level type, which is why the brake does not pick it
+up tonight at 6/9.
+
+Caption and sidecar only. The grader reads `e.gate` directly and never this
+string; the 734 waypoint, the drawn UP road and the ELSE band edge are all
+byte-identical to the pre-change render. Verified on the 2026-12-23 map: the
+sidecar `rule` carries the tail, the IF row fits one line with no overflow, and
+the chart is otherwise unchanged.
+
+Only the UP road's ceiling tail was changed. The mirror case (`only real bid is
+${cushion.strike}` in the shelf branch of the DOWN rule) is the same one-line
+call but could not be exercised on tonight's book, so it is logged as a candidate
+rather than shipped blind.
+
 
 ### 2026-12-21
 Shipped: a demoted level now keeps the IF row instead of deleting it. The
