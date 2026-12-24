@@ -1169,6 +1169,23 @@ const demotedTailShort = (kind) => {
   const r = record.byLevel[kind];
   return !levelLeadOK(kind) && r && r.total ? `, held ${r.hits} of ${r.total} tested` : '';
 };
+// RULE (2026-12-23): the record reached the caption only through demotion, so a
+// number appeared next to a level EXACTLY when that level was losing and never
+// when it was winning. On the 12-23 book the UP row read "stalls at 735: it can
+// wick over, it tends to close under. ceiling 740, held 2 of 6 tested." The
+// ceiling carried its 2/6 because it was demoted; the brake asserted the stall
+// flat on a 6-of-10 record the reader could not see. That is a selection effect
+// inside the caption itself: the only visible records are the bad ones, which
+// reads as if the unlabelled levels were the sure ones. A level that LEADS a row
+// and has at least LEVEL_MIN_TESTED grades behind it now prints that record too,
+// in the same short form. Caption and sidecar only -- the grader reads
+// e.brake / e.gate / e.shelf / e.cushion directly and never these strings, and
+// the waypoints, the drawn roads and the ELSE band edges are unchanged.
+const leadRecord = (kind) => {
+  const r = record.byLevel[kind];
+  return levelLeadOK(kind) && r && r.total >= LEVEL_MIN_TESTED
+    ? ` (held ${r.hits} of ${r.total} tested)` : '';
+};
 const upLead = (levelLeadOK('brake') ? brake : null) || (levelLeadOK('ceiling') ? gate : null) || accel || null;
 const upDemotedLead = upLead == null ? (brake || gate || null) : null;
 const upShown = upLead || upDemotedLead;
@@ -1328,10 +1345,10 @@ const roads = [
       ? ((flip > spot ? `under the flip (${flip.toFixed(2)}${flipTail}) dealers chase, so it can get there fast. ` : '') + (brake
           ? (upDemotedLead === brake
               ? `${accel ? `rips through ${accel.strike}, then ` : ''}${brake.strike} is the next level up.${demotedTail('brake')} ceiling ${gate.strike}${demotedTailShort('ceiling')}.`
-              : `${accel ? `rips through ${accel.strike}, then ` : ''}stalls at ${brake.strike}: it can wick over, it tends to close under. ceiling ${gate.strike}${demotedTailShort('ceiling')}.`)
+              : `${accel ? `rips through ${accel.strike}, then ` : ''}stalls at ${brake.strike}${leadRecord('brake')}: it can wick over, it tends to close under. ceiling ${gate.strike}${demotedTailShort('ceiling')}.`)
           : (upDemotedLead === gate
               ? `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}.${demotedTail('ceiling')}`
-              : `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}, and it tends to close under that.`)))
+              : `${accel ? `rips through ${accel.strike}. ` : ''}nothing gives until ${gate.strike}${leadRecord('ceiling')}, and it tends to close under that.`)))
       : `${accel ? `rips through ${accel.strike}. ` : ''}no long-gamma strike above spot, so nothing in the book brakes it${flip > spot ? `; over ${flip.toFixed(2)} dealers stop chasing${flipTail}` : ''}.`,
     side: -1,
     pts: [
@@ -1368,7 +1385,7 @@ const roads = [
         // the level and quotes the record instead (2026-12-21).
         const head = shelfLvl.netGex < 0 ? `trapdoor at ${shelfLvl.strike}.`
           : downDemotedLead === shelfLvl ? `${shelfLvl.strike} is the next level down.${demotedTail('shelf')}`
-          : `leans on ${shelfLvl.strike}.`;
+          : `leans on ${shelfLvl.strike}${leadRecord('shelf')}.`;
         const lead = shelfLvl.netGex >= 0
           ? `${head} lose it and `
           : `${head} through it, `;
@@ -1381,8 +1398,8 @@ const roads = [
       // trigger IS the first real bid, and the sentence describes what is under it.
       if (cushion) {
         return floor
-          ? `that bid is thin, the only dealer buying above ${floor.strike}. under it the ${floor.strike} put wall, which is a crowd, not a floor.`
-          : 'that bid is thin, and there is no readable structure under it.';
+          ? `that bid is thin${leadRecord('cushion')}, the only dealer buying above ${floor.strike}. under it the ${floor.strike} put wall, which is a crowd, not a floor.`
+          : `that bid is thin${leadRecord('cushion')}, and there is no readable structure under it.`;
       }
       if (floor) {
         return pocket
@@ -1900,7 +1917,14 @@ ifRows.forEach((r, i) => {
   // through it. On 2026-10-26 "it goes up through the 773.87 flip" overdrew the
   // "no" in "no long-gamma strike above spot", which reverses the sentence.
   const ruleX = PAD_L + Math.max(330, 74 + textW(condStr, 13) + 18);
-  push(`<text x="${ruleX}" y="${y + 3}" font-family="'JetBrains Mono',monospace" font-size="13" fill="${C.dim}">${esc(r.rule)}</text>`);
+  // The rule string has no width guard, and the records added to it since
+  // 2026-12-21 only make it longer: the 12-23 DOWN row ran to 1015px of the
+  // 1150px it had. A rule is a claim, so unlike the LAST CALL summary it is
+  // never clipped and no clause is ever dropped; it shrinks until it fits.
+  const ruleRoom = PAD_L + PLOT_W - 16 - ruleX;
+  let rulePx = 13;
+  while (rulePx > 10.5 && textW(r.rule, rulePx) > ruleRoom) rulePx -= 0.5;
+  push(`<text x="${ruleX}" y="${y + 3}" font-family="'JetBrains Mono',monospace" font-size="${rulePx}" fill="${C.dim}">${esc(r.rule)}</text>`);
 });
 
 // Sits between the IF/ELSE block (last row's box bottom is IF_T + rows*42 - 48)

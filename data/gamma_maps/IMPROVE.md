@@ -532,7 +532,71 @@ or date rule: rewrite it so it goes out on the next note.
   above it. The halo keeps all of it readable. Unchanged from the standing
   candidate; logged so the streak is not lost.
 
+- 2026-12-23 is the SEVENTH positive-gamma book (+$6.46B) and the third in a row
+  to name four scoreable levels (725.31 flip, 734 shelf, 735 brake, 740 ceiling)
+  plus the 735 pin. The `scoreable.hard` by netGEX sign split asked for on 12-20
+  now has seven positive nights behind it and has been deferred four nights
+  running. It is reporting-only (no changelog), so it is the cheapest item left
+  on this list; build it next to `bySize` and `blankByGamma`.
+- `flips.survivors` returned **739.01** on 2026-12-23 (spot 734.44, api 725.31,
+  full book 733.45). Third sighting, third straight positive book, and the first
+  one inside the drawn band: 4.57 over spot and 13.70 from the api flip, against
+  66.9 on 12-22 and 29.72 on 12-20. The spread of the three sightings is itself
+  the finding -- 13.7, 29.7, 66.9 points -- and it still sits against a SKILL.md
+  that says "about 3 points". Check all three against the stored ladder (is the
+  proxy returning a zero-cross or just the top of the ladder?) before the
+  four-source audit is read.
+- The 12-23 grade is the FOURTH straight session where a named level broke on the
+  close, and the third time in six sessions that the brake AND the ceiling both
+  broke to the UPSIDE on a positive-gamma book (12-18 721/725, 12-21 728/730,
+  12-23 733/734). `byLevel.ceiling` is 2/6, `byLevel.brake` 6/10, `byRegime`
+  long-gamma ceiling 5/10. Demotion is handling the caption, but it is a label,
+  not a model: if upside levels keep breaking specifically when dealers are long
+  gamma, "rallies stall into heavy long gamma" needs a size qualifier. Do not
+  ship a grading change off 10 long-gamma ceilings; keep counting.
+- On the 12-24 map both triggers sit inside 0.6 of a 734.44 close against a 9.31
+  typical day, so the ELSE band is 1.00 wide. The combined trigger note did not
+  fit and fell back to the near-trigger wording, which still says "the narrow
+  branch, not the default", so nothing was lost. But the ELSE ROW itself still
+  reads "quiet drift into the 735 pin" in the same voice it uses on a night the
+  band is 8 points wide. Candidate: when `narrow` is true, the ELSE rule should
+  carry the qualifier rather than leaving it to the 10.5px line under the block.
+- The rule-row fit shipped 2026-12-23 stops at 10.5px and then lets the text run.
+  No rule has ever come close, but if one does the overflow is silent. Decide
+  whether the floor should instead drop the LAST clause, the way the summary
+  does, or whether a rule that long is itself the bug.
+- Road-aware placement, Nth sighting (2026-12-23): the "735 BRAKE / PIN" note has
+  both the UP and the RANGE polylines drawn through it, and the "734.44 now" spot
+  label sits a few tenths under the "734.55" session-high label at the road
+  origin. The halo keeps all of it readable. Unchanged from the standing
+  candidate; logged so the streak is not lost.
+
 ## Done
+
+### 2026-12-23
+Shipped: a level that LEADS an IF row now prints its live record even when it is
+winning. Records reached the caption only through demotion (2026-12-21 lead,
+2026-12-22 tail), so a number appeared next to a level exactly when that level
+was losing and never when it was holding. On the 12-23 book the UP row read
+"stalls at 735: it can wick over, it tends to close under. ceiling 740, held 2 of
+6 tested": the demoted ceiling carried its 2/6, the brake asserted the stall flat
+on a 6-of-10 record the reader could not see. That is a selection effect inside
+the caption -- the only visible records are the bad ones, which reads as if the
+unlabelled levels were the sure ones. `leadRecord(kind)` prints ` (held H of T
+tested)` when `levelLeadOK(kind)` and `total >= LEVEL_MIN_TESTED`, applied at the
+four lead sites that have a record: brake lead, ceiling lead (no-brake arm),
+shelf lead, cushion lead (no-shelf arm). The 12-24 map reads "stalls at 735 (held
+6 of 10 tested)". Caption and sidecar only: the grader reads e.brake / e.gate /
+e.shelf / e.cushion directly, and the waypoints, the drawn roads and the ELSE
+band edges are untouched.
+
+Shipped with it, because the change only makes rows longer: the IF/ELSE rule
+string had no width guard at all, unlike the LAST CALL summary (shrink then drop
+clauses) and the trigger note (combined-form fallback). The 12-23 DOWN row ran
+1015px of the 1150px it had. The rule is a claim, so it is never clipped and no
+clause is ever dropped; it now shrinks 13px -> 10.5px until it fits. At the 10.5
+floor a rule still has ~176 characters of room, which nothing has ever
+approached.
 
 ### 2026-12-22
 Shipped: the demotion now reaches the level a road ENDS on, not only the level
