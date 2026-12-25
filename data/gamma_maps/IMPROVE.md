@@ -571,7 +571,43 @@ or date rule: rewrite it so it goes out on the next note.
   origin. The halo keeps all of it readable. Unchanged from the standing
   candidate; logged so the streak is not lost.
 
+- The 2026-12-24 book is the first clearly POSITIVE one in a while (netGEX +$6.64B) and it immediately named four scoreable levels for 12-28 (728 flip, 740 shelf, 741 brake, 745 ceiling) plus the 740 pin, against the one-or-none that the negative books keep producing. `scoreable.history` now reads: 29 sessions went in thin (<=1), 19 of them scored nothing; 26 went in with two or more, 3 scored nothing. That is a 66% vs 12% split on 55 sessions and it is the negative-book selection candidate with enough sessions behind it to stop being a hunch. The `record.goingIn` re-read was pencilled for ~40 sessions and we are past it.
+- The ELSE band on the 12-28 map is 740 to 741, 1.00 wide against a typical day of 8.98 (11%). `triggerNote` caught it and said so, which is the honest outcome, but this is the fourth logged instance of the band being a small fraction of a typical day (10-18, 10-25, 11-03, 12-24). Worth counting across the ledger how often the quiet road is under a third of a typical day; if it is most nights with a near-spot pin, the ELSE branch is structurally the wrong default and the IF/IF/ELSE framing, not the caption, is what needs changing.
+- The 12-28 map is drawn off a 2026-12-24 close with a holiday AND a weekend in between, so the gap into it carries four calendar days of risk, while `expected` (8.98) is the median move from the prior close over ordinary one-day gaps. The same is true of every Friday and every holiday eve. Check whether grades on sessions that follow a multi-day break miss more often than the rest; if they do, the map should say the yardstick is short rather than silently use it. Related to, but distinct from, the long-running yardstick-chasing-its-own-volatility candidates (11-04, 11-05, 11-08, 11-12, 11-17, 11-18).
+- `record.byLevel` now reads flip 10/21, brake 6/11, pin 4/8, ceiling 2/7, cushion 5/7, shelf 2/6. The 2026-12-13 demotion rule (>=5 tested and losing) currently catches `ceiling` and `shelf`, and `pin` at 4/8 is one miss away from joining them. Nothing to do yet, but the pin is the RANGE road's only claim, so if it demotes there is no road left that leads with a level the record backs. Decide in advance what the IF row should say in that case rather than at the moment it happens.
+- The miss margin shipped tonight makes a measurement cheap that was not before: `cthru` is now stored on every new check, so the ledger will accumulate how far through each broken level the close actually finished. In ~20 nights, check whether the misses are mostly hairs (under a quarter of a typical day) or routs. If the map is losing by 0.23 as often as by 5.23, the honest read is that the levels are roughly right and the close-only rule is harsh, which is a grading question worth putting to Michael rather than changing unasked. Do not use it to soften the grade in the meantime.
+
 ## Done
+
+### 2026-12-24
+Shipped: a MISS now prints how far past the level the session CLOSED. The hold
+clause has carried its margin since the first version (`held 727 shelf by 1.45`)
+and a pin miss its distance (`MISS closed 24.05 from the 695 pin`), but a level
+that broke printed no number at all, so every break read the same size. Tonight's
+grade of 2026-12-24 is the clean example: the 740 ceiling was closed through by
+0.23 and the 735 brake by 5.23 against an `expected` of 8.98, and the row
+published both as a flat "MISS closed through". That is the 2026-12-23 selection
+effect running the other way -- there, only LOSING levels carried a number; here,
+only levels that HELD carried a distance, so the visible numbers always flattered
+the map.
+
+Implementation: `level()` now stores `cthru` (signed on the tested side,
+`side === 'low' ? lvl - close : close - lvl`) alongside `dist` (the extreme) and
+`thru` (the wick). `verb()` prints `by ${c.ok ? c.dist : c.cthru}`. The miss
+distance is deliberately measured on the CLOSE, not on `dist`: the grade is on the
+close (SKILL.md), and quoting the extreme would overstate every break -- 12-24's
+ceiling would have read "by 0.42" off the high instead of 0.23 off the close.
+Wording only. No grade, no check, no branch and no ratio changes; `hits`, `total`,
+`tested` and `untested` are untouched, and the record page does not print
+summaries so it cannot drift.
+
+Known one-night artifact, disclosed here rather than fixed: the 2026-12-24 grade
+was already frozen into the ledger by the first run of the evening with the old
+wording, while the LAST CALL panel and the note caption recompute live and carry
+the new margins. The two disagree on phrasing for that one session only, never on
+the verdict, and the record page reads neither. Do not regrade to tidy it; a grade
+is permanent.
+
 
 ### 2026-12-23
 Shipped: a level that LEADS an IF row now prints its live record even when it is

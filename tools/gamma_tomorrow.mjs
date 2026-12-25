@@ -460,7 +460,8 @@ function gradeEntry(e, day, bars, opts = {}) {
     const wickHeld = side === 'low' ? low >= lvl : high <= lvl;
     const held = side === 'low' ? close >= lvl : close <= lvl;
     const thru = side === 'low' ? lvl - low : high - lvl;
-    checks.push({ lvl, side, kind, dist: +dist.toFixed(2), thru: +thru.toFixed(2), tested: dist <= tol || !wickHeld, ok: held, wickHeld, label });
+    const cthru = side === 'low' ? lvl - close : close - lvl;
+    checks.push({ lvl, side, kind, dist: +dist.toFixed(2), thru: +thru.toFixed(2), cthru: +cthru.toFixed(2), tested: dist <= tol || !wickHeld, ok: held, wickHeld, label });
   };
   // The flip is a ceiling when price is under it and a floor when price is over
   // it. It used to be graded as a ceiling every time, so every night drawn above
@@ -570,7 +571,16 @@ function gradeEntry(e, day, bars, opts = {}) {
   const verb = (c) => {
     if (c.side === 'pin') return c.ok ? `settled ${c.dist.toFixed(2)} from the ${c.label}` : `MISS closed ${c.dist.toFixed(2)} from the ${c.label}`;
     if (c.ok && !c.wickHeld) return `wicked ${c.thru.toFixed(2)} through ${c.label}, closed ${c.side === 'high' ? 'under' : 'over'}`;
-    return `${c.ok ? 'held' : 'MISS closed through'} ${c.label}${c.ok ? ` by ${c.dist.toFixed(2)}` : ''}`;
+    // A hold has printed its margin since the first version ("held 727 shelf by
+    // 1.45") and a pin miss its distance, but a level that broke printed none, so
+    // every MISS read the same size. On 2026-12-24 the 740 ceiling was closed
+    // through by 0.23 and the 735 brake by 5.23 against a typical day of 8.98,
+    // and the row published both as "MISS closed through". That is the 2026-12-23
+    // selection effect in the other direction: the only visible numbers were the
+    // ones that flattered a level. The distance is measured on the CLOSE, which is
+    // what the grade is on -- `dist` is the extreme, and quoting that would
+    // overstate every break. Wording only; no grade changes.
+    return `${c.ok ? 'held' : 'MISS closed through'} ${c.label} by ${(c.ok ? c.dist : (c.cthru ?? c.dist)).toFixed(2)}`;
   };
   // Reported, never scored, but "tagged" has to stay true: on 2026-11-05 it was the
   // word for a 760 put wall that price closed 26.86 under.
