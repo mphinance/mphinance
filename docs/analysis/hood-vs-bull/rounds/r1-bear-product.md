@@ -1,0 +1,38 @@
+# Round 1 — Bear: Product
+
+## HOOD: the parts of the product that are breaking
+
+Robinhood's growth story has two legs holding up the "diversified super-app" narrative, and both are wobbling right now. Crypto transaction revenue fell 55% YoY in Q3 (data pack), the single largest decline of any line item, while event contracts grew 6x and now carry the company's entire incremental-growth story. That's a bad trade: you swapped a declining product for one that six state regulators are actively trying to shut down. Missouri's AG sent cease-and-desist letters to six prediction-market operators including Robinhood on 9/18/26; Connecticut did the same on 9/10/26; Wisconsin sued Robinhood, Kalshi, Coinbase, Polymarket and Crypto.com in Dane County on 4/23/26 alleging the sports contracts are illegal gambling; Robinhood already pulled markets in New Jersey and Nevada after cease-and-desists there and is suing those regulators back ([The Block](https://theblock.co/post/398765/wisconsin-sues-kalshi-polymarket-robinhood-crypto-com-and-coinbase-over-sports-event-contracts), [gaming.net](https://www.gaming.net/missouri-ag-orders-six-prediction-markets-to-halt-sports-event-contracts/), [cointelegraph](https://cointelegraph.com/news/connecticut-robinhood-crypto-com-kalshi-cease-desist-prediction-markets), [cointelegraph](https://cointelegraph.com/news/robinhood-sues-new-jersey-nevada-over-sports-contract-threats)). None of this is resolved, all of it is unresolved risk sitting on top of the fastest-growing revenue line.
+
+Under the hood, credit quality is turning. Margin book is $22.1B, +59% YoY, and the Q3 credit-loss provision jumped to $71M from $26M a year ago (data pack). Secondary analysis (unverified against the 10-Q, flagging as such) puts the credit-card book's 90-day delinquency rate at roughly 6% in Q3 2026 versus 2% at year-end 2025 ([panabee](https://www.panabee.com/news/robinhood-markets-earnings-q3-2026-report)) — the Gold Card is the product meant to deepen the subscription moat, and it's the thing showing stress. Meanwhile three insiders sold and zero bought in the past 21 days: a Director exercised and sold 92% of his position at $101, the CAO went to zero at $85 (data pack). Buybacks were a token $25M in Q3 at ~$105 against $1.3B cumulative. The gamification complaint that cost Robinhood a $7.5M Massachusetts settlement years ago hasn't gone away either — independent design-criticism trackers still flag the random free-share signup mechanic as deceptive-design in 2026 ([deceptive.design](https://deceptive.design/types/addictive-design)). Robinhood's moat was supposed to be "everyone's first brokerage." Schwab launched its own spot crypto trading 4/18/26, directly on Robinhood's original differentiator.
+
+## BULL: the parts of the product that are breaking
+
+Worse, and more existential. On 10/7/26 the House Select Committee on China released "Free Trades, Hidden Ties," concluding Webull's ownership, tech workforce, infrastructure, data routing and compliance systems are structurally tied to China, and that Webull initially told the committee it had zero PRC employees or offices — which the committee disputes ([crowdfundinsider](https://www.crowdfundinsider.com/2026/10/316663-here-is-the-house-select-committee-on-china-report-on-webull-maintains-deep-operational-and-strategic-dependencies-on-entities-in-china/)). The report specifically flags that Webull began directly carrying customer cash in October 2025, turning what the committee calls a "software risk" into direct custodial exposure of billions in American capital. Stock fell 19% to $5.89 that day. A securities fraud class action followed within 24 hours (Ward v. Webull, M.D. Fla., filed 10/8/26, class period 4/26/25–10/6/26, lead plaintiff deadline 12/7/26) ([investmentnews](https://www.investmentnews.com/regulation-legal-compliance/class-action-alleges-webull-misled-investors-about-china-operations/268559)).
+
+Then, a month later, FINRA fined Webull $4.2M on 11/5/26 for failures that go to the core of what a broker-custodian is supposed to guarantee: it approved 120,000+ accounts via third-party ID verification without confirming true identity, accepted scenic landscape photos in place of government ID for 50+ accounts, approved accounts its own systems flagged as belonging to deceased customers, failed to investigate 473 unauthorized ACH transfers totaling $1.5M+, and let one account rack up nearly 13,000 manipulative-trading alerts without timely review. Best-execution reviews covered none of the 60-70% of order flow that was non-marketable, from 2020 to at least May 2025 ([natlawreview](https://natlawreview.com/press-releases/finra-fines-webull-42-million-anti-money-laundering-and-best-execution)). President Denier has sold roughly $2.6M in shares across six Rule 10b5-1 tranches since May, on a near-biweekly cadence, straight through the stock's collapse ([massive.com](https://massive.com/quote/bull/insider-trading); 247wallst coverage of the pattern). Analyst coverage (4 names, $9-12 targets) predates both the China report and the FINRA fine and is stale.
+
+## Which is more dangerous to own
+
+BULL. A broker's product IS custody, execution, and trust in that order — not the app's UI. HOOD's problems (crypto cyclicality, event-contract legal fights, rising credit provisions) are normal-cycle brokerage risk that a $69.7B, 28.7M-account, 14-revenue-line business can absorb and has absorbed before. BULL's problems stack into one argument: Congress says the company misrepresented its own structure while it was assuming direct custody of $28.5B in customer assets, FINRA just documented it couldn't tell a real customer from a landscape photo or a dead person, and the president is selling every two weeks into the wreckage. That isn't a growth story under pressure. That's a trust story that just failed three separate tests in 30 days.
+
+## Three claims I expect the bull desk to attack
+
+1. That BULL's China/national-security overhang is categorically more dangerous than HOOD's event-contract legal exposure, rather than just louder right now.
+2. That the credit-card delinquency jump (2% to 6%) is a real credit-quality signal and not noise from an unverified secondary source.
+3. That Schwab's crypto launch meaningfully erodes HOOD's moat rather than being a single feature match against a 28.7M-account platform.
+
+## Sources
+
+- https://theblock.co/post/398765/wisconsin-sues-kalshi-polymarket-robinhood-crypto-com-and-coinbase-over-sports-event-contracts
+- https://www.gaming.net/missouri-ag-orders-six-prediction-markets-to-halt-sports-event-contracts/
+- https://cointelegraph.com/news/connecticut-robinhood-crypto-com-kalshi-cease-desist-prediction-markets
+- https://cointelegraph.com/news/robinhood-sues-new-jersey-nevada-over-sports-contract-threats
+- https://www.panabee.com/news/robinhood-markets-earnings-q3-2026-report
+- https://deceptive.design/types/addictive-design
+- https://www.crowdfundinsider.com/2026/10/316663-here-is-the-house-select-committee-on-china-report-on-webull-maintains-deep-operational-and-strategic-dependencies-on-entities-in-china/
+- https://www.investmentnews.com/regulation-legal-compliance/class-action-alleges-webull-misled-investors-about-china-operations/268559
+- https://natlawreview.com/press-releases/finra-fines-webull-42-million-anti-money-laundering-and-best-execution
+- https://massive.com/quote/bull/insider-trading
+- https://247wallst.com/investing/2026/09/24/webull-drops-6-as-selling-outlasts-its-insider-sale-headlines-robinhood-and-interactive-brokers-dip-2/
+- docs/analysis/hood-vs-bull/data-pack.md (moderator pack, for all flagged figures cited as "data pack")
