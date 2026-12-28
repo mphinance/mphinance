@@ -507,13 +507,6 @@ or date rule: rewrite it so it goes out on the next note.
   today, and the put wall is reported-only and carries no row at all. Ship
   `demotedTailShort('cushion')` on the first night a book produces a shelf AND a
   demoted cushion, so the change can be read on a live render.
-- `flips.survivors` returned **795.48** on 2026-12-22 with spot at 728.57 and api
-  at 720.35. That is 66.9 points above spot and 75.1 from the api flip, against
-  the 29.72-point gap logged 12-20 and the "about 3 points" SKILL.md still claims.
-  Two sightings now, both on positive books, both wide, and 795.48 is outside the
-  drawn band entirely. The question is no longer which source is right but whether
-  the survivors proxy returns a flip at all or just the top of the ladder; check
-  it against the stored ladder before the four-source audit is read.
 - 2026-12-22 is the SIXTH positive-gamma book and it named FOUR scoreable levels
   (720.35 flip, 725 cushion, 733 brake, 734 ceiling) plus the 730 pin, the richest
   map since the clock restarted. The `scoreable.hard` by netGEX sign split asked
@@ -538,14 +531,6 @@ or date rule: rewrite it so it goes out on the next note.
   now has seven positive nights behind it and has been deferred four nights
   running. It is reporting-only (no changelog), so it is the cheapest item left
   on this list; build it next to `bySize` and `blankByGamma`.
-- `flips.survivors` returned **739.01** on 2026-12-23 (spot 734.44, api 725.31,
-  full book 733.45). Third sighting, third straight positive book, and the first
-  one inside the drawn band: 4.57 over spot and 13.70 from the api flip, against
-  66.9 on 12-22 and 29.72 on 12-20. The spread of the three sightings is itself
-  the finding -- 13.7, 29.7, 66.9 points -- and it still sits against a SKILL.md
-  that says "about 3 points". Check all three against the stored ladder (is the
-  proxy returning a zero-cross or just the top of the ladder?) before the
-  four-source audit is read.
 - The 12-23 grade is the FOURTH straight session where a named level broke on the
   close, and the third time in six sessions that the brake AND the ceiling both
   broke to the UPSIDE on a positive-gamma book (12-18 721/725, 12-21 728/730,
@@ -576,8 +561,57 @@ or date rule: rewrite it so it goes out on the next note.
 - The 12-28 map is drawn off a 2026-12-24 close with a holiday AND a weekend in between, so the gap into it carries four calendar days of risk, while `expected` (8.98) is the median move from the prior close over ordinary one-day gaps. The same is true of every Friday and every holiday eve. Check whether grades on sessions that follow a multi-day break miss more often than the rest; if they do, the map should say the yardstick is short rather than silently use it. Related to, but distinct from, the long-running yardstick-chasing-its-own-volatility candidates (11-04, 11-05, 11-08, 11-12, 11-17, 11-18).
 - `record.byLevel` now reads flip 10/21, brake 6/11, pin 4/8, ceiling 2/7, cushion 5/7, shelf 2/6. The 2026-12-13 demotion rule (>=5 tested and losing) currently catches `ceiling` and `shelf`, and `pin` at 4/8 is one miss away from joining them. Nothing to do yet, but the pin is the RANGE road's only claim, so if it demotes there is no road left that leads with a level the record backs. Decide in advance what the IF row should say in that case rather than at the moment it happens.
 - The miss margin shipped tonight makes a measurement cheap that was not before: `cthru` is now stored on every new check, so the ledger will accumulate how far through each broken level the close actually finished. In ~20 nights, check whether the misses are mostly hairs (under a quarter of a typical day) or routs. If the map is losing by 0.23 as often as by 5.23, the honest read is that the levels are roughly right and the close-only rule is harsh, which is a grading question worth putting to Michael rather than changing unasked. Do not use it to soften the grade in the meantime.
+- The 2026-12-27 depth measurement needs a sample before it can gate anything. Do
+  NOT pick a graze threshold off one night: 0.6844 is a single healthy book. After
+  ~15 entries carry `flips.proxy`, check whether the wide sightings (795.48-type)
+  really do come back with a low depth and the tight ones with a high one. Only
+  then is nulling a low-depth cross defensible, and even then `flips` feeds nothing
+  published, so it stays out of the changelog.
+- `flips.survivors` and `flips.fullBook` are IDENTICAL on every Sunday and
+  holiday-eve run, because `live` is `expiration > todayET` and on a non-session
+  day nothing has expired yet (2026-12-27: both 742.96, both 1 cross, both depth
+  0.6844). That is correct arithmetic but it means the pair cannot measure the 0DTE
+  effect on those runs, and 2026-12-18's matching pair (738.68/738.68) is probably
+  the same artifact rather than a book with no expiring gamma. Worth a note on the
+  entry so a later audit does not read those nights as evidence.
 
 ## Done
+
+### 2026-12-27
+No map and no note: the tool stopped on its own no-session guard (2026-12-25 was
+Christmas, 12-26/27 the weekend), so the map covering 2026-12-28 is the one that
+shipped on 12-24 and rebuilding it would have overwritten a published map. The
+improvement therefore had to be one verifiable without a render, since the run
+halts before the chart is drawn.
+
+Shipped: `cumulativeFlip` now reports HOW it found the cross, not just where.
+Each call returns `n` (how many times the running sum crosses zero) and `depth`
+(`min(|cum min|, |cum max|) / max(...)`, how committed the sign change is), and
+both land on the ledger entry under `flips.proxy` per source, plus a `flip proxy`
+stdout line.
+
+The logged hypothesis was wrong and is now closed. Audited against the live book:
+the proxy returns a genuine zero-cross, NOT the top of the ladder -- 173 strikes
+spanning 630..850, exactly **one** crossing at 742.96, with the ladder top 107
+points away. "Nearest to spot" was never picking among candidates on this book.
+
+What the three wide sightings actually look like is a graze. Tonight's cumulative
+plunges to **-$4.165B at strike 730** before climbing to +$6.086B at the top: a
+deep, committed sign change, depth 0.6844. The 12-22 entry is the opposite shape
+-- survivors clipped zero at 795.48, 66.9 points above spot, while the full book
+found no cross at all (`null`) -- which is what a cumulative that barely touches
+zero on its way up produces. Depth separates those two cases; a bare level does
+not, which is why 795.48 was logged next to 12-24's 743.02 as if they were the
+same measurement.
+
+No changelog entry, deliberately. `flips.*` feeds no level, road, grade or
+caption and appears in no note, so there is nothing a reader would see
+differently; SKILL.md keeps this class in IMPROVE.md only. The field is additive,
+so it first appears on the 12-28 entry.
+
+Verified: the new diagnostic ran on tonight's live book and reproduced the
+standalone audit exactly (742.96, 1 cross, depth 0.6844); `node --check` clean;
+the ledger is untouched at 66 entries with 2026-12-24 still last.
 
 ### 2026-12-24
 Shipped: a MISS now prints how far past the level the session CLOSED. The hold

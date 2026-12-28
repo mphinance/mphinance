@@ -134,23 +134,52 @@ if (matrix?.rows?.length) {
 // them is the 0DTE effect, and the gap to the API's number is the method.
 // Logged into every ledger entry (`flips`) so the disagreement is measured, not
 // guessed. None of these feeds a level or a grade.
+//
+// A bare level hides HOW the cross was found, and two very different books
+// produce a number that looks the same. On 2026-12-22 the survivors proxy
+// returned 795.48 against a 728.57 spot -- 66.9 points away, while the full book
+// found no cross at all -- and it was logged beside 2026-12-24's 743.02 (2.8
+// points away) as if they were the same measurement. So each call also reports:
+//   n     -- how many times the running sum crosses zero. One cross means the
+//            "nearest to spot" pick is the only candidate; many crosses mean the
+//            pick is an arbitrary choice among a ladder oscillating around zero.
+//   depth -- min(|cum min|, |cum max|) / max(...), i.e. how committed the sign
+//            change is. A book that plunges deep negative under spot and climbs
+//            deep positive above it has a real flip (0.68 on 2026-12-27). A
+//            cumulative that only grazes zero on its way up scores near 0, and
+//            whatever strike it clipped is not a flip at all.
+// Nothing here feeds a level, a road or a grade; it is recorded so the gap to
+// the API's simulated flip can be read later without re-guessing the method.
 const cumulativeFlip = (pairs) => {
   const sorted = pairs.slice().sort((a, b) => a[0] - b[0]);
-  let run = 0, best = null;
+  let run = 0, best = null, n = 0;
   const cum = sorted.map(([k, v]) => ((run += v), [k, run]));
   for (let i = 0; i < cum.length - 1; i++) {
     const [k0, a] = cum[i], [k1, b] = cum[i + 1];
     if ((a > 0 && b < 0) || (a < 0 && b > 0)) {
+      n += 1;
       const lvl = k0 + (Math.abs(a) / (Math.abs(a) + Math.abs(b))) * (k1 - k0);
       if (best == null || Math.abs(lvl - spot) < Math.abs(best - spot)) best = lvl;
     }
   }
-  return best == null ? null : +best.toFixed(2);
+  const runs = cum.map((c) => c[1]);
+  const mn = Math.min(...runs, 0), mx = Math.max(...runs, 0);
+  const span = Math.max(Math.abs(mn), Math.abs(mx));
+  return {
+    lvl: best == null ? null : +best.toFixed(2),
+    n,
+    depth: span ? +(Math.min(Math.abs(mn), Math.abs(mx)) / span).toFixed(4) : null,
+  };
 };
-let flipSurvivors = null, flipFullBook = null;
+let flipSurvivors = null, flipFullBook = null, flipProxy = null;
 if (matrix?.rows?.length && survivors) {
-  flipSurvivors = cumulativeFlip([...survivors.entries()]);
-  flipFullBook = cumulativeFlip(matrix.rows.map((r) => [r.strike, r.gex.reduce((a, v) => a + (v || 0), 0)]));
+  const s = cumulativeFlip([...survivors.entries()]);
+  const f = cumulativeFlip(matrix.rows.map((r) => [r.strike, r.gex.reduce((a, v) => a + (v || 0), 0)]));
+  flipSurvivors = s.lvl;
+  flipFullBook = f.lvl;
+  flipProxy = { survivors: { n: s.n, depth: s.depth }, fullBook: { n: f.n, depth: f.depth } };
+  console.log(`flip proxy | survivors ${s.lvl} (${s.n} cross${s.n === 1 ? '' : 'es'}, depth ${s.depth}) `
+    + `| full book ${f.lvl} (${f.n} cross${f.n === 1 ? '' : 'es'}, depth ${f.depth})`);
 }
 // TradingView's flip cannot be read from a script; pass it by hand when you have
 // it (--flip-tv 769.22) and it is recorded beside the others.
@@ -1994,7 +2023,7 @@ const entry = {
   }).filter(([, v]) => v != null && !inReach(v))),
   // The flip three ways (see cumulativeFlip), so the TradingView/TDPro gap and the
   // 0DTE effect are measured. Diagnostic only: the grader reads `flip` above.
-  flips: { api: flip, survivors: flipSurvivors, fullBook: flipFullBook, tv: flipTV },
+  flips: { api: flip, survivors: flipSurvivors, fullBook: flipFullBook, tv: flipTV, proxy: flipProxy },
   // The whole book's net gamma, stored so the blank-session selection question can
   // be answered off the ledger later instead of by remembering what the book looked
   // like. Diagnostic: nothing on the map or in the grade reads it.
