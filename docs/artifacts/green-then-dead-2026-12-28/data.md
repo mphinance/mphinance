@@ -1,138 +1,100 @@
-# It was green. Then it died.
+# One night. Three trades.
 
 Michael Explains Why You Lost Money. Monday, Dec 28, 2026, 9 PM ET / 8 PM CT, about 30 min
 
-**Spoilers: every ending is in this file.** To vote first, use the page: https://mphinance.github.io/mphinance/artifacts/green-then-dead-2026-12-28/
+**Spoilers: every sale is in this file.** To vote first, use the page: https://mphinance.github.io/mphinance/artifacts/green-then-dead-2026-12-28/
 
 Education, not advice. The trades are real and the traders are anonymous.
 
-## You vote. Then you find out.
+## You make the call. Then you find out.
 
-We freeze each trade at the moment it mattered. You put one word in the chat. Then we show you what happened.
+We stop each trade at the moment that mattered. You say what you'd do in the chat. Then we show you what the trader did, and what they made or lost when they sold.
 
-- **SELL** Take the money and go.
-- **HOLD** Keep it and hope for more.
-- **TRAIL** Set a sell order that follows the price up and fires when it drops back.
+Every sale on this page stays shut until you tap it. Vote first, cheater.
 
-Every ending on this page stays shut until you tap it. Vote first, cheater.
+## The LAES $4 call
 
-## Today: the low came early
+Thursday, Dec 3. LAES is SEALSQ, a tiny company that makes security chips meant to survive quantum computers. It closed Wednesday at **$3.00** and opened Thursday at about **$3.96**.
 
-SPY opened at **$736.54**, dropped to **$734.78** in the first 15 minutes, and never went lower. It closed at about **$738.60**.
+The trader buys **15** calls, which are bets that it goes up, at **$0.19** each. That's about **$285**. They get to about **$0.30**. They expire tomorrow.
 
-**What was going on:** the US hit a military site in Havana early this morning, and the bill that limits chip sales to China is about to become law. Scary headlines, ugly open.
+![LAES on Thursday Dec 3, 15-minute bars, touching 4 around midday and fading to about 3.50 by the close. Friday is blank.](01_laes_vote.png)
 
-If you panic-sold the open, you sold within **$2** of the low of the day.
+**The sale**
 
-## MRVL $175 call
+![The same chart through Friday afternoon. LAES stays under 4 and the sale is marked just after 3 PM at about one cent.](02_laes_sale.png)
 
-Thursday, Dec 17. The trader buys a call, which is a bet that the stock goes up. It costs about **$1.43** and it expires the next day. Six minutes later the trader sells 30% of it and rides the rest.
+They held it. The sale got posted Friday at **3:07 PM**, and the call was going for about **a penny**.
 
-**What was going on:** chips were on fire. Marvell (MRVL) makes chips for data centers, and it finished that Thursday up **11%**. Nvidia was up almost **12%**. And after the bell, Micron, another big chip company, was set to report earnings.
+**DOWN 95%**
 
-By 4 PM the stock is up about **$8** since the buy and the call is a monster. One day left.
+**What killed it:** no plan for when it was green.
 
-![MRVL on Thursday Dec 17, 15-minute bars, climbing from about 168 at the buy to over 176 at the close. The strike is 175. Friday is blank.](01_mrvl_vote.png)
+**What to steal from this:** pick your sell price before you buy. Going from $0.19 to $0.30 is a win you can take.
 
-**The ending**
+## The SPY $733 put
 
-![The same chart with Friday filled in. MRVL opens near 172, dips under 170, and finishes just over the 175 strike. The call ends near 20 cents.](02_mrvl_ending.png)
+Same trader, same Thursday, about two and a half hours later. SPY is calm, near **$738**. They pay **$1.21** for a put, which is a bet that it goes down. That's **$121**, and it expires tomorrow too.
 
-The call got as high as **$4.30**. Then Micron reported. The numbers were good and the forecast was good, and Micron still opened Friday down **7%**, because people wanted even more. Marvell doesn't even make memory chips. It dropped almost **$5** at the open anyway.
+By the close SPY is higher than where they bought. So the put isn't helping.
 
-By the end the call was worth about **$0.20**. Whatever was left had lost **86%**, on a stock that closed higher than where the trader got in.
+![SPY on Thursday Dec 3, 15-minute bars, drifting between 737 and 739 after the buy. The strike is 733. Friday is blank.](03_spy_vote.png)
 
-No other sale got posted after that first 30%, so we graded the rest as held to the end.
+**The sale**
 
-**Cause of death:** it went to bed with one day left to live, on somebody else's earnings night.
+![The same chart with the first two bars of Friday. SPY opens near 734 and drops. The sale is marked at 9:47 AM.](04_spy_sale.png)
 
-**What would have saved it:** sell more before the bell. A trailing stop on an option sleeps when the market sleeps, so it can't save you from a bad open.
+They held this one too. Overnight, the Wall Street Journal reported that OpenAI's sales were running almost **20%** under its own target. Chip companies live off that kind of spending, so chip stocks got crushed Friday morning and dragged SPY down with them.
 
-## AMZN $272.50 call
+SPY opened down about **$5**, and they were out by **9:47 AM**.
 
-Tuesday, Dec 22. The trader pays **$1.42** for a call that expires Wednesday.
+**UP 86%**
 
-**What was going on:** most of the market was red, because the House had just passed a bill to limit chip sales to China. Amazon went up **1.2%** anyway. The day before, it had announced a 20-year nuclear power deal and an AI shopping deal.
+**What went right:** they took the money in the first 17 minutes.
 
-I'll give you a hint for free: Amazon finishes higher on Wednesday. So does the call win?
+**What to steal from this:** when the overnight news goes your way, sell into it. And remember that the same person held both. One lost 95%, one made 86%. Overnight is a coin flip.
 
-![AMZN on Tuesday Dec 22, 15-minute bars, moving between 270 and 273. The strike is 272.50. Wednesday is blank.](03_amzn_vote.png)
+## The TSM $355 put
 
-**The ending**
+Friday morning, Dec 4. A different trader is looking at TSM, the company that builds Nvidia's chips. Bad news about AI spending came out overnight. TSM closed Thursday near **$376** and opened Friday near **$360**.
 
-![The same chart with Wednesday filled in. AMZN closes near 273.20, above the 272.50 strike. The call is worth about 74 cents.](04_amzn_ending.png)
+The put costs about **$1.00** and expires today. It needs TSM to keep falling, right now.
 
-Amazon closed near **$273.20**. Right direction, over the strike, and the call still lost about half. It was worth about **$0.74**.
+![TSM on Thursday afternoon near 375, then the first bar of Friday near 361 after a gap down. The strike is 355.](05_tsm_vote.png)
 
-Do the math: **$272.50 + $1.42 = $273.92**. That's the real finish line. Amazon stopped about 70 cents short of it, and it never touched that price on either day.
+**The sale**
 
-It could have been a winner, though. The call traded as high as about **$2.15**. Breakeven only counts if you hold to the end. Before that, you can sell to whoever wants it more than you do.
+![The same chart with one more bar. The buy at about 1 dollar and the sale at about 52 cents are three minutes apart.](06_tsm_sale.png)
 
-**Cause of death:** nobody did the math.
+They chased it. Three minutes later it was going for about **$0.52**, and they got out.
 
-**What would have saved it:** say your breakeven out loud before you click buy. For a call, that's the strike plus what you paid.
+**DOWN 48%**
 
-## The Christmas Eve SPX $7420 put
+**What killed it:** buying the bad news after the drop already happened.
 
-Thursday, Dec 24. The market shuts at 1 PM Eastern. The trader buys **four** puts, bets that the market falls, at **$1.75** each. One gets sold at **$2.50** about a minute and a half after the trade was posted. Nice.
+**What to steal from this:** the time to own that put was Thursday. But give them credit. Cutting a loser in three minutes is hard, and most of us would've sat there and prayed.
 
-**What was going on:** the market was up on the day, on news that the US and China were extending their trade truce. So this was a bet against a happy market, on a half day, with less than 90 minutes to live. The trader called it a lotto. Fair.
+## Three trades, three sales
 
-Three are left. It's 12:45, SPX is falling, and it's almost at the strike. Everything dies in 15 minutes.
+**The sale**
 
-![SPX on Dec 24, 5-minute bars, falling to about 7421 with 15 minutes left. The strike is 7420.](05_spx_vote.png)
+![Bar chart: LAES down 95 percent, SPY up 86 percent, TSM down 48 percent.](07_scoreboard.png)
 
-**The ending**
+- LAES $4 call, Thu, late morning, Fri, 3:07 PM, -95%
+- SPY $733 put, Thu, 1:48 PM, Fri, 9:47 AM, +86%
+- TSM $355 put, Fri, 9:49 AM, Fri, 9:52 AM, -48%
 
-![The same chart with the last 15 minutes filled in. SPX bottoms at 7420.74, bounces, and closes at 7430.93. The put expires at zero.](06_spx_ending.png)
+The LAES and SPY buy prices and the SPY result are the trader's own numbers. The TSM prices and the LAES sale are market prices when each trade was posted.
 
-SPX got down to **7,420.74**. That's **0.74 points** short. Then it bounced and closed at **7,430.93**, and the put went to **zero**. The best price it saw was **$4.70**.
+## The low came early
 
-Three contracts at $4.70 is **$1,410**. The whole trade cost **$700**.
-
-I don't know when those last three got sold. I do know what they were worth at 1 PM.
-
-**Cause of death:** a plan for one contract and a prayer for the other three.
-
-**What would have saved it:** pick the exit for the last one before you sell the first one.
-
-## One of them made it
-
-**The ending**
-
-AMZN **$270 put**, Wednesday, Dec 23. In at **$0.15**, out at **$0.50**, sold by a stop that was already sitting there.
-
-Same stock as Body 2, on the day Body 2 died. Amazon dipped to **$270.01** that day, one penny above the strike. So this put never even got there, and it still more than tripled, because the trader sold it while it was worth something. Those two prices are the trader's own numbers. We didn't grade that one.
-
-## 20 trades, 15 losers
-
-We graded **20** real trades from Dec 10 to Dec 24. **15** lost money. **Eight** of those 15 were up **25% or more** first.
-
-**The ending**
-
-![Bar chart of eight losing trades. Blue bars show the best gain each one had. Red bars show where it ended if held.](07_scoreboard.png)
-
-- Trade: Best it got, Where it ended
-- SPX 7160 call, Dec 11: +233%, -100%
-- MRVL 175 call, Dec 17: +201%, -86%
-- SPX 7420 put, Dec 24: +96%, -100%
-- GLD 338 call, Dec 17: +84%, -100%
-- SPX 7170 put, Dec 17: +68%, -100%
-- MSFT 450 call, Dec 11: +33%, -100%
-- AMZN 272.50 call, Dec 22: +26%, -56%
-- IWM 270 call, Dec 10: +25%, -100%
-
-Measured from the price when the trade was posted, so AMZN reads worse here than from the $1.42 fill.
-
-When nobody posted an exit, we graded the trade as if it was held until it expired. That's **13** of the 15 losers. Some of those traders may have gotten out sooner.
+SPY opened at **$736.54** on Monday, dropped to **$734.78** in the first 15 minutes, and never went lower. It closed at about **$738.60**. If you panic-sold the open, you sold within **$2** of the low.
 
 ## Where does SPY close tomorrow?
 
 Drop one number in the chat: SPY's closing price on **Tuesday, Dec 29**. Closest guess gets bragging rights and nothing else.
 
 Option prices are betting on somewhere between about **$733** and **$744**. Over the last five years, SPY stayed inside a move that size only about **55%** of the time, so go ahead and get weird.
-
-Short week: the Fed's meeting notes come out Wednesday at 1 PM CT, and the market is closed Friday for New Year's.
 
 ## Got a dead one?
 
@@ -145,16 +107,8 @@ You can also run your own [loss autopsy on TraderMatrix](https://www.tradermatri
 - **Call:** A bet that it goes up
 - **Put:** A bet that it goes down
 - **Strike:** The price your bet is aimed at
-- **Expires:** The day the bet dies
-- **Breakeven on a call:** Strike plus what you paid
-- **Breakeven on a put:** Strike minus what you paid
-- **Trailing stop:** A sell order that follows the price up
-- **Green:** Winning right now, which isn't the same as won
-
-## Sources
-
-- Trades and contract prices: TraderMatrix play grading, Dec 10 to Dec 24.
-- Charts: 15-minute bars for MRVL and AMZN, 5-minute bars for SPX, all Eastern time.
-- SPY prices: TraderMatrix, after the close on Dec 28.
+- **Expires:** The last day you can sell it
+- **Gap:** When it opens far from where it closed
+- **Green:** Winning right now, which isn't the same as sold
 
 Live page: https://mphinance.github.io/mphinance/artifacts/green-then-dead-2026-12-28/
