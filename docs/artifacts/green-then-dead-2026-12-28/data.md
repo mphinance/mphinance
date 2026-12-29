@@ -32,6 +32,12 @@ They held it. The sale got posted Friday at **3:07 PM**, and the call was going 
 
 **What to steal from this:** pick your sell price before you buy. Going from $0.19 to $0.30 is a win you can take.
 
+Chart the LAES $4 call: https://www.tradermatrix.pro/chart/LAES261204C00004000?ref=MPHINANCE
+
+Chart LAES: https://www.tradermatrix.pro/chart/LAES?ref=MPHINANCE
+
+Free with a TraderMatrix account. Minute-by-minute candles on the option need Premium.
+
 ## The SPY $733 put
 
 Same trader, same Thursday, about two and a half hours later. SPY is calm, near **$738**. They pay **$1.21** for a put, which is a bet that it goes down. That's **$121**, and it expires tomorrow too.
@@ -54,6 +60,12 @@ SPY opened down about **$5**, and they were out by **9:47 AM**.
 
 **What to steal from this:** when the overnight news goes your way, sell into it. And remember that the same person held both. One lost 95%, one made 86%. Overnight is a coin flip.
 
+Chart the SPY $733 put: https://www.tradermatrix.pro/chart/SPY261204P00733000?ref=MPHINANCE
+
+Chart SPY: https://www.tradermatrix.pro/chart/SPY?ref=MPHINANCE
+
+Free with a TraderMatrix account. Minute-by-minute candles on the option need Premium.
+
 ## The TSM $355 put
 
 Friday morning, Dec 4. A different trader is looking at TSM, the company that builds Nvidia's chips. Bad news about AI spending came out overnight. TSM closed Thursday near **$376** and opened Friday near **$360**.
@@ -73,6 +85,12 @@ They chased it. Three minutes later it was going for about **$0.52**, and they g
 **What killed it:** buying the bad news after the drop already happened.
 
 **What to steal from this:** the time to own that put was Thursday. But give them credit. Cutting a loser in three minutes is hard, and most of us would've sat there and prayed.
+
+Chart the TSM $355 put: https://www.tradermatrix.pro/chart/TSM261204P00355000?ref=MPHINANCE
+
+Chart TSM: https://www.tradermatrix.pro/chart/TSM?ref=MPHINANCE
+
+Free with a TraderMatrix account. Minute-by-minute candles on the option need Premium.
 
 ## Three trades, three sales
 
