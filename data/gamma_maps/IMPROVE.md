@@ -575,7 +575,42 @@ or date rule: rewrite it so it goes out on the next note.
   the same artifact rather than a book with no expiring gamma. Worth a note on the
   entry so a later audit does not read those nights as evidence.
 
+- Road-aware placement, Nth sighting (2026-12-28): the merged "740 BRAKE / PIN"
+  note has the UP road polyline drawn straight through the words "it settles",
+  and the waypoint dot sits inside the same text row. The halo keeps it readable.
+  Unchanged from the standing candidate; logged so the streak is not lost.
+- `record.byLevel.pin` is 4 of 8 and now prints on the ELSE row every night, so
+  the night it demotes is the night a reader watches the RANGE road stop claiming
+  anything. The 12-24 candidate asked what the IF row should say if the pin
+  demotes; that is now the ELSE row's question too, and `pinDemotedTail()` is an
+  answer that shipped without Michael seeing the wording first. Put it to him
+  before it ever fires.
+- Every road on the 12-29 map quotes a record now and not one of them is better
+  than 7 of 12. Four numbers in one block (7/12, 2/7, 2/7, 4/8) is honest, but it
+  is also four numbers a reader has to hold at once, and the 11-16 "twelve
+  paragraphs before the roads" candidate is the same crowding one layer down.
+  Worth asking whether the block should carry the records or the note should.
+
 ## Done
+
+### 2026-12-28
+Shipped: the ELSE row carries the pin's live record. The 12-22 and 12-23 changes
+put a record next to the level that leads an IF row and the level that ends it,
+but the ELSE row is not an IF row and was skipped, so the RANGE road kept
+asserting "quiet drift into the 740 pin" flat. The pin is that road's ONLY claim
+(on a RANGE verdict the grader scores the close against `chartPin` and nothing
+else) and it sits at 4 of 8 tested, so it was the last road still making an
+unqualified claim and the one with the thinnest record behind it. Same selection
+effect the 12-23 change was shipped to fix, one row lower.
+
+`leadRecord('pin')` is reused verbatim for the winning case; `pinDemotedTail()`
+is new, because the ELSE row has no trigger and a demoted pin cannot "set the
+edge" the way a demoted brake or shelf does (the band edges come from the two IF
+triggers). Its wording is settled now rather than at the moment `pin` flips,
+which is one miss away. Caption and sidecar only: the grader reads `e.chartPin`
+directly and never this string, and the wave, the waypoint and the ELSE band
+edges are unchanged. Verified on the 12-29 render: ELSE reads "quiet drift into
+the 740 pin (held 4 of 8 tested)."
 
 ### 2026-12-27
 No map and no note: the tool stopped on its own no-session guard (2026-12-25 was

@@ -1225,6 +1225,17 @@ const leadRecord = (kind) => {
   return levelLeadOK(kind) && r && r.total >= LEVEL_MIN_TESTED
     ? ` (held ${r.hits} of ${r.total} tested)` : '';
 };
+// The ELSE row has no trigger, so a demoted pin cannot "set the edge" the way a
+// demoted brake or shelf does -- the band edges come from the two IF triggers.
+// What demotion takes from the pin is the same thing it takes from the others:
+// the assertion. `pin` is at 4 of 8 tested and one miss from demoting, so the
+// wording is settled now rather than at the moment it flips.
+const pinDemotedTail = () => {
+  const r = record.byLevel.pin;
+  return !levelLeadOK('pin') && r && r.total
+    ? ` pins have held ${r.hits} of ${r.total} tested, so that is where it points, not a claim.`
+    : '';
+};
 const upLead = (levelLeadOK('brake') ? brake : null) || (levelLeadOK('ceiling') ? gate : null) || accel || null;
 const upDemotedLead = upLead == null ? (brake || gate || null) : null;
 const upShown = upLead || upDemotedLead;
@@ -1403,9 +1414,18 @@ const roads = [
     isElse: true,
     labelBelow: true,
     cond: `between ${rangeLo} and ${rangeHi}`,
+    // RULE (2026-12-28): the 12-22 and 12-23 changes put a live record next to the
+    // level that leads an IF row and the one that ends it, but the ELSE row was not
+    // an IF row and was left out. The pin is the ONLY claim the RANGE road makes --
+    // on a RANGE verdict the grader scores the close against `chartPin` and nothing
+    // else -- so it was the one road still asserting flat, with `pin` sitting at 4 of
+    // 8 tested. That is the same selection effect the 12-23 change was shipped to
+    // fix, one row lower. Caption and sidecar only: the grader reads e.chartPin
+    // directly and never this string, and the wave, the waypoint and the ELSE band
+    // edges are unchanged.
     rule: negGamma
-      ? `chop around the ${pin} pin. it knifes both edges.`
-      : `quiet drift into the ${pin} pin.`,
+      ? `chop around the ${pin} pin${leadRecord('pin')}. it knifes both edges.${pinDemotedTail()}`
+      : `quiet drift into the ${pin} pin${leadRecord('pin')}.${pinDemotedTail()}`,
     side: -1,
     wave: true,
     pts: [{ at: pin, tag: `${pin} PIN`, note: pinNet === null ? 'no listed strike here, regime unknown'
