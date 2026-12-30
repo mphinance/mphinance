@@ -1,15 +1,15 @@
 # The Daily Journal
 
-What the 02:20 night job read, from the live capture data. Generated 2026-12-29 02:40.
+What the 02:20 night job read, from the live capture data. Generated 2026-12-30 02:40.
 
-Window: 2026-12-15 to 2026-12-28, 14 days shown.
+Window: 2026-12-16 to 2026-12-29, 14 days shown.
 
 ## Totals
 
 - journal days: 26 (latest 2026-12-28)
 - logged items: 543, 119 still open
 - days in the tagged log: 24
-- captured items across the window: 621
+- captured items across the window: 636
 - messages in the voice corpus: 6043
 - feeds answering this week: 6 of 9
 
@@ -29,39 +29,39 @@ Window: 2026-12-15 to 2026-12-28, 14 days shown.
 
 1. Typed Discord (chat, every night, status: live)
    Every message he types in his own Discord servers, ten characters and up, straight from the retrieval store the bot keeps.
-   last 14 days: 2026-12-15 10, 2026-12-16 9, 2026-12-17 31, 2026-12-18 34, 2026-12-19 12, 2026-12-20 9, 2026-12-21 7, 2026-12-22 16, 2026-12-23 25, 2026-12-24 15, 2026-12-25 4, 2026-12-26 2, 2026-12-27 5, 2026-12-28 11
+   last 14 days: 2026-12-16 9, 2026-12-17 31, 2026-12-18 34, 2026-12-19 12, 2026-12-20 9, 2026-12-21 7, 2026-12-22 16, 2026-12-23 25, 2026-12-24 15, 2026-12-25 4, 2026-12-26 2, 2026-12-27 5, 2026-12-28 11, 2026-12-29 5
 
 2. Direct messages (chat, every night, status: live)
    Two one-to-one threads, both sides: a friend and a business partner. Work items for the partner get queued as things to dispatch, not just noted.
-   last 14 days: 2026-12-15 none, 2026-12-16 none, 2026-12-17 none, 2026-12-18 none, 2026-12-19 none, 2026-12-20 none, 2026-12-21 none, 2026-12-22 none, 2026-12-23 none, 2026-12-24 4, 2026-12-25 7, 2026-12-26 1, 2026-12-27 82, 2026-12-28 89
+   last 14 days: 2026-12-16 none, 2026-12-17 none, 2026-12-18 none, 2026-12-19 none, 2026-12-20 none, 2026-12-21 none, 2026-12-22 none, 2026-12-23 none, 2026-12-24 4, 2026-12-25 7, 2026-12-26 1, 2026-12-27 82, 2026-12-28 89, 2026-12-29 29
 
 3. Live shows (voice, on show days, status: live)
    Morning and afternoon show transcripts, his turns pulled out, plus the notes written alongside.
-   last 14 days: 2026-12-15 1, 2026-12-16 0, 2026-12-17 0, 2026-12-18 0, 2026-12-19 0, 2026-12-20 0, 2026-12-21 1, 2026-12-22 1, 2026-12-23 0, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 1
+   last 14 days: 2026-12-16 0, 2026-12-17 0, 2026-12-18 0, 2026-12-19 0, 2026-12-20 0, 2026-12-21 1, 2026-12-22 1, 2026-12-23 0, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 1, 2026-12-29 1
 
-4. Voice memos (voice, as uploaded, status: quiet)
+4. Voice memos (voice, as uploaded, status: live)
    Recordings that landed in the recorder folder that day, chopped into five minute pieces and transcribed. Never older uploads, no backfill.
-   last 14 days: 2026-12-15 0, 2026-12-16 0, 2026-12-17 0, 2026-12-18 1, 2026-12-19 3, 2026-12-20 0, 2026-12-21 0, 2026-12-22 none, 2026-12-23 1, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 0
+   last 14 days: 2026-12-16 0, 2026-12-17 0, 2026-12-18 1, 2026-12-19 3, 2026-12-20 0, 2026-12-21 0, 2026-12-22 none, 2026-12-23 1, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 0, 2026-12-29 1
 
 5. Commits (code, every night, status: live)
    Every commit authored under his name across all repos he can see, private ones included, grouped by repo so a day of building reads as one line.
-   last 14 days: 2026-12-15 20, 2026-12-16 5, 2026-12-17 3, 2026-12-18 21, 2026-12-19 31, 2026-12-20 33, 2026-12-21 16, 2026-12-22 23, 2026-12-23 24, 2026-12-24 6, 2026-12-25 4, 2026-12-26 1, 2026-12-27 3, 2026-12-28 7
+   last 14 days: 2026-12-16 5, 2026-12-17 3, 2026-12-18 21, 2026-12-19 31, 2026-12-20 33, 2026-12-21 16, 2026-12-22 23, 2026-12-23 24, 2026-12-24 6, 2026-12-25 4, 2026-12-26 1, 2026-12-27 3, 2026-12-28 7, 2026-12-29 5
 
 6. Family drop box (family, when submitted, status: quiet)
    What family and friends asked him for through the little request page: who, what they need, by when, and whether they attached anything.
-   last 14 days: 2026-12-15 0, 2026-12-16 0, 2026-12-17 0, 2026-12-18 0, 2026-12-19 0, 2026-12-20 0, 2026-12-21 0, 2026-12-22 0, 2026-12-23 0, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 0
+   last 14 days: 2026-12-16 0, 2026-12-17 0, 2026-12-18 0, 2026-12-19 0, 2026-12-20 0, 2026-12-21 0, 2026-12-22 0, 2026-12-23 0, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 0, 2026-12-29 0
 
 7. Writing (notes, as exported, status: quiet)
    His actual writing: the page exported from the Supernote tablet that day, plus any transcript written for it. No page and no export today means a day without handwriting, not a broken feed.
-   last 14 days: 2026-12-15 0, 2026-12-16 0, 2026-12-17 0, 2026-12-18 0, 2026-12-19 0, 2026-12-20 0, 2026-12-21 0, 2026-12-22 none, 2026-12-23 0, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 0
+   last 14 days: 2026-12-16 0, 2026-12-17 0, 2026-12-18 0, 2026-12-19 0, 2026-12-20 0, 2026-12-21 0, 2026-12-22 none, 2026-12-23 0, 2026-12-24 0, 2026-12-25 0, 2026-12-26 0, 2026-12-27 0, 2026-12-28 0, 2026-12-29 0
 
 8. Calendar (schedule, every night, status: live)
    Events in the day's window. Declined and cancelled ones are dropped, so the log never treats a meeting he skipped as something he did.
-   last 14 days: 2026-12-15 0, 2026-12-16 2, 2026-12-17 3, 2026-12-18 2, 2026-12-19 2, 2026-12-20 6, 2026-12-21 2, 2026-12-22 none, 2026-12-23 3, 2026-12-24 5, 2026-12-25 3, 2026-12-26 4, 2026-12-27 6, 2026-12-28 4
+   last 14 days: 2026-12-16 2, 2026-12-17 3, 2026-12-18 2, 2026-12-19 2, 2026-12-20 6, 2026-12-21 2, 2026-12-22 none, 2026-12-23 3, 2026-12-24 5, 2026-12-25 3, 2026-12-26 4, 2026-12-27 6, 2026-12-28 4, 2026-12-29 5
 
-9. Agents and handoffs (machine, every night, status: live)
+9. Agents and handoffs (machine, every night, status: stalled)
    What the machine-side did: timeline events and the handoff folders written for that day.
-   last 14 days: 2026-12-15 176, 2026-12-16 173, 2026-12-17 176, 2026-12-18 241, 2026-12-19 269, 2026-12-20 213, 2026-12-21 229, 2026-12-22 179, 2026-12-23 155, 2026-12-24 177, 2026-12-25 234, 2026-12-26 148, 2026-12-27 170, 2026-12-28 176
+   last 14 days: 2026-12-16 173, 2026-12-17 176, 2026-12-18 241, 2026-12-19 269, 2026-12-20 213, 2026-12-21 229, 2026-12-22 179, 2026-12-23 155, 2026-12-24 177, 2026-12-25 234, 2026-12-26 148, 2026-12-27 170, 2026-12-28 176, 2026-12-29 none
 
 
 ## The crew
@@ -75,7 +75,6 @@ The roster is fixed rather than derived, so a quiet seat still shows. Everything
 
 ## Days
 
-- 2026-12-15: 31 items
 - 2026-12-16: 16 items
 - 2026-12-17: 37 items
 - 2026-12-18: 58 items
@@ -89,6 +88,7 @@ The roster is fixed rather than derived, so a quiet seat still shows. Everything
 - 2026-12-26: 8 items
 - 2026-12-27: 96 items
 - 2026-12-28: 112 items
+- 2026-12-29: 46 items
 
 ## How it works
 
