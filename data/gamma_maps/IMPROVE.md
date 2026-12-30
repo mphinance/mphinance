@@ -539,13 +539,10 @@ or date rule: rewrite it so it goes out on the next note.
   not a model: if upside levels keep breaking specifically when dealers are long
   gamma, "rallies stall into heavy long gamma" needs a size qualifier. Do not
   ship a grading change off 10 long-gamma ceilings; keep counting.
-- On the 12-24 map both triggers sit inside 0.6 of a 734.44 close against a 9.31
-  typical day, so the ELSE band is 1.00 wide. The combined trigger note did not
-  fit and fell back to the near-trigger wording, which still says "the narrow
-  branch, not the default", so nothing was lost. But the ELSE ROW itself still
-  reads "quiet drift into the 735 pin" in the same voice it uses on a night the
-  band is 8 points wide. Candidate: when `narrow` is true, the ELSE rule should
-  carry the qualifier rather than leaving it to the 10.5px line under the block.
+- ~~On the 12-24 map both triggers sit inside 0.6 of a 734.44 close against a 9.31
+  typical day, so the ELSE band is 1.00 wide ... when `narrow` is true, the ELSE
+  rule should carry the qualifier rather than leaving it to the 10.5px line under
+  the block.~~ SHIPPED 2026-12-29, see Done.
 - The rule-row fit shipped 2026-12-23 stops at 10.5px and then lets the text run.
   No rule has ever come close, but if one does the overflow is silent. Decide
   whether the floor should instead drop the LAST clause, the way the summary
@@ -591,7 +588,63 @@ or date rule: rewrite it so it goes out on the next note.
   paragraphs before the roads" candidate is the same crowding one layer down.
   Worth asking whether the block should carry the records or the note should.
 
+- The narrow-band qualifier shipped tonight reads off `narrowBand`, the same flag
+  the amber line under the block reads, so the two can never disagree. But the
+  amber line also carries the NEAR-TRIGGER half, and on a night only the band is
+  narrow the ELSE row and the amber line will now say the same thing twice in
+  two different wordings. Watch for that render and decide whether the amber
+  line should drop its band clause once the ELSE row owns it.
+- `NARROW_BAND` is 0.5 of a typical day and has never been re-checked against the
+  ledger. Tonight's band was 1.00 against 7.96 (13%), well inside it, but a band
+  at 45% of a typical day would also trip the qualifier and "the unlikely branch"
+  is a strong thing to say about a range half a session wide. Count how often the
+  flag fires and at what ratios before deciding whether 0.5 is the right line, or
+  whether the wording should scale with how narrow it actually is.
+- The 12-29 grade is the first session in five that did NOT break a named level:
+  2/2 tested, wicked 0.36 through the 735 shelf and closed back over, held the 740
+  brake by 1.40. That ends the 12-18/12-21/12-22/12-23 run of upside levels
+  breaking on long-gamma books, and it is a HOLD on a book whose levels were
+  bracketing the close rather than sitting out of reach. One session, so it
+  settles nothing; logged so the streak count stays honest when the next one goes.
+- `record.byLevel.brake` moved to 8/13 tonight and is the only level type with a
+  double-digit sample that is comfortably winning. `ceiling` 2/7, `shelf` 3/8 are
+  both demoted, `pin` 4/8 and `cushion` 5/7 are the rows to watch. If `brake`
+  stays ahead of `ceiling` by this margin past ~20 tried each, the honest read is
+  that the first long-gamma strike matters and the heaviest one does not, which
+  is a model question, not a caption one. Do not act on 13 tries.
+- The `scoreable.hard` by netGEX sign split asked for on 12-20 has now been
+  deferred SIX nights running (12-21, 12-22, 12-23, 12-24, 12-28, 12-29) and is
+  still the cheapest item on this list: reporting-only, no changelog, next to
+  `bySize` and `blankByGamma`. Tonight is the eighth positive-gamma book in a row
+  and it named four scoreable levels again, against the one-or-none the negative
+  books produce. Build it.
+- Road-aware placement, Nth sighting (2026-12-29): the merged "737 BRAKE / PIN"
+  note has the UP road polyline drawn through "it settles", and the "736 THIN
+  CUSHION" label sits on the DOWN polyline with its note under it. The halo keeps
+  both readable. Unchanged from the standing candidate; logged so the streak is
+  not lost.
+
 ## Done
+
+### 2026-12-29
+Shipped: the ELSE row carries the narrow-band qualifier itself. The band fact had
+only one place to print, the 10.5px amber line under the IF/ELSE block, and that
+line can hold one sentence: when the near-trigger AND the narrow-band conditions
+are both true and the combined wording does not fit, it falls back to the
+near-trigger sentence and the band half is silently dropped. That is exactly what
+happened tonight (triggers 0.73 over and 0.27 under a 736.27 close, band 736-737
+= 1.00 wide against a typical day of 7.96) and the ELSE row meanwhile read "quiet
+drift into the 737 pin (held 4 of 8 tested)." in the same voice it uses when the
+band is eight points wide. `narrowBand` is now hoisted out of the `triggerNote`
+IIFE so the row and the amber line read one flag, and `narrowTail()` appends
+" that band is N wide against a typical day of M, so it is the unlikely branch."
+to the RANGE rule on both the positive and the negative-gamma wordings. Verified
+by re-rendering: the row fits at the full 13px with no shrink, the sidecar
+`branches` ELSE string carries it, and the two IF rows and the amber line are
+byte-identical to the pre-change run. Caption and sidecar only: the grader scores
+a RANGE close against `e.chartPin` and never reads this string, and the wave, the
+waypoint and the band edges are unchanged. Logged as a candidate 2026-12-24,
+shipped on the next night the flag fired. Changelog entry added for 2026-12-29.
 
 ### 2026-12-28
 Shipped: the ELSE row carries the pin's live record. The 12-22 and 12-23 changes

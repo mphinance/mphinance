@@ -1275,6 +1275,21 @@ const NARROW_BAND = 0.5; //  of a typical day
 const gapUp = upTrigger != null ? +(upTrigger - spot).toFixed(2) : null;
 const gapDown = downTrigger != null ? +(spot - downTrigger).toFixed(2) : null;
 const bandWidth = +(rangeHi - rangeLo).toFixed(2);
+// RULE (2026-12-29): the ELSE row is the branch the band belongs to, so it is
+// the row that has to carry the caveat. The 10.5px line under the block can only
+// hold one sentence: when BOTH the near-trigger and the narrow-band facts are
+// true and the combined wording does not fit, it falls back to the near-trigger
+// sentence and the band fact is dropped (tonight: triggers 0.73 over and 0.27
+// under a 736.27 close, band 736-737 = 1.00 wide against a typical day of 7.96,
+// and only the trigger half printed). Meanwhile the ELSE rule said "quiet drift
+// into the 737 pin" in exactly the voice it uses when the band is 8 points wide.
+// Caption and sidecar only -- the grader scores a RANGE close against e.chartPin
+// and never this string, and the wave, the waypoint and the band edges are
+// unchanged. Logged 2026-12-24, shipped on the next night it fired.
+const narrowBand = expected > 0 && bandWidth < expected * NARROW_BAND;
+const narrowTail = () => (narrowBand
+  ? ` that band is ${bandWidth.toFixed(2)} wide against a typical day of ${expected.toFixed(2)}, so it is the unlikely branch.`
+  : '');
 // Both conditions can be true at once and only the first was ever printed,
 // because this returned on the near-trigger branch before it reached the band
 // test. Seen on 2026-10-28, 11-03 and 11-11: on the 11-11 map the up trigger 750
@@ -1290,7 +1305,7 @@ const triggerNote = (() => {
   const near = [];
   if (gapUp != null && gapUp <= expected * NEAR_TRIGGER) near.push(`the up trigger ${upTrigger} is ${gapUp.toFixed(2)} over spot`);
   if (gapDown != null && gapDown <= expected * NEAR_TRIGGER) near.push(`the down trigger ${downTrigger} is ${gapDown.toFixed(2)} under spot`);
-  const narrow = bandWidth < expected * NARROW_BAND;
+  const narrow = narrowBand;
   const nearNote = near.length
     ? `${near.join(' and ')}, against a typical day of ${expected.toFixed(2)}: `
       + `${near.length > 1 ? 'those roads fire' : 'that road fires'} on the open, so ${rangeLo}-${rangeHi} is the narrow branch, not the default.`
@@ -1423,9 +1438,9 @@ const roads = [
     // fix, one row lower. Caption and sidecar only: the grader reads e.chartPin
     // directly and never this string, and the wave, the waypoint and the ELSE band
     // edges are unchanged.
-    rule: negGamma
+    rule: (negGamma
       ? `chop around the ${pin} pin${leadRecord('pin')}. it knifes both edges.${pinDemotedTail()}`
-      : `quiet drift into the ${pin} pin${leadRecord('pin')}.${pinDemotedTail()}`,
+      : `quiet drift into the ${pin} pin${leadRecord('pin')}.${pinDemotedTail()}`) + narrowTail(),
     side: -1,
     wave: true,
     pts: [{ at: pin, tag: `${pin} PIN`, note: pinNet === null ? 'no listed strike here, regime unknown'
