@@ -4,12 +4,15 @@
 Reuses substack_dossier.SubstackClient (the only proven-working path — rawHtml and
 body_html are broken). Text renders; the 4 images are uploaded to Substack's S3 and
 embedded as safe link nodes (a wrong inline-image node type crashes the whole draft,
-so we don't gamble the post on it — drop the PNGs in the editor, set the paywall).
+so we don't gamble the post on it — drop the PNGs in the editor).
 
 The italic line under the H1 is the subtitle. Current convention is a category
 mix with percentages, `*Trading 60% | Mindset 40%*` (see VOICE.md / SUBSTACK.md);
-it is passed straight through as the Substack subtitle. Substack's real discovery
-tags are a separate manual step in the editor and are not driven from here.
+it is passed straight through as the Substack subtitle.
+
+  <!--paywall-->               the paywall break. Also makes the post paid-only, so free
+                               readers get everything above it. One per post.
+  <!--tags: AI, investing-->   Substack's discovery tags. Must already exist on the pub.
 
   python3 tools/push_substack.py <workspace>/post.md [--dry-run] [--skip-lint]
 
@@ -201,6 +204,22 @@ def bullet_list(items):
         {"type": "listItem", "content": [p(*it)]} for it in items]}
 
 
+# "<!--paywall-->", "<!-- PAYWALL HERE -->", "<!-- PAYWALL BREAK - ... -->". A comment that
+# only mentions a paywall ("paywalled prompt goes here") is not a break.
+PAYWALL = re.compile(r"<!--\W*paywall\b.*-->", re.I)
+TAGS = re.compile(r"<!--\s*tags:\s*(.+?)\s*-->", re.I)
+
+
+def paywall():
+    """Substack's paywall break: a top-level node with no attributes. The name comes from
+    the editor's own bundle, via @conorbronsdon/substack-mcp."""
+    return {"type": "paywall"}
+
+
+def has_paywall(doc):
+    return any(n["type"] == "paywall" for n in doc["content"])
+
+
 BUTTONS = {"subscribe": ("%%checkout_url%%", "Subscribe now"), "share": ("%%share_url%%", "Share")}
 
 
@@ -291,8 +310,11 @@ def build_doc(md_path, client, dry):
             nodes.append(bullet_list(items))
             continue
         if s.startswith("<!--"):
-            # SUBSTACK.md step 8: the break itself is set by hand in the editor
-            if "paywall" in s.lower():
+            if PAYWALL.fullmatch(s):
+                if any(n["type"] == "paywall" for n in nodes):
+                    sys.exit(f"REFUSING to push: second paywall marker on line {i + 1}. Keep one.")
+                nodes.append(paywall())
+            elif "paywall" in s.lower():
                 nodes.append(p(bold("[PAYWALL: set the break here in the editor]")))
             for kind in BUTTONS:
                 if s.lower() == f"<!--{kind}-->":
@@ -360,16 +382,25 @@ def main():
     print(f"TITLE:    {title}")
     print(f"SUBTITLE: {subtitle or '(none — set by hand in editor)'}")
     print(f"SECTION:  {section_slug or '(main)'}" + (f" -> {section_id}" if section_id else ""))
+    paid = has_paywall(doc)
+    # Substack's editor asks about the audience when you insert a break. The API does not,
+    # and a break in an "everyone" post may hide nothing, so set it here.
+    audience = "only_paid" if paid else "everyone"
+    print(f"PAYWALL:  {'yes, so audience is paid-only' if paid else 'none'}")
+    if paid and "paywall" in (doc["content"][0]["type"], doc["content"][-1]["type"]):
+        print("  WARNING: the paywall is the first or last thing in the post")
+    src = open(md_path, encoding="utf-8").read()
+    tags = [t.strip() for m in TAGS.findall(src) for t in m.split(",") if t.strip()]
+    print(f"TAGS:     {', '.join(tags) or 'none (add <!--tags: AI, investing-->)'}")
     print(f"NODES:    {len(doc['content'])}  (images: {sum(n.get('type') == 'captionedImage' for n in doc['content'])})")
     if dry:
         print("DRY RUN — no API call."); return
-    res = client.create_draft(title, subtitle, doc, section_id=section_id)
+    res = client.create_draft(title, subtitle, doc, section_id=section_id, audience=audience)
     if not (res and res.get("id")):
         print(f"CREATE FAILED: {res}"); return
     draft_id = res["id"]
     # SEO: <!--seo-title: ...--> and <!--seo-desc: ...--> lines in post.md. The
     # subtitle is a category mix, so without these Google shows "Trading 60% | ...".
-    src = open(md_path, encoding="utf-8").read()
     seo = {k: m.group(1).strip() for k, pat in (("search_engine_title", r"<!--\s*seo-title:\s*(.+?)-->"),
                                                 ("search_engine_description", r"<!--\s*seo-desc:\s*(.+?)-->"))
            if (m := re.search(pat, src))}
@@ -378,6 +409,11 @@ def main():
         print(f"SEO:      {r.status_code} {seo.get('search_engine_title', '')}")
     else:
         print("SEO:      none set (add <!--seo-title: ...--> / <!--seo-desc: ...--> to post.md)")
+    if tags:
+        added, problems = client.add_tags(draft_id, tags)
+        print(f"TAGGED:   {', '.join(added) or 'nothing'}")
+        for problem in problems:
+            print(f"  TAG PROBLEM: {problem}")
     print(f"DRAFT: https://mphinance.substack.com/publish/post/{draft_id}")
     # Substack's own checks, borrowed from substack-gateway-oss: the Pangram scan is
     # what drives the reader-facing AI disclosure, so surface it at push time.
@@ -394,6 +430,8 @@ def main():
     if "--publish" in sys.argv:
         if section_id is None:
             print("REFUSING to publish: --publish requires a resolved --section."); return
+        if paid:
+            print("REFUSING to publish: check the paywall in the editor, then publish there."); return
         pub = client.publish_draft(draft_id, send_email=False,
                                    require_section_id=section_id)
         if pub:

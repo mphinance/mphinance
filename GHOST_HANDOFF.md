@@ -1,4 +1,13 @@
-# Ghost Handoff — Last Updated 2026-10-02
+# Ghost Handoff — Last Updated 2026-12-31
+
+## 2026-12-31 - Real paywall break and post tags in push_substack.py
+- **What got done:**
+  - `<!--paywall-->` in `post.md` now becomes Substack's own `paywall` node, and the draft is created as `only_paid`. A second marker stops the push. `--publish` refuses a post with a paywall, so a human checks it first.
+  - `<!--tags: AI, investing-->` adds existing discovery tags and reads them back. Unknown names are reported, never created.
+  - Tests: `tests/test_push_substack.py`. The same features are in `mphinance/substack-api`.
+- **What's left:**
+  - NOT tested against live Substack. Push a throwaway draft with both, then open it in the editor.
+  - `vendor/substack-api` is still the old copy. It has bugs that are fixed in the `substack-api` repo, including one that can print the session cookie.
 
 ## 2026-10-02 - Wheel Strategy Substack Audit & TraderMatrix CSP Setup Guide
 - **What got done:**

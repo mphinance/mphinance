@@ -151,7 +151,7 @@ class SubstackClient:
         return None
 
     def create_draft(self, title: str, subtitle: str, doc: dict,
-                     section_id=None) -> dict | None:
+                     section_id=None, audience: str = "everyone") -> dict | None:
         """Create a draft post with ProseMirror doc.
 
         NOTE: Uses native ProseMirror nodes (paragraph, heading).
@@ -164,7 +164,7 @@ class SubstackClient:
             "draft_body": json.dumps(doc),
             "draft_bylines": [{"id": self.user_id, "is_guest": False}],
             "type": "newsletter",
-            "audience": "everyone",
+            "audience": audience,
         }
         r = self.session.post(f"https://{self.pub}/api/v1/drafts",
                              json=payload, headers=self.headers, timeout=30)
@@ -185,6 +185,45 @@ class SubstackClient:
             else:
                 print(f"  Section PUT failed ({pr.status_code}) — draft filed to main pub")
         return draft
+
+    def add_tags(self, post_id, names: list) -> tuple[list, list]:
+        """Put existing discovery tags on a draft or post, matched by name (any case).
+        Returns (names now on the post, problems). Never creates a tag: the set is
+        curated, and a typo would become a public one.
+
+        Endpoints learned from python-substack and @conorbronsdon/substack-mcp."""
+        base = f"https://{self.pub}/api/v1"
+        headers = {**self.headers, "Referer": f"https://{self.pub}/publish/post"}
+
+        def call(method, path):
+            r = self.session.request(method, base + path, headers=headers, timeout=30)
+            if not 200 <= r.status_code < 300:
+                raise RuntimeError(f"{method} {path} {r.status_code}: {r.text[:120]}")
+            return r
+
+        problems, wanted = [], {}
+        try:
+            known = {t["name"].strip().lower(): t for t in call("GET", "/publication/post-tag").json()}
+            for name in names:
+                tag = known.get(name.strip().lower())
+                if tag:
+                    wanted[tag["id"]] = tag["name"]
+                else:
+                    problems.append(f"no tag named {name!r}. You have: "
+                                    + ", ".join(sorted(t["name"] for t in known.values())))
+            if not wanted:
+                return [], problems
+            for tag_id, name in wanted.items():
+                try:
+                    call("POST", f"/post/{post_id}/tag/{tag_id}")
+                except RuntimeError as e:
+                    problems.append(f"{name}: {e}")
+            # Read back: report what is on the post, not what we asked for.
+            on_post = {t["post_tag_id"] for t in call("GET", f"/post/{post_id}/tag").json()}
+        except Exception as e:
+            return [], problems + [str(e)]
+        problems += [f"{n}: sent but not on the post" for i, n in wanted.items() if i not in on_post]
+        return [n for i, n in wanted.items() if i in on_post], problems
 
     def publish_draft(self, draft_id, *, send_email: bool = False,
                       require_section_id=None) -> dict | None:

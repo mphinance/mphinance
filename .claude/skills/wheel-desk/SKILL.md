@@ -108,4 +108,4 @@ Everything runs on this box. TMPro is only the live list (TDPro MCP) plus its sh
    it once in TMPro: Watchlists → Wheel Desk → Share → Live link. If the file is missing, the builder omits the line.
 3. Never fill a `[MICHAEL: ...]` slot with prose (protect the writing). Fix formatting and verify numbers only.
 4. `python3 tools/voice_lint.py post.md`, then `python3 tools/push_substack.py <workspace>/post.md` (DRAFT only).
-5. Report the draft URL and the manual steps: [MICHAEL] slots, paywall position, discovery tags.
+5. Report the draft URL and the manual steps: [MICHAEL] slots, checking the paywall break, discovery tags (`<!--tags: ...-->` in post.md).

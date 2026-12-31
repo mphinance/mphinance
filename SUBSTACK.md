@@ -23,7 +23,7 @@ The Q1 Earnings Report is the gold standard. It pulled the highest engagement be
 - **COLORED TEXT for the skimmer line.** Substack has a native text color tool, and the pusher maps `<span style="color: #ff4fa3">**the line**</span>` to it. Use one color, always on **bold**, only on the single sentence per section a skimmer should catch (the brandlab360 move). Pink `#ff4fa3` in October to match the ribbon covers. Headings can't be colored, and pure black is ignored.
   **Verify before and after every push.** If `post.md` contains zero `<span style="color:` lines, the push ships an uncolored post silently and nobody notices until Michael does. After pushing, read the live draft back and confirm `textStyle` marks with a real color are present. Nothing colors itself.
   **Never fix colors by re-pushing.** `push_substack.py` and any whole-body PUT rebuild the draft from the markdown and throw away whatever Michael edited in the browser. If the draft already has his hand edits, color in place with `tools/substack_draft_color.py <id> "phrase=pink!"` instead, and make sure his draft tab is closed first or the editor's autosave reverts it.
-- **POST TAGS are separate and manual.** Substack's real discovery tags (e.g. `AI`, `investing`, `Research`) are a small curated set added by hand in the editor. They are not driven by the markdown and not every post has them.
+- **POST TAGS are separate from the subtitle.** Substack's real discovery tags (e.g. `AI`, `investing`, `Research`) are a small curated set. Put `<!--tags: AI, investing-->` on its own line in `post.md` and the pusher adds them. It only uses tags that already exist on the publication, and says so when one does not. Not every post needs them.
 
 ### Voice
 - Open with the strongest, most controversial take. Not "In this article, we will discuss..."
@@ -67,7 +67,7 @@ Every Substack article follows this skeleton:
 5. Context section (what's happening in the market RIGHT NOW)
 6. The meat (data + generated infographics + personality)
 7. The turn (where you teach the real thing. Just teach it. NEVER announce it with "Here's the truth," "Real talk," or "Let me be honest." Those are banned.)
-8. <!--paywall--> (if applicable)
+8. <!--paywall--> (if applicable. The pusher sets the real break and makes the post paid-only. One per post. Check it in the editor before publishing.)
 9. Paid-only deep dive (live data, next trades, insider view)
 10. CTA (subscribe nudge, never desperate)
 11. No sign-off (retired 2026-11-27, see VOICE.md). NEVER a last name or a title. End on the last real sentence, then its own line: `[tradermatrix.pro](https://www.tradermatrix.pro/?ref=MPHINANCE)` (every post, added 2026-11-19).
