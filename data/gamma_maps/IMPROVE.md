@@ -623,8 +623,47 @@ or date rule: rewrite it so it goes out on the next note.
   CUSHION" label sits on the DOWN polyline with its note under it. The halo keeps
   both readable. Unchanged from the standing candidate; logged so the streak is
   not lost.
+- The near-trigger line now says "the unlikely branch"; the band note still says
+  "the unlikely branch" too, so on a night where BOTH fire the combined sentence
+  carries the phrase once and the two halves can no longer be told apart by
+  wording alone. Check the next combined render and decide whether the band half
+  needs its own distinct tail now that "narrow" no longer separates them.
+- `NEAR_TRIGGER` (0.15 of a typical day) and `NARROW_BAND` (0.5) are independent,
+  and tonight is the first logged case of near-trigger firing while the band was
+  WIDER than a typical day (8.00 vs 6.93, 115%). Count how often that pair occurs
+  before deciding whether a wide band plus an at-the-bell trigger deserves its own
+  wording ("the road fires, but the band is a full session wide").
+- The note had a second, weaker copy of the near-trigger test for 2+ months and
+  only a dry-run read caught it. Audit `post_gamma_note.py` for other paragraphs
+  that recompute a chart fact instead of printing the sidecar field: `scoreable`,
+  `record.byLevel` and the branch rules are all candidates for the same drift.
 
 ## Done
+
+### 2026-12-30
+Shipped: the near-trigger caption no longer asserts the band is narrow. The
+sentence ended "so LO-HI is the narrow branch, not the default", which is a claim
+about the band's WIDTH that the near-trigger test (gap from spot, `NEAR_TRIGGER`
+= 0.15 of a typical day) never measures. On the 12-31 map the down trigger 729
+sat 0.61 under a 729.61 close while the quiet band 729-737 was 8.00 wide against
+a typical day of 6.93: 115% of a normal session, printed as narrow. The
+near-trigger fact is about LIKELIHOOD, not geometry, so the sentence now reads
+"so holding LO-HI is the unlikely branch, not the default", matching the wording
+the `narrowBand` note already uses. Width is still asserted only on the
+`narrowBand` branch, which measures it. Caption and sidecar only: no level,
+waypoint, band edge, road, wave or grade changed.
+
+The dry run then caught the same false claim a second time, in the note's own
+prose: `post_gamma_note.py` had its own trigger paragraph that branched on "both
+gaps are known" (true on nearly every map) and then asserted "Both triggers sit
+close to spot ... so the middle branch is the narrow one", printing it tonight
+with the up trigger 7.39 away against a typical day of 6.9 and the band 8.00
+wide. It never ran the NEAR_TRIGGER test the chart runs; it only reported both
+gaps and called them close. Removed, so the note now prints `triggerNote`
+verbatim and the two surfaces cannot disagree. Shipping the chart fix alone would
+have published a changelog entry saying the map stopped calling a wide range
+narrow, two paragraphs under a sentence still calling it narrow. Wording only.
+Changelog entry 2026-12-30 covers both.
 
 ### 2026-12-29
 Shipped: the ELSE row carries the narrow-band qualifier itself. The band fact had

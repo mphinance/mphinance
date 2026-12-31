@@ -563,14 +563,17 @@ def compose_short(d, changes=()):
 
     trig = d.get("triggers") or {}
     if d.get("triggerNote"):
-        if trig.get("gapUp") is not None and trig.get("gapDown") is not None:
-            lines.append(
-                f"Both triggers sit close to spot (up {trig['gapUp']:.2f} away, down "
-                f"{trig['gapDown']:.2f} away, against a typical day of {d['expected']:.1f}), so "
-                f"the middle branch is the narrow one, not the default."
-            )
-        else:
-            lines.append(_cap(d["triggerNote"]))
+        # RULE (2026-12-30): print the chart's own sentence, always. This used to
+        # branch on "both gaps are known", which is true on nearly every map, and
+        # then assert "Both triggers sit close to spot" and "the middle branch is
+        # the narrow one" off a test it never ran. On the 12-31 map it printed
+        # that with the up trigger 7.39 away against a typical day of 6.9 (more
+        # than a full session) and a quiet band 8.00 wide: two false claims, both
+        # contradicted by the numbers in the same sentence. `triggerNote` names
+        # only the trigger(s) that passed NEAR_TRIGGER and only calls the band
+        # narrow when it measured it, so the note and the chart can no longer
+        # disagree. Wording only.
+        lines.append(_cap(d["triggerNote"]))
 
     sc = d.get("scoreable") or {}
     hard, soft = sc.get("hard") or [], sc.get("soft") or []

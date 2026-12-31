@@ -1300,6 +1300,15 @@ const narrowTail = () => (narrowBand
 // combined sentence that will not fit falls back to the near-trigger sentence,
 // which is what used to print. The single-condition wordings are unchanged, so
 // nothing moves on a night where only one of the two fires.
+// RULE (2026-12-30): the near-trigger sentence used to end "so LO-HI is the
+// narrow branch", which is a claim about the band's WIDTH that the near-trigger
+// test never measures. On the 12-31 map the down trigger sat 0.61 under a 729.61
+// close while the band was 729-737, 8.00 wide against a typical day of 6.93:
+// 115% of a normal session, called narrow. The near-trigger fact is about
+// LIKELIHOOD (that road fires at the bell, so the band is not the default), so
+// it now says "the unlikely branch", matching the band note's own wording. Width
+// is only asserted on the `narrowBand` branch, which actually measures it.
+// Caption only -- no level, waypoint, band edge or grade moves.
 const triggerNote = (() => {
   if (!(expected > 0)) return null;
   const near = [];
@@ -1308,7 +1317,7 @@ const triggerNote = (() => {
   const narrow = narrowBand;
   const nearNote = near.length
     ? `${near.join(' and ')}, against a typical day of ${expected.toFixed(2)}: `
-      + `${near.length > 1 ? 'those roads fire' : 'that road fires'} on the open, so ${rangeLo}-${rangeHi} is the narrow branch, not the default.`
+      + `${near.length > 1 ? 'those roads fire' : 'that road fires'} on the open, so holding ${rangeLo}-${rangeHi} is the unlikely branch, not the default.`
     : null;
   const bandNote = narrow
     ? `the quiet range ${rangeLo}-${rangeHi} is ${bandWidth.toFixed(2)} wide against a typical day of `
