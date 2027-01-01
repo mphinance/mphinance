@@ -915,6 +915,24 @@ const record = {
              thin: tally(gradedAll.filter((e) => n(e) <= 1)),
              rest: tally(gradedAll.filter((e) => n(e) > 1)) };
   })(),
+  // How many scoreable levels the book NAMES, split by the sign of netGEX on
+  // the night it was drawn. This is the long-running "negative books commit
+  // nothing" observation turned into a count instead of an anecdote, asked for
+  // on 2026-11-29 and again on 12-20. It reads `netGEX`, so like blankByGamma
+  // it only covers entries from 2026-11-11 forward and is null before any.
+  // Not back-filled: the book is not recoverable from an older entry.
+  // `levels` is the total of `scoreableOf(e).hard.length`, `thin` is the count
+  // that went in with one level or none, `blank` the count that then graded 0.
+  // Reporting only. It is a statement about what the map SAYS, not about
+  // whether it is right, so it must never be folded into a published rate.
+  scoreableByGamma: (() => {
+    const n = (e) => scoreableOf(e).hard.length;
+    const seen = gradedAll.filter((e) => typeof e.netGEX === 'number');
+    if (!seen.length) return null;
+    const tally = (es) => ({ sessions: es.length, levels: es.reduce((a, e) => a + n(e), 0),
+      thin: es.filter((e) => n(e) <= 1).length, blank: es.filter((e) => e.graded.total === 0).length });
+    return { negative: tally(seen.filter((e) => e.netGEX < 0)), positive: tally(seen.filter((e) => e.netGEX >= 0)) };
+  })(),
   // The record split by the size of the day (graded.moveX, see gradeEntry).
   // A level map is a claim about normal days; this says how it does on them
   // and on the days that move a typical day or more. Reported, never published.
@@ -2152,6 +2170,11 @@ console.log(`road markers: up ${upKind || 'none'} ${upScored ? 'scoreable' : 'no
   console.log(`scoreable tomorrow: ${s.hard.length} level(s)${s.hard.length ? ` (${s.hard.map((h) => `${h.lvl} ${h.kind}`).join(', ')})` : ''}`
     + `${s.soft.length ? ` + ${s.soft[0].lvl} pin on a RANGE day` : ''}`
     + ` | went in thin (<=1) ${gi.thin.sessions}, of which ${gi.thin.blank} scored nothing; two or more ${gi.rest.sessions}, of which ${gi.rest.blank}`);
+  const sg = record.scoreableByGamma;
+  if (sg) {
+    const row = (t) => `${t.sessions} session(s), ${t.levels} level(s) named (${t.sessions ? (t.levels / t.sessions).toFixed(2) : '0.00'}/night), ${t.thin} thin, ${t.blank} graded blank`;
+    console.log(`scoreable by gamma sign: negative ${row(sg.negative)} | positive ${row(sg.positive)}`);
+  }
 }
 console.log(`spot ${spot} | flip ${flip} | magnet ${magnet} | netGEX ${fmtM(gex.totalGEX)}`);
 console.log(`flips | api ${flip} | survivors ${flipSurvivors} | full book ${flipFullBook} | tv ${flipTV} | record ${flipRecord.hits}/${flipRecord.total} | leads IF row: ${flipLeadOK}`);
