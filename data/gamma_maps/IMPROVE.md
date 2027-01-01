@@ -612,12 +612,39 @@ or date rule: rewrite it so it goes out on the next note.
   stays ahead of `ceiling` by this margin past ~20 tried each, the honest read is
   that the first long-gamma strike matters and the heaviest one does not, which
   is a model question, not a caption one. Do not act on 13 tries.
-- The `scoreable.hard` by netGEX sign split asked for on 12-20 has now been
-  deferred SIX nights running (12-21, 12-22, 12-23, 12-24, 12-28, 12-29) and is
-  still the cheapest item on this list: reporting-only, no changelog, next to
-  `bySize` and `blankByGamma`. Tonight is the eighth positive-gamma book in a row
-  and it named four scoreable levels again, against the one-or-none the negative
-  books produce. Build it.
+~~- The `scoreable.hard` by netGEX sign split asked for on 12-20 ... Build it.~~ SHIPPED 2026-12-31 as `record.scoreableByGamma`, see Done.
+
+- `scoreableByGamma` shipped tonight immediately re-points the per-side WALL
+  candidate: 16 of the 20 blank sessions in the record came off a negative book
+  and only 1 of 14 positive ones did, so almost the whole blank pile is one
+  regime. That is not yet evidence the threshold is wrong. The 2026-11-18 stored
+  ladder had NO positive strike in the band at any threshold, so it is a blank a
+  recalibration could never have fixed. Before the per-side threshold is built,
+  use the stored ladders to split the 16 negative blanks into "a positive strike
+  existed but missed the bar" and "the call side was empty"; only the first kind
+  is addressable, and the replay will claim credit for the second kind if it is
+  not separated first.
+- Tonight's book is negative (-$1.48B) with 1 scoreable level, which lands it in
+  the thin bucket the new split says scores nothing 16 times in 20. The note and
+  the chart both say the night is thin; neither says it in the terms the split
+  now measures. Once `scoreableByGamma` has a few more nights, the honest
+  upgrade is for the thin line to quote the regime-specific number rather than
+  the lumped `goingIn` one. Do not ship that off a 20/14 split.
+- The 2026-12-31 run is the first holiday-eve Thursday since the calendar was
+  added, and it handled it: `nextTradingSession` skipped 2027-01-01 and the
+  entry is stamped 2027-01-04, with the panel reading "NEXT SESSION · 01-04"
+  rather than "TOMORROW". Worth knowing the path is exercised, because the
+  next run (Sunday 2027-01-03, for the same 01-04 session) will find a newest
+  entry that is ungraded and NOT stale by date, so the 697 guard will not fire
+  and Sunday will rebuild and overwrite tonight's map for the same session. That
+  is probably correct (Sunday's book is fresher) but it means tonight's note and
+  Sunday's note can describe the same session with different levels. Check what
+  the poster's same-day guard does on 01-03 before assuming it is fine.
+- `record.scoreableByGamma` counts `netGEX >= 0` as positive, so a book at
+  exactly zero would land on the positive side. No entry is near zero (the
+  smallest magnitude stored is -$0.12B) so it has never mattered, but the
+  boundary is arbitrary and should be a named threshold if the field ever gets
+  read by anything published.
 - Road-aware placement, Nth sighting (2026-12-29): the merged "737 BRAKE / PIN"
   note has the UP road polyline drawn through "it settles", and the "736 THIN
   CUSHION" label sits on the DOWN polyline with its note under it. The halo keeps
@@ -639,6 +666,42 @@ or date rule: rewrite it so it goes out on the next note.
   `record.byLevel` and the branch rules are all candidates for the same drift.
 
 ## Done
+
+### 2026-12-31
+Shipped: `record.scoreableByGamma`, the count the negative-book candidate has
+been asking for since 2026-11-29 and that was deferred on 12-20, 12-21, 12-22,
+12-23, 12-24, 12-28 and 12-29 as "the cheapest item on this list". It splits the
+graded sessions that carry `netGEX` by the sign of the book they were drawn off
+and reports, per side, how many sessions, how many scoreable levels those
+sessions named in total, how many went in thin (<= 1 level) and how many then
+graded blank. Printed to stdout next to `bySize`, `blankByGamma` and `goingIn`
+and carried in the sidecar's `record`; nothing published reads it.
+
+The split is not close. Over the 34 graded sessions that carry `netGEX`
+(2026-11-11 forward; it is deliberately not back-filled, because the book is not
+recoverable from an older entry):
+
+- negative books: 20 sessions, 13 scoreable levels named in total (0.65 a
+  night), 18 of 20 went in thin, 16 of 20 graded blank.
+- positive books: 14 sessions, 49 scoreable levels named (3.50 a night), 0 went
+  in thin, 1 graded blank.
+
+So a positive book names five times as many levels as a negative one, and
+essentially every blank session in the record came off a negative book. That
+turns the year's most-repeated observation from an anecdote into a measurement,
+and it sharpens what the open per-side WALL candidate has to prove: the question
+is no longer whether negative books commit less, it is whether they commit less
+because the threshold is wrong or because the call side is genuinely empty (the
+2026-11-18 stored ladder is a real counter-example of the second kind). Do not
+read the blank column as a hit rate: `scoreableByGamma` is a statement about
+what the map SAYS, not about whether it is right, and folding it into a
+published rate would be selecting on the book.
+
+Derived the same six numbers independently off the ledger in a throwaway script
+before touching the tool and got an identical split. Reporting only: no level,
+threshold, grading rule, caption or published number was touched, the PNG is
+unchanged, and per SKILL.md and the rule at the top of this file a diagnostic a
+reader never sees gets no changelog entry.
 
 ### 2026-12-30
 Shipped: the near-trigger caption no longer asserts the band is narrow. The
