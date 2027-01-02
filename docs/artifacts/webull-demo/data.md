@@ -112,7 +112,7 @@ Unverified: whether direct Webull's unmatched fills reach the same list.
 1. Premium or admin login, trading enabled, tabs preloaded, and one symbol that carries both gamma levels and ETF holders.
 2. Hide broker names, account numbers and balances, especially when recording.
 3. Rehearse once against the clock. Never press Place.
-4. Set WEBULL_REDIRECT_URI in Railway to https://api.tradermatrix.pro/api/webull/callback, the address Webull has in writing. TraderDaddy is retired; nothing should fall back to it.
+4. Redirect verified in Railway production: WEBULL_REDIRECT_URI is https://api.tradermatrix.pro/api/webull/callback, so nothing rides on the code fallback. The old api.traderdaddy.pro default is being removed; that hostname retires today.
 5. Asked for a live Webull account: "That's the next call, once we have your credentials."
 
 Built from the TraderMatrix code and the Webull thread of 31 Dec 2026 to 1 Jan 2027.
